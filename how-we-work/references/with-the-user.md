@@ -1,7 +1,7 @@
 ---
 name: with-the-user
 description: "Putting a design or several decisions to the user, and reading how far something they said reaches. The project's file holds what the user set for this project alone on how things are put to them."
-trigger: "before a design, or several decisions, goes to the user."
+trigger: "Putting a design, or several decisions, to the user"
 ---
 
 # Working with the user

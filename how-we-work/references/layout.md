@@ -1,7 +1,7 @@
 ---
 name: layout
 description: "Where files and directories live and what they are called, and what holds when one is moved, replaced, archived or deleted. The project's file holds each place where its map differs from the default, with the reason. What an entry of a record looks like belongs to `records`."
-trigger: "before deciding where a new file or directory goes or what it is called, and before moving, replacing, archiving or deleting one."
+trigger: "Moving, replacing, archiving or deleting a file or directory, or deciding where a new one goes and what it is called"
 ---
 
 # Layout: where things live

@@ -1,7 +1,7 @@
 ---
 name: training-servers
 description: "Running on a training server: choosing where to run, reaching the host, where things go on it, installing, GPUs, launching, watching, and fetching back, checking and cleaning; the form of the project's `docs/servers.md`. It has no project file of its own: what a project adds stands in its `docs/conventions/experiments.md`, and the facts of its servers in its `docs/servers.md`."
-trigger: "before connecting to a training server, sending anything to one, running on one, fetching from one or cleaning one; the experiments reference points here."
+trigger: "Connecting to a training server, sending anything to one, running on one, fetching from one or cleaning one"
 ---
 
 # On a training server

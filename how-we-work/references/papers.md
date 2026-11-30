@@ -1,7 +1,7 @@
 ---
 name: papers
 description: "Writing and changing a manuscript, its figures and tables, a cover letter and a response to reviewers. The project's file holds how it runs its paper: the journal and template, how it compiles, the order of its revision, its change log, its practice for figures, tables and letters."
-trigger: "before writing or changing a manuscript, its figures or tables, a cover letter or a response to reviewers."
+trigger: "Writing or changing a manuscript, its figures or tables, a cover letter or a response to reviewers"
 ---
 
 # Papers

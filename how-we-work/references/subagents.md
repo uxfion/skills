@@ -1,7 +1,7 @@
 ---
 name: subagents
 description: "Sending a subagent: how many at once, on which model, what the brief holds, what is checked when it returns. The project's file holds the project's own limits: a lower cap, a runner its work must go through."
-trigger: "before sending one."
+trigger: "Sending a subagent"
 ---
 
 # Subagents

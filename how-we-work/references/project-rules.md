@@ -1,7 +1,7 @@
 ---
 name: project-rules
 description: "A rule of the project's own: which of its two files it goes to (the rules file or a convention file), how an entry and its source are written, how the rules file is kept, and how a rule moves. It has no project file of its own."
-trigger: "before writing down, moving or removing a rule of the project's own."
+trigger: "Writing down, moving or removing a rule of the project's own"
 ---
 
 # A rule of the project's own: where it goes and how it is written

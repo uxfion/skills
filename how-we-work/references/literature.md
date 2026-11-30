@@ -1,7 +1,7 @@
 ---
 name: literature
 description: "Finding what others have published (papers, models and weights, code, datasets, the field's guidelines), and importing, reading, recording and citing a paper. The project's file holds its Zotero collection, its directions and the fields next to them, and the venues that count in its field."
-trigger: "before looking for what others have published (papers, models and weights, code, datasets, the field's guidelines), and before importing, reading, recording or citing a paper."
+trigger: "Looking for what others have published (papers, models and weights, code, datasets, the field's guidelines), or importing, reading, recording or citing a paper"
 ---
 
 # Literature
@@ -30,7 +30,7 @@ The first three rows are the user's decision: these live in the library, not in 
 
 ## The paper skills, and what they leave to this document
 
-The user's paper skills carry this work. Each skill's own description says when it applies, and its `SKILL.md` governs how (the common block, *The user's skills*). The table is a map for orientation; where it and a description differ, the description is right.
+The user's paper skills carry this work. Each skill's own description says when it applies, and its `SKILL.md` governs how (the common block, *When to read what*). The table is a map for orientation; where it and a description differ, the description is right.
 
 | The step | The skill |
 |---|---|

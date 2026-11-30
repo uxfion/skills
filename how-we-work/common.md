@@ -2,7 +2,7 @@
 
 # How we work
 
-This block is the same in every project that uses it. Its source is the how-we-work skill, installed at `~/.agents/skills/how-we-work/`; that folder is read-only. The block holds what bears on every turn; what bears on one kind of work or one moment is in a reference there, read at that moment (*When to read what*). What only this project needs is written in its rules file (`docs/rules.md`), in `docs/conventions/` and in its documents; where the project's text and the common rules disagree, the project's text holds. The project's training servers are the ones its servers file lists (`docs/servers.md` by default). A reference may make a rule of this block stricter or more specific, and says so where it does; it loosens one only where this block names the exception.
+This block is the same in every project that uses it. Its source is the how-we-work skill, installed at `~/.agents/skills/how-we-work/`; that folder is read-only. The block holds what bears on every turn; what bears on one kind of work or one moment is in a reference there, read before that work (*When to read what*). What only this project needs is written in its rules file (`docs/rules.md`), in `docs/conventions/` and in its documents; where the project's text and the common rules disagree, the project's text holds. The project's training servers are the ones its servers file lists (`docs/servers.md` by default). A reference may make a rule of this block stricter or more specific, and says so where it does; it loosens one only where this block names the exception.
 
 **At the start of a session, before the work** (the main agent; a subagent starts from its brief), run in the project's root
 
@@ -77,26 +77,26 @@ A subagent is for work that runs while you do something else, and for reading th
 
 ## When to read what
 
-A reference is `~/.agents/skills/how-we-work/references/<name>.md`, with the name each line below gives. At each of these moments read that reference whole, then the project's `docs/conventions/<name>.md` where there is one: it adds what this project needs, and holds where the two differ. Before designing or changing what the project builds, read the project's rules file whole (`docs/rules.md`; the sync names it where it is called otherwise), before any reference; before work of a kind that one of its headings names (the sync prints them), read that section. After a compaction neither a reference nor the rules file is in your context: read it again before going on with that work.
+Work of a kind listed below is done with that kind's reference read. A reference is `~/.agents/skills/how-we-work/references/<name>.md`: read it whole, in a call of its own (several read in one call come back cut in the middle), then the project's `docs/conventions/<name>.md` where there is one. Before starting on a request, work out which kinds it will pass through, what you hand to another agent or a script included, and read those not yet in your context; when the work turns to a kind you did not foresee, read before going on. The project's rules file (`docs/rules.md`; the sync names it where it is called otherwise) is read whole, before any reference, before designing or changing what the project builds, and by section before work of a kind that one of its headings names (the sync prints them). A compaction takes the references and the rules file out of your context: read again before going on with that work.
 
-- **Experiments** (`experiments`): for any work on an experiment, a look at its code, data, runs or results included; before planning one or changing its code, data or settings; before a run whose result a conclusion will rest on (training, a processing or evaluation batch, model calls that rate outputs or are themselves the conditions compared); before saying what a result shows; and before using upstream code, building an environment or touching a training server.
-- **Reports** (`reports`): before making anything that shows results to someone: a report; a Word file, slides or a talk page for people outside the project; a page of questions for them; and the figures in these.
-- **Literature** (`literature`): before looking for what others have published (papers, models and weights, code, datasets, the field's guidelines), and before importing, reading, recording or citing a paper.
-- **Papers** (`papers`): before writing or changing a manuscript, its figures or tables, a cover letter or a response to reviewers.
-- **Layout** (`layout`): before deciding where a new file or directory goes or what it is called, and before moving, replacing, archiving or deleting one.
-- **Records** (`records`): before setting up a record file, before writing an entry whose format no file header gives you, and before closing an issue, freezing or superseding a spec, or correcting a record.
-- **With the user** (`with-the-user`): before a design, or several decisions, goes to the user.
-- **Subagents** (`subagents`): before sending one.
-- **Unattended** (`unattended`): at the switch, and when a session resumes a run after a compaction or a restart.
-- **Project rules** (`project-rules`): before writing down, moving or removing a rule of the project's own.
-- **The user's skills** (paper-to-zotero, paddleocr and the rest): running one means following its `SKILL.md`; a step you leave out is said in the same message.
+- Working on an experiment, a look at its code, data, runs or results included; saying what a result shows; using upstream code, building an environment or going onto a training server. An experiment is any run a conclusion will rest on: training, a processing or evaluation batch, model calls that rate outputs or are themselves the conditions compared → `experiments`.
+- Making anything that shows results to someone: a report; a Word file, slides or a talk page for people outside the project; a page of questions for them; and the figures in these → `reports`.
+- Moving, replacing, archiving or deleting a file or directory, or deciding where a new one goes and what it is called → `layout`.
+- Sending a subagent → `subagents`.
+- Looking for what others have published (papers, models and weights, code, datasets, the field's guidelines), or importing, reading, recording or citing a paper → `literature`.
+- Writing or changing a manuscript, its figures or tables, a cover letter or a response to reviewers → `papers`.
+- Setting up a record file, writing an entry whose format no file header gives you, closing an issue, freezing or superseding a spec, or correcting a record → `records`.
+- Putting a design, or several decisions, to the user → `with-the-user`.
+- Switching an unattended run on, or resuming one after a compaction or a restart → `unattended`.
+- Writing down, moving or removing a rule of the project's own → `project-rules`.
+- Running one of the user's skills (paper-to-zotero, paddleocr and the rest) → its `SKILL.md`, followed as written; a step you leave out is said in the same message.
 
 ## Guardrails
 
 - A task that only reads leaves no write behind, least of all in someone else's source tree: a throwaway script runs in the session's scratch directory, and the brief of a subagent sent to read says what it may write.
 - Write only inside this project unless the user names the outside target. The one standing exception is logging an issue in the skills repository, done on your own and mentioned in a line: for a problem in one of the user's skills, or a sentence of this block or of a reference that led you wrong. Invoke the how-we-work skill for where the issue goes and what it holds.
 - A file that a later step or a later session needs lives in the project, not in a session's temporary directory. When something the user has seen (a figure, a prompt, a run's output) is redone, the seen version stays beside the new one.
-- Use the caches that already exist; do not create another. Anything installed outside uv on this machine needs the user's yes on a preview that says what, why, from where, how large and how to remove it (unattended: the unattended reference; on a training server: the experiments reference). The yes covers the tool named and nothing beside it, and what was installed is recorded so that it can be undone.
+- Use the caches that already exist; do not create another. Anything installed outside uv on this machine needs the user's yes on a preview that says what, why, from where, how large and how to remove it (unattended: the unattended reference; on a training server: the training-servers reference). The yes covers the tool named and nothing beside it, and what was installed is recorded so that it can be undone.
 - Patient data (images, videos, masks, and what is rendered from them) stays out of git, except the derived material the project's own text names as versioned. It may go to the project's training servers and comes back with the results; to any other machine, service or API only on the user's yes. Your own model, or a subagent's, reading an image to check it needs none. Where the data is held under an access agreement, the project's own text draws these lines, and until it does, every transfer and every reading by a model waits for the user.
 - A secret (a key, a password, a token) is not printed, not copied into a file and not sent anywhere; a file that may hold one (a config, an environment file) is read with those values masked.
 - Before a full run, run a small one. Training on a free card of the project's training servers is yours to start: say what runs, where and for how long. A batch that spends money or the usage quota at scale (hundreds of model calls, a paid API) is announced first, with the estimate and which of the things it rests on are still undecided, and while the user is present it waits for their go unless a plan they approved already named it (unattended: the unattended reference).
@@ -105,6 +105,7 @@ A reference is `~/.agents/skills/how-we-work/references/<name>.md`, with the nam
 
 - Commit at milestones on your own (a settled spec, finished and checked work); small edits ride with the next milestone. A commit message is in English, and its title says where and what changed. A commit is an archive point, not the user's approval.
 - Push to a project's private remote is yours to judge; to a public repository, only on the user's word in the current turn, after scanning what goes out for secrets and for personal, institutional and patient information.
+- **"Wrapped up" is said after it was checked.** Before telling the user that a piece of work or a session is wrapped up, or answering whether it is: run `git status` without a filter, and every path it shows is committed or you can name the `.gitignore` line that leaves it out; the to-do list and the other records say how things stand now; what ran on a training server is fetched back, checked and the server cleaned; the session's temporary files are cleared. What is not done is said with it.
 
 ## Documents and memory
 

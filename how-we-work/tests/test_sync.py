@@ -444,8 +444,7 @@ class Heads(unittest.TestCase):
                 self.assertEqual(fields["name"], path.stem, "the name is the file's name")
                 description, trigger = json.loads(fields["description"]), json.loads(fields["trigger"])
                 self.assertTrue(description.strip() and trigger.strip())
-                title = path.stem.replace("-", " ").capitalize()
-                line = f"- **{title}** (`{path.stem}`): {trigger}"
+                line = f"- {trigger} → `{path.stem}`."
                 self.assertIn("\n" + line + "\n", common,
                               f"common.md's *When to read what* does not carry this trigger: its line should read\n{line}")
 
@@ -454,7 +453,7 @@ class Rev(unittest.TestCase):
     """The begin marker of common.md carries the day the block last changed, and the sync trusts it to tell an older
     install from a newer block. This pair is the block's text as it stood at that rev: a change to the text that
     leaves the rev alone fails here."""
-    REV, SHA256 = "2026-11-30", "7f215fac16c3e92bc833f8f8412075e42642196583ef05c860533e8b8fb87b5b"
+    REV, SHA256 = "2026-11-30", "bef429e51d0a40725a763984a73d6a996903901ffadf4aa8f553d1d049c9272e"
 
     def test_the_rev_moves_whenever_the_block_changes(self):
         data = (ENTRY.parent.parent / "common.md").read_bytes()

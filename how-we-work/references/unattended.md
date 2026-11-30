@@ -1,7 +1,7 @@
 ---
 name: unattended
 description: "An unattended run: its goal document, what is done ahead and what is reported, notifying the user, keeping the run alive. The project's file holds what this project does not start unattended, and what its runs need to keep going."
-trigger: "at the switch, and when a session resumes a run after a compaction or a restart."
+trigger: "Switching an unattended run on, or resuming one after a compaction or a restart"
 ---
 
 # Unattended runs
@@ -38,7 +38,7 @@ One file per run: `docs/goals/<YYYYMMDD>-<topic>.md`, in Chinese (the user may r
 | 往前做的 | What you will do beyond the main line, in the order of its worth to the project |
 | 照哪些约定做 | The references and the user's skills this round's work will follow, named: a survey names the literature reference and the paper skills, a report the reports reference. Naming them here keeps a skill from being forgotten at the start of a run |
 | 等用户的 | What waits for their word, kept current through the run |
-| 收尾 | What is done before the one stop, and when the user ends the run: the work committed (every path that `git status`, run without a filter, still shows is either committed or named with the `.gitignore` line that leaves it out), the to-do list and the other records brought current, what ran on a server fetched back, checked and the server cleaned, temporary files cleared |
+| 收尾 | Before the one stop, and when the user ends the run: what the common block asks before "wrapped up" is said (*Git*) |
 | 记录 | One line per step, appended |
 
 The two parts whose form matters, each with one filled row:

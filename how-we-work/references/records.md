@@ -1,7 +1,7 @@
 ---
 name: records
 description: "What an entry of each record holds and how a record stays current: decisions, the to-do list, issues, specs, what others said, the experiment log. The project's file holds where it changes a record's format, with the reason. Where a record lives belongs to `layout`; how a rule of the project's own is written belongs to `project-rules`."
-trigger: "before setting up a record file, before writing an entry whose format no file header gives you, and before closing an issue, freezing or superseding a spec, or correcting a record."
+trigger: "Setting up a record file, writing an entry whose format no file header gives you, closing an issue, freezing or superseding a spec, or correcting a record"
 ---
 
 # Records: what an entry holds and how each record stays current

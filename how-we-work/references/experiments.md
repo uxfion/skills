@@ -1,7 +1,7 @@
 ---
 name: experiments
 description: "Planning, running and reading experiments: a run a conclusion rests on, upstream code, environments, the training servers, and what follows a run (an incident, a defect found later, the next run). The project's file holds what its experiments need: its Python and framework build, its data and held-out cases, its checks and approvals before a run, its expert references, the facts of its machines that bite when forgotten. How a result is shown to someone belongs to `reports`; what the method or the product itself must be belongs to the project's rules file."
-trigger: "for any work on an experiment, a look at its code, data, runs or results included; before planning one or changing its code, data or settings; before a run whose result a conclusion will rest on (training, a processing or evaluation batch, model calls that rate outputs or are themselves the conditions compared); before saying what a result shows; and before using upstream code, building an environment or touching a training server."
+trigger: "Working on an experiment, a look at its code, data, runs or results included; saying what a result shows; using upstream code, building an environment or going onto a training server. An experiment is any run a conclusion will rest on: training, a processing or evaluation batch, model calls that rate outputs or are themselves the conditions compared"
 ---
 
 # Experiments
