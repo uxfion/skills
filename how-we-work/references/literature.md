@@ -65,7 +65,7 @@ A paper the user sends as an example of a direction is both kinds: read it, then
 
 **The size follows the question.** A quick look (「查一下」) is answered in the chat, with the table of what was searched when the answer is that nothing was found. The survey file, its progress file and the imports belong to a survey the user asked for or will decide from.
 
-**"Nothing exists" has to show its search.** A narrow negative is not believed, and rightly: a survey that searches only the exact task finds nothing where one across the neighbouring fields finds downloadable weights. So before a report says that no paper, model, weights, code or dataset exists for something, the search has covered the neighbouring fields and the last five years, and the answer carries what was searched: each direction, its queries, where they were run, what each found, the years, and what was left unsearched. An invented example of the form (the project, the models, the addresses and the sizes are made up):
+**"Nothing exists" has to show its search.** A narrow negative is not believed, and rightly: a survey that searches only the exact task finds nothing where one across the neighbouring fields finds downloadable weights. So before a report says that no paper, model, weights, code or dataset exists for something, the search has covered the neighbouring fields and the last five years, and the answer carries what was searched: each direction, its queries, where they were run, what each found, the years, and what was left unsearched. An example of the form:
 
 > **结论：没有能直接用于田间茶叶病斑分割的公开权重。** 相邻领域有 3 个能下载的权重（2 个输出病斑掩膜，1 个只分叶片），可以作为迁移的起点。
 >
@@ -146,7 +146,7 @@ The line between the paper note and the project is paper-read's, and the table u
 
 When later evidence weakens or narrows a finding, its sentence stays and a dated line under it says what changed and where that is recorded. A finding that turns out never to have held is handled as the records reference of this skill says under *Keeping records true*, the one home of that rule.
 
-An invented example (the project, the papers, the numbers and the paths are made up):
+An example:
 
 ```markdown
 ## 【2026-03-12】文献调研：田间叶片病斑分割

@@ -41,7 +41,7 @@ One file per run: `docs/goals/<YYYYMMDD>-<topic>.md`, in Chinese (the user may r
 | 收尾 | What is done before the one stop, and when the user ends the run: the work committed (every path that `git status`, run without a filter, still shows is either committed or named with the `.gitignore` line that leaves it out), the to-do list and the other records brought current, what ran on a server fetched back, checked and the server cleaned, temporary files cleared |
 | 记录 | One line per step, appended |
 
-The two parts whose form matters, each with one filled row (invented):
+The two parts whose form matters, each with one filled row:
 
 ```markdown
 ## 等用户的

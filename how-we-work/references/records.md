@@ -68,7 +68,7 @@ A decision that is overturned or refined gets a new entry, and the old one's 后
 - **后来改过**：被哪一条推翻或细化；没有就写“无”。
 ```
 
-An invented entry (the project, the numbers, the paths and the words in 「」 are made up):
+An entry:
 
 ```markdown
 ## D20260312-2 · 新标的 240 张田间照片，验证集按什么划分
@@ -80,7 +80,7 @@ An invented entry (the project, the numbers, the paths and the words in 「」 a
   - C. 沿用上一批数据的验证名单，新照片全部进训练集。对话里没写出处。
 - **讨论**：用户：「按地块分吧。不过这样验证集会不会太小？太小的话数字跳来跳去，也没法比」。main agent：留 1 个地块做验证，约 40 张；数字的波动先用几次重复估出来，写进实验的 README，再决定要不要多留一个地块。B 没选：同一个地块的照片落在两边，验证分数会虚高。C 没选：新照片不进验证集，就看不出模型在新数据上的表现。
 - **结果**：A。谁定的：用户定的。
-- **落在哪里**：`experiments/20260312-field-finetune/README.md` 的“数据”一节；名单在 `experiments/20260312-field-finetune/splits/val.txt`。
+- **落在哪里**：`experiments/20260312-field-finetune/README.md` 的“Data”一节；名单在 `experiments/20260312-field-finetune/splits/val.txt`。
 - **后来改过**：无。
 ```
 
@@ -98,7 +98,7 @@ One row per item, id `B<n>`, a running number:
 
 状态: ☐ 未开始 · ⏳ 进行中 · ✅ 完成 · ⏸ 暂缓 · ❓ 等人 · ↗ 移到别处（写明去向）. An item of the user's carries their words; one you added says where it came from.
 
-The last column is what keeps the list alive. An item the user shelved (「先不用」, 「回头再说」, 「提醒我」) says when it comes back, and when that moment arrives you raise it; the user does not ask again. A finished row keeps one line on how it ended and where the result is. Invented rows (the project and the words in 「」 are made up):
+The last column is what keeps the list alive. An item the user shelved (「先不用」, 「回头再说」, 「提醒我」) says when it comes back, and when that moment arrives you raise it; the user does not ask again. A finished row keeps one line on how it ended and where the result is. Rows:
 
 ```markdown
 | B2 | 2026-03-12 | main agent：调研时发现公开数据集 FieldLeaf 可以直接用 | 下载 FieldLeaf 并登记 | ✅ 2026-03-13 已下载，登记在 `docs/datasets.md` | — |
@@ -114,8 +114,8 @@ Takes everything said about the project by someone other than the user: a superv
 
 Two parts:
 
-- **一、原始记录.** Appended by date, as it arrived and unedited, under a heading that says when, who, and how it reached the project, for example (invented) `### 2026-03-18 · 合作的农技员看了 12 张拿不准的照片（经用户转达）`. When the user later supplies more of the same exchange, it is added under the same heading with its date.
-- **二、对齐表.** One row per point, id `M<YYYYMMDD>-<n>` from the date of the exchange. An invented row:
+- **原始记录.** Appended by date, as it arrived and unedited, under a heading that says when, who, and how it reached the project, for example `### 2026-03-18 · 合作的农技员看了 12 张拿不准的照片（经用户转达）`. When the user later supplies more of the same exchange, it is added under the same heading with its date.
+- **对齐表.** One row per point, id `M<YYYYMMDD>-<n>` from the date of the exchange. A row:
 
   ```markdown
   | 编号 | 反馈 | 我们做了什么（出处） | 状态 | 下一步 |
@@ -145,7 +145,7 @@ Fields, in this order:
 - **状态**：open / 处理中 / 已解决。
 ```
 
-An invented issue (the project, the code, the numbers and the words in 「」 are made up):
+An issue:
 
 ```markdown
 # 预处理：竖拍的照片被转了 90 度，掩膜没跟着转，验证集里这几张对不上
@@ -211,7 +211,7 @@ Two cases look alike and are handled in opposite ways. The test is whether the s
 - **Never held: the false statement is taken out, and the correct one stands in its place.** First find what rested on it: where the statement is about data or a run, list the conclusions that passed through it before changing any text (the experiments reference, *When something turns out wrong*). A finding that turned out false, a premise that was wrong when it was written, a limit nobody set. A later session takes what the records say as true and builds on it, going further wrong with each step.
   - **Where.** Every project document that says how things are, and the memory, history included: a log entry, a findings list, a decision entry, a frozen spec. Search for every place the statement is made or relied on.
   - **A report the user has seen or presented is the exception: its sentence stays, marked.** A report records what was shown on its day, and what was said from it has to stay traceable. How it is marked is in the reports reference of this skill (*After hand-over*).
-  - **What stands there afterwards.** The correct statement, and under it a dated line saying that an earlier statement here was wrong and what showed it. The line names what the earlier statement was about and leaves the false statement itself unwritten. An invented example, in a findings list:
+  - **What stands there afterwards.** The correct statement, and under it a dated line saying that an earlier statement here was wrong and what showed it. The line names what the earlier statement was about and leaves the false statement itself unwritten. An example, in a findings list:
 
     ```markdown
     - **验证集里竖拍的照片有 6 张**，都来自 3 号地块。

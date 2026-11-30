@@ -75,6 +75,7 @@ Where an effect is shown, it is seen at a glance: what is compared stands togeth
 
 - **What is compared sits in one row.** For one case: input, result, reference, in that order. For methods: the same case and the same view, side by side. For many cases: one row per case, the same columns in every row.
 - **One case, or one comparison group, fits one screen**. Use a full-width grid. Three layouts fail this: thumbnails (nobody clicks into them), one image per row so that a case takes several screens, and a single strip thousands of pixels wide. Secondary cases go into a fold, in the same layout.
+- **Ours and the newest are marked,** in a figure as in a table: the reader tells at a glance which methods are ours, and which of our versions is the newest. What was not run keeps its row, column or panel, left empty: a row left out reads as a bad result.
 - **Every image says what kind of thing it is:** observed data, a model's output, a candidate, a human-confirmed reference. The kinds keep separate labels, and an interactive element says whether it shows real data or a prediction.
 - **The reference is shown, once per group.** A result without its reference cannot be judged, and a reference drawn over every image hides the images. So: one panel per group with the reference overlaid on the input, the other panels clean. A video carries a reference pane beside it.
 - **The cases shown cover every category** the work covers, with many cases at the end of the page.
@@ -96,9 +97,9 @@ The rule for a table that compares methods or runs by numbers is in the common b
 - The header of each numeric column carries its direction: ↑ higher is better, ↓ lower is better.
 - Ranks are per column, among the ranked rows: ¹ is the best in that column's direction, and the cell ranked ¹ is also bold.
 - A reference row (the raw input, an upper bound) says in its first cell that it is a reference, and carries neither rank nor bold.
-- On a page, a table is drawn as in a paper: the methods carry the names their papers use, and ours stand apart from the compared ones. The reader tells at a glance which are ours and which are the compared ones.
+- On a page, a table is drawn as in a paper, with three horizontal rules (top, under the header, bottom) and no vertical lines or fill: the methods carry the names their papers use, and ours stand apart from the compared ones (*Results are seen at a glance*).
 
-An invented example:
+An example:
 
 | Method | PSNR ↑ | LPIPS ↓ | Dice ↑ |
 |---|---|---|---|
@@ -130,7 +131,7 @@ It is a printable academic technical page, not a slide deck and not a product pa
 
 ### One section, complete
 
-An invented example: the head of a group-meeting page with its style block, the answer table, and one section. That is one way such a page has gone, not a mould. The style block was rendered on 2026-11-14 with the build the CDN served that day.
+An example: the head of a group-meeting page with its style block, the answer table, and one section. That is one way such a page has gone, not a mould. The style block was rendered on 2026-11-30 with the build the CDN served that day.
 
 ```html
 <!doctype html>
@@ -144,9 +145,9 @@ An invented example: the head of a group-meeting page with its style block, the 
     h1 { @apply mt-2 text-3xl font-semibold leading-snug; }
     h2 { @apply mt-1 border-b border-gray-200 pb-2 text-2xl font-semibold; }
     p  { @apply my-3; }
-    table { @apply my-4 w-full border-collapse text-left; }
-    th, td { @apply border border-gray-200 px-3 py-2 align-top; }
-    th { @apply bg-gray-50 font-semibold; }
+    table { @apply my-4 w-full border-collapse border-y-2 border-gray-800 text-left; }
+    th, td { @apply px-3 py-2 align-top; }
+    th { @apply border-b border-gray-800 font-semibold; }
   }
   @layer components {
     .topbar  { @apply sticky top-0 flex gap-5 border-b border-gray-200 bg-white py-2 text-sm; }
@@ -211,9 +212,9 @@ Dated hints; judge each against what the tools do now.
 - **Word and PowerPoint files** are built by a script kept in the report's folder, and checked in the application their readers will open them with. Nothing is installed for the check: the machine their readers use already has the application.
 - **Questions for people outside** (a supervisor, a clinician, a data provider) are gathered as they come up and, before the meeting, put on one page with pictures, so that each question is shown with its images. The form that has been used: an overview table (the question, whom it is for, what it decides), then for each question why it is asked, what each answer would change, the evidence images, and fixed answers to choose from. Which questions are worth an expert's time, and what is tried before asking, is in the experiments reference of this skill. Like everything that goes to people outside, the page goes through the user (the common block).
 
-## The folder is a package
+## The folder holds everything the page needs
 
-A report lives at `reports/<YYYYMMDD>/<task>/` (the layout reference of this skill has the whole table of places). The folder can be handed to someone as it is.
+A report lives at `reports/<YYYYMMDD>/<task>/` (the layout reference of this skill has the whole table of places). The page opens from there with nothing from outside the folder, and reaches the user as a path, not as an archive.
 
 - Every image and video the page shows is copied into the report's own `figures/`, grouped by task or case, and linked relatively, as files and not as base64 inside the page. A README in `figures/` says which path or script each file came from.
 - A version derived from a page (a Word file, a talk page, a page for another reader) lives in that report's folder, with its build script and a note on how it is built. It gets no folder of its own.
@@ -224,7 +225,7 @@ A report lives at `reports/<YYYYMMDD>/<task>/` (the layout reference of this ski
 
 Before handing over: read the source through once, for tone as well as content, and open the figures you made.
 
-Where a browser is already on the machine, headless included, open the HTML page in it and see that the layout holds: grids are grids, no table runs off the page, no diagram shows an error, no image is missing, a scripted control does what its label says. Fix what you find. Where there is none, say at hand-over that the page was not rendered. Install nothing for this, whatever the installer. Here this document is narrower than the common block's rule on installs. Whether the page reads well and looks good is the user's judgement.
+Check the page with the lightest thing that can show the fault. A search or a parse of the source finds most faults without reading the page through: an image or a link whose file is missing, an anchor with no target, a class that applies its own name (*What the tools were seen to do*), a table row short of cells. Rendering is for what only the eye can judge, such as a layout not seen before, a diagram or a scripted control: once, before the final hand-over, where a browser is already on the machine. A page that needs no such judgement is not rendered. Say at hand-over whether it was. Install nothing for this, whatever the installer. Here this document is narrower than the common block's rule on installs. Whether the page reads well and looks good is the user's judgement.
 
 Then give the user the path; the page reaches them in the chat the way the common block has any long document reach them.
 

@@ -84,7 +84,7 @@ What happens to the old thing depends on who may still need it.
 
 - **A version the user has seen stays beside the new one**, as the common block's guardrail says. Here is what that takes. It covers what the user judges by comparing: a figure, a prompt, a run's outputs, a review or a proposal they read. The new version gets a name of its own (a version mark on the same name, `overview-v2.png` beside `overview-v1.png`; a new run folder) and the seen one is left exactly as it was. A text document under git has its history instead, and a report is a snapshot (the reports reference). The user compares versions, goes back to an earlier one when the new one does not satisfy, and looks back on earlier explorations.
 - **What git tracks is changed or removed in git.** Its history is the old version; where a reader would look for the old text, name the commit (`git show <commit>:<path>`).
-- **What git cannot bring back goes to `archive/<YYYYMMDD>/`**, the date being the day it was moved there: files outside git, large outputs, environments, clones, an issue's reference folder when the issue closes, material no longer needed. The archive is the project's recycle bin and its backup: dated, outside git, the place from which what was deleted, moved or rebuilt by mistake is put back. Each dated folder has an `INDEX.md` that lets a later reader put anything back without asking. An invented example (the names, the paths and the commit are made up):
+- **What git cannot bring back goes to `archive/<YYYYMMDD>/`**, the date being the day it was moved there: files outside git, large outputs, environments, clones, an issue's reference folder when the issue closes, material no longer needed. The archive is the project's recycle bin and its backup: dated, outside git, the place from which what was deleted, moved or rebuilt by mistake is put back. Each dated folder has an `INDEX.md` that lets a later reader put anything back without asking. An example:
 
   ```markdown
   # archive/20260402：目录迁移时换下来的东西
@@ -109,9 +109,3 @@ The common block's guardrail gives the core: a file that a later step or a later
 - **Nobody will: the session's scratch directory.** Downloads on their way somewhere, staging copies, one-off scripts, intermediate output that minutes can recreate. It is cleared at milestones.
 - **A resumed session, the user or a later reader will: the project**, in the home of the work it belongs to: the experiment's folder for a run's intermediate results, the issue's reference folder for the material of a design or a review, the git-ignored `research/scratch/` for the progress of a long survey. A session can end at any step (a usage limit pauses it), and its scratch directory ends with it.
 - **Outside the project: only when the user names that place for that task.** What the user is to look at reaches them as a path inside the project.
-
-  Dated hints from one machine of the user's, where the project sits on a Linux side beside a Windows desktop and a synced drive; another machine has other places, and the rule above is what carries over:
-
-  - 2026-10-26: scratch files do not go to the Windows side.
-  - 2026-11-03: material for review goes to the desktop's download folder only when the user names it.
-  - 2026-11-04: a file goes to the synced drive only when the user names it; otherwise to the archive or a report.

@@ -29,7 +29,7 @@ A defensive sentence is said in advance for fear of what a reviewer might ask, w
 
 The rule is a pair. The first half alone deletes explanations a reader needs; the second alone brings the hedges back.
 
-- **A sentence whose only job is to answer a question nobody asked is left out, or replaced by the positive fact.** An invented example: "The threshold was not tuned on the test set." is defensive; "The threshold was set on the validation split." tells the reader what was done.
+- **A sentence whose only job is to answer a question nobody asked is left out, or replaced by the positive fact.** An example: "The threshold was not tuned on the test set." is defensive; "The threshold was set on the validation split." tells the reader what was done.
 - **Where a reader stumbled, or the user expects one to, the text says what was done, once.** A definition, a total, a sentence saying which reference a metric uses; where a reader cannot make two counts add up, a table of the data. What separates such a sentence from a defensive one: a reader did stumble or the user expects one to, and the sentence states what was done instead of denying a fault.
 
 ## Presenting the method

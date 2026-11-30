@@ -10,7 +10,7 @@ Three sections apply only in their case: *With an expert's reference*, *Validati
 
 ## What an experiment leaves behind
 
-Three readers come after you: the user, who decides from the result; a later session, which continues the work without your memory; and a supervisor, collaborator or reviewer, who asks how a number was obtained. An experiment is finished when each of them gets what they need from the files alone:
+Three come after you: the user, who decides from the result; a later session, which continues the work without your memory; and a supervisor, collaborator or reviewer, who asks how a number was obtained. An experiment is finished when each of them gets what they need from the files alone:
 
 - **Trace**: what ran, from which code, on which data, under which condition.
 - **Trust**: the outputs were looked at and understood, the result was compared with something, and the claim covers only what was checked.
@@ -34,36 +34,41 @@ Git holds the experiment's own code, the README, configs, lock files, run record
 
 **The day a line finishes**, write the conclusion and the reflection back into its README and append one entry to `docs/experiment-log.md` (Hypothesis · Set-up · Result · Conclusion · Next), naming the directory; bring the line's node in `docs/exploration-tree.md` to its present state (or the place where the project tracks its directions). The log takes one entry per finished line; its heading format is in the records reference of this skill. What is learned later that limits or qualifies an entry is appended under it as a dated caveat. A statement in a README or in the log that turns out never to have held is a different case: the records reference (*Keeping records true*) says how it is corrected.
 
-**The README.** One complete example. Everything in it is invented; the form is the point. The user reads this file, so it is in Chinese:
+**The experiment's README** gives an agent that was not there the whole of the experiment in one read: what was asked, what ran and how to run it, what came out and what it shows. The user gets it through that agent's account, so the file is in English, their words quoted in Chinese. An example:
 
 ```markdown
 # 20261015-seg-finetune
 
-**目的。** 用户 2026-10-15：「<用户提出这条线时的原话>」。要回答的问题：在我们的数据上微调 <上游模型>，分割能不能好过现成权重。
+**Purpose.** The user, 2026-10-15: 「<用户提出这条线时的原话>」. The question: does fine-tuning <upstream model> on our data segment better than its released weights?
 
-**条件。**
-- 上游代码：本目录里的副本 `<上游仓库>/`，提交 `3f2a9c1`；改动提交在副本自己的 git 里。
-- 数据：`<数据集>/v2`，训练 41 例，留出 9 例（留出的病例没有参与过任何调参）。
-- 环境：本目录的 `pyproject.toml` 和 `uv.lock`。
-- 参数：`configs/finetune.yaml`。
+**Conditions.**
+- Upstream code: the copy in this directory, `<upstream repo>/`, at commit `3f2a9c1`; our changes are committed in the copy's own git.
+- Data: `<dataset>/v2`, 41 cases for training, 9 held out (no held-out case took part in any tuning).
+- Environment: this directory's `pyproject.toml` and `uv.lock`.
+- Parameters: `configs/finetune.yaml`.
 
-**跑之前定下的。**
-- 完成的标准：留出的 9 例逐例看过叠加图；指标只报看过的病例。
-- 对照：同样的训练设置，不加载预训练权重（看预训练有没有用）。简单参照：现成权重直接推理。
-- 判据：每组跑 <n> 个随机种子；比对照高出的幅度超过种子之间的波动，才算有用；不超过就写持平。
+**Running.** From this directory, on `<alias>`.
+- Train: `uv run train.py --config configs/finetune.yaml --seed <seed>`; run again after a stop, it carries on from the last checkpoint.
+- Evaluate: `uv run eval.py --run <run>` writes the metrics and the overlays into `outputs/<run>/`.
+- Each run's record and status: `runs/`.
 
-**偏离。** 2026-10-16：批大小从 8 降到 4（显存不够），对照组同样改了。
+**Settled before the run.**
+- Done when: the overlays of all 9 held-out cases have been looked at, case by case; metrics are reported only for the cases looked at.
+- Control: the same training set-up without the pretrained weights (does pretraining help). Simple reference: the released weights, inference only.
+- Criterion: <n> random seeds per arm; a gain over the control counts where it exceeds the spread between seeds; otherwise the result is written as a tie.
 
-**两组之间其他的差别。** 对照组在另一张卡上跑（型号相同）。
+**Deviations.** 2026-10-16: batch size 8 to 4 (out of GPU memory); the control was changed the same way.
 
-**事故。** 2026-10-17：种子 2 在第 3 个存档点中断（服务器重启），同一条命令续跑，仍是同一次运行；`runs/20261016-2140.json` 的 `interruptions` 里记了中断的时间、原因和续跑的存档点。没有结果出自中断的那一段。
+**Other differences between the arms.** The control ran on another card (same model).
 
-**结论。**（跑完当天补）按事先的判据是什么结果；哪些站住了；看过的范围是什么，哪些只是生成了没看。
+**Incidents.** 2026-10-17: seed 2 stopped at its third checkpoint (server reboot) and was resumed with the same command, as the same run; `runs/20261016-2140.json` records under `interruptions` the time, the cause and the checkpoint it resumed from. No result comes from the interrupted stretch.
 
-**反思。** 改正了自己之前的哪个判断；计划为什么变了；现在最弱的一环是什么。
+**Conclusion.** (written the day the line finishes) What the result is by the criterion set beforehand; what held; what was looked at, and what was only generated.
+
+**Reflection.** Which earlier judgement this corrected; why the plan changed; what the weakest link is now.
 ```
 
-The headings are a starting set. A heading with nothing under it says `无`; add one when the experiment has something none of these holds. A known defect in the data goes in one marked line at the very top: what it is, what it affects, whether both arms are affected alike.
+The example is a reference: an experiment takes the headings that fit it, and adds one for whatever else an agent new to it needs in order to work on it. A heading that fits and has nothing to report says `none`. A known defect in the data goes in one marked line at the very top: what it is, what it affects, whether both arms are affected alike.
 
 ## Environment and upstream code
 
@@ -78,7 +83,7 @@ The headings are a starting set. A heading with nothing under it says `无`; add
 
 ## Run records
 
-Every run writes `runs/<YYYYMMDD-HHMM>.json`, committed. It holds checksums and settings, never data. An invented example:
+Every run writes `runs/<YYYYMMDD-HHMM>.json`, committed. It holds checksums and settings, never data. An example:
 
 ```json
 {
@@ -108,7 +113,7 @@ The field names are a starting set: a project whose scripts already write run re
 - **`not_done` states what this run did not do**, in fields a report can read, so that a later report does not present the undone as done.
 - **`status` is one of `running`, `done`, `failed`, `interrupted`.** Failed and interrupted runs are kept and marked. A run resumed from its own checkpoint is the same run: its record keeps its name and its `outputs/` folder, goes back to `running`, and lists each interruption (when, why, the checkpoint it resumed from). `interrupted` is the final status only of a run that nobody resumed. An infrastructure failure (the host went down, a time limit set too low) is `interrupted`, never a failure of the method.
 - **A finished run is never overwritten.** Redoing or repeating it is a new run in the same experiment directory: a new record under `runs/` and a new folder under `outputs/`. A derived dataset that several experiments share sits in a versioned directory, and changed data is a new version.
-- **The data records its own facts too.** A fact about the data is written by the processing step that has it in hand (an invented example: the physical scale of an image, written by the step that extracts the image, while the header that states it is still open), to a fixed place that later steps read.
+- **The data records its own facts too.** A fact about the data is written by the processing step that has it in hand (for example the physical scale of an image, written by the step that extracts the image, while the header that states it is still open), to a fixed place that later steps read.
 
 **Training is resumable**: the same command, run again after a stop at any moment, carries on from the last checkpoint as if it had not stopped. Before the first full run, stop once at the first checkpoint and confirm that it resumes. A batch script works the same way: run again, it skips what is finished and says what it skipped. Where a run is many independent units (one per case, one per model call), each unit leaves its own small record.
 
@@ -117,7 +122,7 @@ The field names are a starting set: a project whose scripts already write run re
 A **costly run** below is one that would be expensive to repeat: hours of a card, money or the usage quota, an expert's or the user's time.
 
 - **The base first.** What a costly run stands on (the data version, the definition of the target, the tool or deployment it runs through) is settled before the run goes from its small trial to full scale, and when the user asks for the full run while one of these is open, say what is open before starting: work done on a base that later falls is overturned with it. The same holds layer by layer: the data is seen to be right before training, the target before the model, the metric before the figure drawn from it.
-- **What will count is written before the result exists**, in the README (the example's 跑之前定下的): the done-when of the run, naming the observation that would show it false; the control and the simple references; the criterion that separates "helps" from "a tie". Committed before the run, the hash shows it predates the results. A step designed after seeing results is labelled as such (*What a result may claim*).
+- **What will count is written before the result exists**, in the README (the example's *Settled before the run*): the done-when of the run, naming the observation that would show it false; the control and the simple references; the criterion that separates "helps" from "a tie". Committed before the run, the hash shows it predates the results. A step designed after seeing results is labelled as such (*What a result may claim*).
 - **A small run before the full one** (the common block's guardrail), on real data: one unit end to end, then a few, then all, inside the same experiment directory. A configuration that has already run in that place needs no second small run.
 - **The review before a costly run** (the common block: *Review before it counts*) reads the whole chain once more: prompts or configs, the flow, the scoring. What it is there to find is of this kind: a run record that names the wrong prompt hash, a metric computed only over the cases that had a label.
 
@@ -131,8 +136,6 @@ Looking is for understanding. Tuning parameters does not repair a wrong understa
 - **Process products go where the user can see them** while the work is still moving: the experiment's `preview/` folder (numbered step folders, input beside result, a short README saying what each step shows), so that they can steer early and correct a wrong turn in time.
 
 ## With an expert's reference
-
-This section holds only where the project works against a domain expert's reference: their annotations, drawings or statements.
 
 **An expert's statement outranks your own reading.** When what an expert said or drew disagrees with what you see in the data, the first hypothesis is that your definition is wrong. An expert's remark written off as "does not hold on this data" can leave months of methods built and validated against a wrong definition. Fixing criteria in advance and testing blind guard against tuning, and they do not guard against a wrong definition.
 
@@ -152,7 +155,7 @@ A conclusion says what was checked, and stops there.
 - **Candidates are compared along one path**: the same cases, display, scale and scoring. Every difference between the arms other than the intended one is written down the moment it is found and carried into the README and the report.
 - **Candidates are chosen by the user's statement of the task.** A proxy target you set yourself may guide a search; it does not decide between candidates.
 - **One set of data in several roles is checked role by role**: choosing the target, selecting the model, scoring, and any "ground truth" made the same way as the training target.
-- **A negative says what it negates** (the practice under the common block's sentence on negative results). Name what was tested and on which dimension it failed; one failed probe rules out that probe; a negative obtained with a cheap stand-in is "inconclusive". A blanket "fail" buries the findings inside it.
+- **A negative says what it negates.** Name what was tested and on which dimension it failed; one failed probe rules out that probe; a negative obtained with a cheap stand-in is "inconclusive". A blanket "fail" buries the findings inside it.
 - **What was added after seeing results is labelled post hoc** and reported apart from what was fixed in advance; it does not revise earlier conclusions. A tie by the advance criterion is written as a tie.
 - **Picked cases show how a method works, not how often.** With a small sample give counts, not percentages. Which cases are shown to the user is in the reports reference of this skill.
 - **A check is named for what it checks**: "locally stable", not "registration passed".
@@ -174,7 +177,7 @@ All of this guards against tuning toward the answer you hope for. It does not sh
 
 ## When something turns out wrong
 
-- **An incident during a run is repaired in place**, in the same directory: mark the affected cases and results, and put a dated line at the top of the affected experiment's README (the example's 事故).
+- **An incident during a run is repaired in place**, in the same directory: mark the affected cases and results, and record it, dated, in the affected experiment's README (the example's *Incidents*).
 - **In a comparison, every unit runs under one condition**: when a repair changes what the units see, results from before it and from after it are not put into one comparison. The earlier units are rerun from the repaired state, or kept apart and marked; a rerun that costs is the user's decision (next bullet). A change that is not a repair (a setting, a limit) waits for the next run and is noted for it.
 - **A defect found later is first measured.** List each earlier conclusion it touches and say which stand and which change; do the analysis that needs no rerun before deciding on one; rerunning at cost is the user's decision. Measured this way, a defect often costs no experiment. A conclusion that the defect shows never held is then corrected wherever it was written, as the records reference of this skill says (*Keeping records true*).
 - **A flaw in a shared step reopens the verdicts that passed through it** (the common block, *Look, understand, then trust*), the negative ones first: what was rejected because the faulty step showed it badly is checked and rendered again.

@@ -31,12 +31,32 @@ When a rule is added or changed on the user's word, their words go here in the s
 
 The block quotes the user only where the words are content of a rule (a question to answer, example messages, the phrases that switch an unattended run). The exchanges it was made from are in `docs/decisions/` and in the archived issue `docs/issues/archive/20261110-how-we-work-fixed.md`.
 
+### Principles
+
+- **The work is held to the same standard as what it builds … each done by the lightest means that settles it** (D20261130-12; the same sentence in `docs/design-principles.md` §3)
+  - 2026-11-30: 「尽量只做必要的检查吧。有一些明显不是必要的，或者直接看 HTML 就能解决的，就没必要全部做。我是担心有些 Agent 会曲解，导致所有的都要渲染一遍，这样的话就很浪费，也没有必要」; 「如果有一些用轻量工具（像 jq、rg 或者 Python 解析器之类的）就能解决的问题，就没必要上重的工具去渲染，能用简单的方法解决的，那肯定用简单的方法解决这应该是一个思路，都是通用的。」
+
+### Words
+
+- **A label for an option, a group, a row or a section is a digit or a Latin letter … never 甲乙丙** (D20261130-8)
+  - 2026-10-29, of options named 路一/路二: 「之后别再用这种路x的表达了，很奇怪，要么就123 ABC 方案x」
+  - 2026-10-31: 「不要用甲乙丙，我讨厌这种选项。用 1、2、3、ABC、小写 abc、罗马数字都可以，但不要用中文」
+  - 2026-11-30, after a list grouped 甲 to 戊: 「你成功踩到了雷点，我之前说过，不要用中文的序号.全部改掉」
+  - 2026-11-30, on the draft of the rule: 「还有小写的字母也可以用。正式的中文文档倒是无所谓，可以用一二三，但是甲乙丙一般都不会用，还有一点，本身它模板里自带了一些中文的序号表达，你就沿用它模板里的」
+- **Roles are main agent, subagent and user**
+  - 2026-11-30, of the Chinese word the sentence carried until then: 「你不觉得突然出现一个中文的用户很奇怪吗？不应该改成user吗？」
+
 ## experiments
 
 ### One line of work, one directory
 
 - **A smaller copy made to save cost**
   - Incident: in one project a request to save cost was read as "open smaller copies" and produced many directories; by that project's notes, the user had asked to let the running units finish and hold the rest back until cost allowed, all in the same experiment.
+- **The README gives an agent that was not there the whole of the experiment … in English**
+  - In one project, 2026-11-27, of experiment folders written in Chinese: 「注意，实验里的不是我读的，所以按照 language by audience 应该是英语」「主要是你Agent读的」
+  - 2026-11-30, in the skills repository, choosing English for every project: 「因为具体到 experiment 下面，我其实基本不会去翻实验的 readme，因为我大部分时候是直接和你对话，我会让你跟我复述一下或者简报一下。所以实验这一块我确实没有读的，那确实应该用英语。我记得当初设计 实验README，就是为了让你(agent)更快地掌握这个实验到底做了什么，结果是什么，结论是什么等来设计的。让你对实验有一个大致的全貌。」 (D20261130-7)
+  - The same day, on its reach and on what it holds: 「注意是实验的 README，项目的 README 我有时候还会看的。还有一点，怎么跑、怎么运行之类的，都应该需要将清楚，就是和实验相关的，任何有助于快速让 Agent 上手了解这个实验的内容等等」 (「将清楚」 is voice input for 讲清楚.)
+  - Until 2026-11-30 the reference said the user reads the file, gave the example in Chinese, and the example had no heading for how the experiment is run.
 
 ### Environment and upstream code
 
@@ -161,6 +181,13 @@ The block quotes the user only where the words are content of a rule (a question
   - 「确定所有内容都保存在本地且能推理后，再清除训练服务器上的内容」
   - A project still in development may keep things on the server: 「我们这个项目由于还在开发阶段，后面还有逐渐改动，新增…只需要及时取回本机就可以了。记住。」
 
+- **A job that stopped is restarted once its stop is understood … killed a second time, they need the card** (GPUs; D20261130-13)
+  - Incident: in one project, 2026-11-27, another user killed our service with sudo and a worker of ours brought it back two minutes later.
+  - The user then: 「要是别人主动kill我们的任务，就说明他的急需使用卡，我们就要主动让出来给他」「如果遇到kill了你都要记录一下」
+  - 2026-11-30, on the draft: 「但是你要注意点，有时候是训练自己出问题停掉了，这时候你要调查，别一刀切，不然就白浪费训练资源了。你需要分清楚、调查清楚。一般的话，如果被杀两次了，那确实是明显的意图，有些是误杀。要不定个两次是否合适？」
+- **Where several agents of the project start jobs, the main agent assigns the cards** (GPUs; D20261130-13)
+  - Incident: in one project, 2026-11-25, several agents of the same project took the same card twice in one night.
+
 ## reports
 
 ### Opening
@@ -235,6 +262,9 @@ The block quotes the user only where the words are content of a rule (a question
 
 ### Results are seen at a glance
 
+- **Ours and the newest are marked … What was not run keeps its row, column or panel** (D20261130-10)
+  - In three projects on three days running, of comparison figures and tables: 「哪个是我们目前最新模型，你要标出来的」「那如果没跑的，你就加上，数据可以空着」
+
 - **Where an effect is shown, it is seen at a glance**
   - 「需要展现效果时，展现方式要更直观，让人一眼就能看出来，而不是放在不同的块上很难比较」
 - **One case, or one comparison group, fits one screen**
@@ -303,7 +333,7 @@ The block quotes the user only where the words are content of a rule (a question
 - **Questions for people outside**
   - 「医生数据方面的问题最好做成一个HTML这样既可以展现问题，又有图像」
 
-### The folder is a package
+### The folder holds everything the page needs
 
 - **The folder can be handed to someone as it is**
   - 「我希望html是可以单独拎出来的」
@@ -311,6 +341,11 @@ The block quotes the user only where the words are content of a rule (a question
   - The user turned down a separate folder for one: 「我觉得是不是也没必要新建一个文件夹，你就直接放在原来那个」
 
 ### Checking and handing over
+
+- **Check the page with the lightest thing that can show the fault … Rendering is for what only the eye can judge** (D20261130-11)
+  - 2026-11-30, after the main agent rendered the reference's own example page to check three changed style lines: 「有一个问题啊，chrome去渲染有必要吗？」「尽量只做必要的检查吧。有一些明显不是必要的，或者直接看 HTML 就能解决的，就没必要全部做。我是担心有些 Agent 会曲解，导致所有的都要渲染一遍，这样的话就很浪费，也没有必要」
+  - On the first redraft: 「有一些问题，你直接用工具或者用 HTML 相关的解析就能分析出来有没有问题，而不是一切都需要上渲染。上渲染是比较重的活，你还要去读图片之类的。……然后渲染的问题，在最后一轮交付给用户之前做一次就好了吧。甚至有些都不需要渲染的」「不是自己傻乎乎去读超长的一个HTML你自己可以过滤啊」
+  - On a checking script proposed for the skill: 「但是你要注意它是通用的吗？如果不是通用的话，就用自然语言去要求它检查就可以了」
 
 - **Install nothing for this, whatever the installer**
   - 「卸载掉，没让你装。我自己会检查。」

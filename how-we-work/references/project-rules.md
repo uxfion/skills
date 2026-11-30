@@ -17,7 +17,7 @@ What is no rule stands in the project's documents (*What stands in neither*, bel
 
 ## Which file
 
-The examples are invented: a project that builds a model marking disease on photos of leaves, and a service that scores them.
+The examples are of a project that builds a model marking disease on photos of leaves, and a service that scores them.
 
 A convention file holds how the work is done: which cases an experiment is checked on, which approval a run needs, how the split is made, where a folder stays, how a report's panels are labelled. However specific to this project such a rule is, it goes with its kind of work, since that is when it is read. The list at the top of the rules file says what each kind covers; `hww.py add -h` prints the same list.
 
