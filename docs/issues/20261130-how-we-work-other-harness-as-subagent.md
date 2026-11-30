@@ -113,6 +113,98 @@
 - **材料在哪**：`20261130-how-we-work-real-use-problems-reference/agy-records/findings.md`（P11，第二轮第 5 点）。
 - **要定的**：那一句里「你自己的模型或 subagent」要不要包括用户派的别的 harness 的 worker。
 
+## 实际用法的简报（2026-11-30 夜，main agent 整理，给用户讨论用；没有改任何规则）
+
+用户：「Subagent 和 worker 还经常用的。这个先要了解实际情况，因为在各个项目中或多或少都用到过了，然后确定一下使用的习惯。然后给我一份简报，再跟我讨论，有一些需要让我确定的。」「有些是藏在他的memory中的」。
+
+main agent 自己读的：hc_deduction 的 `docs/conventions/subagents.md`、diffusion 的 `docs/rules.md`（*Codex workers (herdr)*），四个项目和本仓库记忆里讲派活、模型、用量的 12 条，通用块 *Subagents* 和 `subagents.md`。数字来自 agy 的调研（本张的 `agy/findings.md` 和 `from-agy-*.md`，验收时抽查过）。
+
+**三种派法都在用。**
+- Claude Code 自己的 subagent：四个项目 11 场会话 94 次派发。
+- 经 herdr 的 Codex worker：diffusion 45 个加 42 个打分会话，hc_deduction 26 个；两个项目各写了一套几乎相同的规矩。
+- 经 herdr 的 agy worker：本仓库 11-30 十个，做调研和第二意见。
+- ceus 不一样：用户直接开 Codex 当主会话，它自己派 subagent。
+
+**用户在各项目里说法一致的习惯。**
+1. 主对话只做指挥：计划、拆任务、写任务文件、验收、git、记录、问用户、分析和反思；不闲等，早看早纠正。
+2. 给人读的东西留在主对话：报告、论文、图，尤其主图；worker 只交数据、表、图背后的数。
+3. worker 在项目目录里干活，只写指定的文件夹。
+4. 用哪种 worker、哪一级模型，由用户按当时的用量定，隔几天就变（本仓库：主模型 Fable 时 subagent 用 Opus；diffusion：先是默认 Opus、重要的 Fable，后来全 Opus 加关键处问 advisor，极简单的 Sonnet；Claude Code 用量紧时活交给 Codex）。
+5. 同时最多 8 个，Codex worker 也算在内。（hc 一条 10 月的旧记忆还写着 5 个。）
+6. 任务没说死的，worker 自己定并汇报；实在定不了才停。
+7. 验收通过就关 tab；要返工在原会话里返。
+8. 工具坏了（Codex 卡死、要升级），主对话自己修，事后说。
+9. 省 Claude Code 的用量：一个 agent 一件有边界的事，不留长期盯着的，不为小事唤醒上下文很大的 agent。
+10. 数据在本机或项目的服务器上，哪个 harness 的 worker 都可以处理（diffusion，用户原话在本张前面）。
+
+**出过的事，按代价。**
+- 交出去以后主对话该做的掉了：46 个实验目录没提交；约 3 TB 权重留在训练机；217 次要汇报或比较的运行里 19 个 subagent 开跑前没有任何提交；转述 worker 结果时丢限定（19 起结论说过头里 11 起）。
+- worker 不知道自己是 worker：第一句话没说的 26/26 先跑了主 agent 的开场同步，第一句写明「你是 worker」的 2 个都没跑。
+- 任务说明漏了项目的约定：worker 读参考资料大多被截断，代价只落在任务文件没复述的那部分。自己的 subagent 也一样：该指明参考资料的 73 次里 27 次没指，压缩后 23 次里 17 次。
+- 给人读的页面和主图交给了 Codex：被叫停三次。
+- 等待和关 tab 的手法：属于 herdr 的用法。
+
+**现在的通用规则。** 通用块 *Subagents* 三句、`subagents.md` 六条，只说本 harness 自己的 subagent；模型写死（跟会话的模型，小检查用 sonnet / luna）；worker 一个字没有；「不碰 git」和「跑之前提交」互相冲突。
+
+**要用户定的，和 main agent 的倾向**（讨论中，一条都没拍板）：
+1. 通用规则管「交给别的 agent 的活」这一整类，自己的 subagent 和别的 harness 的 worker 用同一套；herdr 的命令留给 herdr 那个 skill（不是本仓库的），哪个 harness、哪个模型留给用户和项目。倾向：是。
+2. 谁定用哪种 worker 和模型：规则写「用户定；没说而活又大时问一句」，不出现模型名。倾向：是。
+3. 「给人读的留在主对话」是只对 Codex，还是对所有派出去的（Opus subagent 也不写报告页）。
+4. 派出去的实验，跑之前那次提交由谁、什么时候做。
+5. 上限 8 个是不是所有种类合计。倾向：是。
+6. 病人数据那一句要不要把「用户派的别的 harness 的 worker」写进去，还是留给各项目。
+7. `subagents.md` 重写后放哪：留在指针后面，还是把短的核心放回通用块。
+
+## 用户看过简报后说的（2026-11-30 夜）
+
+原话（语音输入，明显的错字已改；两处没听清的照录并标出）：
+
+- 「给人读的留在主对话，实际上我指的是留给 Claude Code，然后用 opus5.5 或以上的模型。因为 codex，也就是 OpenAI 的模型太不说人话了，我没法跟他沟通，而且他产出的那些文本叙述都非常不可读，然后画的图也没有品味。所以我才会说给人读的那些东西，然后再读出对话〔没听清，照录〕，这里指的是 Claude Code。还有一点，现在我们把 antigravity agy 也加进来了，Agy 的品味也是 Opus 5.5 级别的，所以它也可以胜任给人读的这份工作。但是 Codex 系列即使最高级别的 Astra 模型都不能胜任给人读的工作（报告、论文、图，尤其主图）。这个是我的本意。」
+- 「现在 agy 也进来了，agy 也可以作为 orchestrator 的主对话，Claude Code 也是可以作为 orchestrate 的主对话。但是 Codex 一般会作为 worker，因为 openai 模型 astra/sol 的特性，使得他非常的不可读，经常说一些人类听不懂难以理解的话。但是如果给他明确的任务和边界，他又做得非常好，甚至有时候做得比 AGY 的 neon 好。」
+- 「另外还需要注意一点，就是这种模型可能会经常迭代，过个一个月，就会有新的模型出来。」
+- 「关闭的话，一般是先 Ctrl+D 关掉 harness，然后再关 tab。」
+- 「还有一点，你要怎么设计一个和 worker 沟通交流的方法，或者说怎么去监控他有没有做完？有什么反馈，有什么你要去跟他说的话之类的，这一套沟通交流的通道。」
+- 「但是我这里你又搞不进去〔没听清，照录〕，你不要讲通用规则了。你说通用规则，我根本就不知道是 common 还是 Reference 里的某一个文件。」
+
+main agent 据此改的理解（简报里「要用户定的」第 3 条有了答案，另外几条的前提也变了）：
+
+- 「给人读的」这条线划在模型上，不划在主对话和派出去的之间：能做的是 Claude Code（Opus 5.5 或以上）和 agy；Codex 不做，最高一级也不做。
+- 谁当主对话：Claude Code 或 agy；Codex 一般当 worker，任务和边界给清楚时它做得很好。
+- 这些判断跟着模型换代走，一个月就可能变，所以规则文字里不能把模型名写成规则本身，要写成带日期、可以改的事实。
+- 关 worker：先 Ctrl+D 退出 harness，再关 tab。
+- 要设计的一块：和 worker 之间的沟通通道（怎么知道它做完了、它怎么反馈、main agent 怎么对它说话）。
+- 和用户说话时不说「通用规则」，每次说出是哪个文件：`common.md`（通用块）还是 `references/` 下的哪一份。
+
+## 沟通通道：用户接着说的，和已有的那套设计（2026-11-30 夜，讨论中，没拍板）
+
+用户：「还有很多东西要定，包括 worker 在哪里工作，哪个路径下工作。监控的话，是一个 work 一个监控，还是统一一个监控？因为要考虑到有多个 work，可能有一些先返回，有些后返回，还有要返工、要沟通的情况。如果输出太长的话，就没法通过herdr去获得就必须要让他写到文件里面。然后具体沟通怎么去实现。但是我记得我们之前有设计一套派发 sub agent 和主 Agent 沟通的策略，有一套通用的+定制的沟通的机制。」
+
+用户记得的那套是 2026-11-01 给各 skill 定的交接标准（spec `docs/specs/20261101-skills-handoff-standard-spec.md`，现行说法在 `docs/design-principles.md` §1、§6）。用户：「应该是就在我们的reference里面的呀」，随后说明意思：「就是指docs/specs/20261101-skills-handoff-standard-spec.md 对应在skills里的理念和思路。有在HWW中体现吗？」（main agent 中间一度把这句话读成「那套就是 how-we-work 的 `references/subagents.md` 加项目约定文件」，读错了。）
+
+main agent 逐条对照的结果（`how-we-work/references/subagents.md` 和通用块 `common.md`）：
+
+| 交接标准里的想法 | how-we-work 里有没有 |
+|---|---|
+| 任务说明必有三样：交回什么、能失败的完成条件、subagent 读不到的规矩（只派一层、不碰 git、做不完说什么） | 有，`subagents.md` *The brief* |
+| 接手的一方必须看的东西写进完成条件 | 有，同一条 |
+| 输入给路径；只能写一个文件夹；一样东西一个写的人 | 有，*The brief*、*One writer per file* |
+| 它的汇报只是线索 | 有，*Its report is a lead* |
+| 状态在文件里，不在对话里 | 只在通用块的原则里有一句；`subagents.md` 里任务说明和汇报都当成一段话，没说落成文件 |
+| 任务说明按读者分两处：给 main agent 的派发说明，给 subagent 读的任务文件 | 没有 |
+| 下一轮恢复原来的那个；恢复不了就派新的，给同一份任务文件和记录 | 没有 |
+| 其余按任务写，怎么做交给接手的一方 | 没有明说 |
+| 攒到停顿处一条消息问用户，等不了的立刻提醒 | 只在 `unattended.md` 里有 |
+
+结论：核心的契约搬过来了，三样没搬：落成文件、按读者分两处、恢复原会话。两个项目给 Codex worker 自己摸索出来的 `TASK.md`、结果文件、「崩溃后续跑而不是重开」，正是这三样。
+
+main agent 的方向（没拍板）：把这三样补进 `references/subagents.md`，再加交接标准本身也没有的「中间」（worker 的身份、途中的进度、怎么知道做完、几个同时跑、收尾）；项目自己的选择留在各项目的 `docs/conventions/subagents.md`。
+
+## 用户定了的（2026-12-01 凌晨）
+
+记在 `docs/decisions/202612.md`：D20261201-1（how-we-work 里不再提病人数据，已改）；D20261201-2（跑之前的提交仍只归主对话；几套常用的派法不带日期，派之前问用户用哪一套；终端状态和文件并用）。上面「2026-11-30 夜」各节里有几段其实写在 12-01 零点以后。
+
+herdr 的「integration」（用户问的那个钩子）：本机一个都没装（`herdr integration status`）。按 herdr 0.9.5 的文档，Claude Code 和 Codex 的 integration 报的是会话标识，用来在 herdr 的服务重启后恢复会话；它们的状态（空闲、在干活、做完、卡住）仍然是 herdr 读屏幕判断的，装了也不变。装不装是用户的机器配置，没有动。
+
 ## 调研材料放在哪（2026-11-30 分好）
 
 这张 issue 的材料都在 `20261130-how-we-work-other-harness-as-subagent-reference/`（不入 git），先看里面的 `sources.md`：它列出每个文件是什么。四份纵向报告整份搬进了各自的 issue；五份横向报告按小节摘了和本张有关的部分（`from-agy-*.md`），原件留在 `20261130-how-we-work-real-use-problems-reference/`。

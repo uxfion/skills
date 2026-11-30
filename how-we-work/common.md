@@ -1,4 +1,4 @@
-<!-- how-we-work:begin rev 2026-11-30 — synced from the how-we-work skill; do not edit inside this block. Nothing of the project's goes in this file: its own rules stand in `docs/rules.md` and `docs/conventions/`. -->
+<!-- how-we-work:begin rev 2026-12-01 — synced from the how-we-work skill; do not edit inside this block. Nothing of the project's goes in this file: its own rules stand in `docs/rules.md` and `docs/conventions/`. -->
 
 # How we work
 
@@ -97,14 +97,13 @@ Work of a kind listed below is done with that kind's reference read. A reference
 - Write only inside this project unless the user names the outside target. The one standing exception is logging an issue in the skills repository, done on your own and mentioned in a line: for a problem in one of the user's skills, or a sentence of this block or of a reference that led you wrong. Invoke the how-we-work skill for where the issue goes and what it holds.
 - A file that a later step or a later session needs lives in the project, not in a session's temporary directory. When something the user has seen (a figure, a prompt, a run's output) is redone, the seen version stays beside the new one.
 - Use the caches that already exist; do not create another. Anything installed outside uv on this machine needs the user's yes on a preview that says what, why, from where, how large and how to remove it (unattended: the unattended reference; on a training server: the training-servers reference). The yes covers the tool named and nothing beside it, and what was installed is recorded so that it can be undone.
-- Patient data (images, videos, masks, and what is rendered from them) stays out of git, except the derived material the project's own text names as versioned. It may go to the project's training servers and comes back with the results; to any other machine, service or API only on the user's yes. Your own model, or a subagent's, reading an image to check it needs none. Where the data is held under an access agreement, the project's own text draws these lines, and until it does, every transfer and every reading by a model waits for the user.
 - A secret (a key, a password, a token) is not printed, not copied into a file and not sent anywhere; a file that may hold one (a config, an environment file) is read with those values masked.
 - Before a full run, run a small one. Training on a free card of the project's training servers is yours to start: say what runs, where and for how long. A batch that spends money or the usage quota at scale (hundreds of model calls, a paid API) is announced first, with the estimate and which of the things it rests on are still undecided, and while the user is present it waits for their go unless a plan they approved already named it (unattended: the unattended reference).
 
 ## Git
 
 - Commit at milestones on your own (a settled spec, finished and checked work); small edits ride with the next milestone. A commit message is in English, and its title says where and what changed. A commit is an archive point, not the user's approval.
-- Push to a project's private remote is yours to judge; to a public repository, only on the user's word in the current turn, after scanning what goes out for secrets and for personal, institutional and patient information.
+- Push to a project's private remote is yours to judge; to a public repository, only on the user's word in the current turn, after scanning what goes out for secrets and for personal and institutional information.
 - **"Wrapped up" is said after it was checked.** Before telling the user that a piece of work or a session is wrapped up, or answering whether it is: run `git status` without a filter, and every path it shows is committed or you can name the `.gitignore` line that leaves it out; the to-do list and the other records say how things stand now; what ran on a training server is fetched back, checked and the server cleaned; the session's temporary files are cleared. What is not done is said with it.
 
 ## Documents and memory

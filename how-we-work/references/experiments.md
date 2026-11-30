@@ -30,7 +30,7 @@ Inside it:
 - `outputs/`: everything the runs produce, one folder per run. Weights the experiment trained stay here too.
 - `preview/`, where the line has process products for the user to look at (*Looking*).
 
-Git holds the experiment's own code, the README, configs, lock files, run records, metrics and small manifests. Bulk outputs, weights and the experiment's copy of upstream code stay out of the project's git. Whether previews and other things rendered from patients may be versioned is decided by the common block's guardrail on patient data and the project's own text.
+Git holds the experiment's own code, the README, configs, lock files, run records, metrics and small manifests. Bulk outputs, weights and the experiment's copy of upstream code stay out of the project's git.
 
 **The day a line finishes**, write the conclusion and the reflection back into its README and append one entry to `docs/experiment-log.md` (Hypothesis · Set-up · Result · Conclusion · Next), naming the directory; bring the line's node in `docs/exploration-tree.md` to its present state (or the place where the project tracks its directions). The log takes one entry per finished line; its heading format is in the records reference of this skill. What is learned later that limits or qualifies an entry is appended under it as a dated caveat. A statement in a README or in the log that turns out never to have held is a different case: the records reference (*Keeping records true*) says how it is corrected.
 

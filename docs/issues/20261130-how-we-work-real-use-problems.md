@@ -480,7 +480,7 @@ main agent 交清单时用了甲乙丙丁戊分组。用户：「你成功踩到
 - 经 herdr 那份（`agy/`）本来就在那张 issue 的文件夹里。
 - 留在本 issue 文件夹的：四份横向报告的原件、两份任务说明、main agent 退回的意见（`review/`）。
 
-## 会话结束时的状态（2026-11-30 20:20 北京；换会话后先读这一节）
+## 会话结束时的状态（2026-11-30 20:20 北京；已被文末 2026-12-01 的一节接替）
 
 用户：「因为我这个对话已经很久了，所以我需要收尾掉，暂时先不处理。你看一下还有什么没有整理或保存的吗？」
 
@@ -501,4 +501,65 @@ main agent 交清单时用了甲乙丙丁戊分组。用户：「你成功踩到
 - 分到各张 issue 的 `from-agy-*.md` 是按小节标题摘的，没有逐份打开核对。
 - 调研顺带发现、不属于规则、要用户自己决定的两件：Codex 的提权请求由自动审核代批（`~/.codex/config.toml` 里 `approvals_reviewer = "auto_review"`）；diffusion 的工作区还有 82 项未提交或未跟踪，训练服务器上 4.54 TB 的清理还挂着。
 - 发布（推送、重装、各项目同步）没有做，等大版本。
+
+## 会话结束时的状态（2026-12-01 01:10 北京；换会话后先读这一节）
+
+用户：「你目前的进度全部保存一下吧，我后面要新开对话继续跟你聊。收尾，然后保存到文件，包括这次你问我的一些问题，当前进度，下次继续」。
+
+这场会话（2026-11-30 晚到 12-01 凌晨）把十张 issue 一张一张往下做。每一处的决定在 `docs/decisions/202611.md`（D20261130-7 到 -15）和 `docs/decisions/202612.md`（D20261201-1、-2），用户的原话同时在 `docs/how-we-work-sources.md`。全部在本地，没有发布：通用块 `how-we-work/common.md` 在工作区是 `rev 2026-12-01`，各项目用的仍是 `2026-11-23.1`；本地 39 个提交没推送。
+
+### 十张 issue 各自到哪了
+
+| # | issue | 状态 |
+|---|---|---|
+| 1 | 参考资料到时机没被读（`20261126-…-references-not-read-at-trigger`） | 第二步做了：`common.md` *When to read what* 重写（D20261130-14）。留着的见下面「没做完的」 |
+| 2 | 把活派出去（`…-other-harness-as-subagent`） | **做到一半，下次从这里接**，见下一小节 |
+| 3 | 收尾（`…-wrap-up-declared-done`） | 已改：进了 `common.md` *Git*（D20261130-15） |
+| 4 | 汇报页（`…-report-pages-rework`） | 已改：三线表、交路径、标出我们的和最新的（-10）；检查用轻的办法（-11） |
+| 5 | 实验结论说过头（`…-experiment-conclusions-overstated`） | 没开始。main agent 提过在 `common.md` *Review before it counts* 的复查时机里补「把结论报给用户之前」，用户没有回答 |
+| 6 | 谁定什么的两头（`…-acted-when-asked-to-discuss`） | 没开始 |
+| 7 | 提问和说话（`…-asking-and-speaking`） | 能改的已改：标签不用甲乙丙进了 `common.md` *Words*（-8）；其余留作发布后重数的指标 |
+| 8 | 项目里的规则和记忆（`…-lessons-kept-only-in-project-memory`） | 没开始 |
+| 9 | 实验 README 的语言（`…-experiments-readme-language`） | 已改（-7） |
+| 10 | 共享训练服务器（`…-shared-server-etiquette`） | 已改：被杀第二次让卡（-13） |
+
+另外做了的：各份参考去掉示例的「虚构」标注，`docs/meetings.md` 的两个小标题不带序号（-9）；「能用轻的办法就不上重的」写进设计原则 §3 和 `common.md`（-12）；how-we-work 里不再提病人数据（D20261201-1）。
+
+### 第 2 张（派活）做到哪，下次怎么接
+
+先读那张 issue 最后五节（「实际用法的简报」到「用户定了的」）和 D20261201-2。已经有的：
+
+- 实际用法和用户的习惯查清了，写成了简报。
+- 用户的本意：给人读的（报告、论文、图，尤其主图）由 Claude Code（Opus 5.5 或以上）或 agy 做，Codex 不做；主对话是 Claude Code 或 agy，Codex 当 worker，任务和边界清楚时做得很好；模型会常换；关 worker 先 Ctrl+D 再关 tab。
+- 用户定了的：跑之前的提交仍只归主对话（worker 写好先报，主对话提交后才跑）；`references/subagents.md` 里维护几套常用的派法，不带日期，派之前问用户用哪一套；终端状态和文件并用（短的从终端读，长的或成文档的写文件）；how-we-work 不提病人数据。
+- 对照过 2026-11-01 的交接标准：`references/subagents.md` 搬了契约的核心，漏了三样（落成文件、任务文件单独写给接手的一方、中断后恢复原会话）。
+
+**下一步**：起草 `references/subagents.md`（在现有六条上补，不推翻），整份给用户看，把「具体怎么交接」写成具体的样子：发给 worker 的第一句话；任务文件里有什么；什么时候读终端、什么时候读文件；几个 worker 同时跑时谁先做完谁先被处理；返工回原会话；验收后怎么收；派出去以后仍归主对话的事。随它一起要动的：`common.md` *Subagents* 三句和 *When to read what* 里「Sending a subagent」那一行（都改通用块，先给用户看）；`references/literature.md` 里指向 subagents 的一句。
+
+### 问过用户、还没有答案的
+
+1. 起草时放进去的四套派法对不对：Claude Code 自己的 subagent 同级模型；低一级模型；Codex worker；agy worker。
+2. herdr 的 integration 要不要装（本机一个都没装；它帮的是服务重启后恢复会话，不改状态判断）。这是用户机器上的配置，main agent 没动。
+3. 讲用户自己身份的三处留不留（推公开仓库前扫个人和单位信息；共享服务器上不带用户的身份；对外请求不带邮箱）。main agent 留着了，等用户一句话。
+4. 第 5 张：要不要补「报结论之前复查」这个时机。
+
+main agent 自己定了、告诉过用户、用户没有反对的：同时最多 8 个是各种 worker 合计；规则里不出现模型名；监控写要求（谁先做完主对话谁先知道），不规定用「一个 worker 一个等待」还是「一个循环轮询」，两种都跑通过，出过事的是一条命令依次等几个。
+
+### 没做完的，各张 issue 里也记着
+
+- 第 1 张：通用块第一段「参考资料更严的地方会明说」那句承诺，12 处没兑现，没动；Codex 上参考资料读不读得全，要发布后实测。
+- `references/subagents.md` 里写死的模型名（`sonnet`、`luna`）还在，随第 2 张的重写拿掉。重写后的短核心要不要放回 `common.md`，是留着的后手：发布后两周重跑扫描，触发仍然不行再考虑。
+- 发布：推送要用户当轮点头（这是公开仓库，推之前照 `docs/rules.md` 扫一遍）；然后 `skills update -g`、本仓库和各项目同步、对账。对账时要做的已经记在各条决定里：删 hc_deduction 的记忆 `experiment-folders-english.md`，清 ceus `docs/conventions/reports.md` 的旧句「Package the whole date folder」，各项目约定文件里指向被删、被改小节的地方。
+- 发布两周后重跑调研的扫描（`scan_cc.py` 等，在第 1 张的参考资料文件夹），和这次的数字比：整份读过参考的比例（18%）、收尾失守、`git status` 接过滤（29 次）、提问缺背景、途中提问不理。
+
+### 这场会话里用户对怎么干活说的，都进了记忆
+
+意思和思路不变的文字优化直接改、事后说（`owner-of-this-project`）；只做改动需要的检查（`checks-in-proportion`）；说规则在哪时说出文件名，不说「通用规则」（`name-the-file`）。
+
+### 收尾时核对过的
+
+- 不加过滤的 `git status`：干净。本地 39 个提交没推送。
+- 待办 B4、B5 两行、记忆 `how-we-work-status.md` 是现状。
+- 没有在跑的 subagent 或后台命令；这场会话没有开 herdr 的 tab；没有碰训练服务器。
+- 会话临时目录里的脚本都是一次性的，已清掉。改过示例页后的渲染截图在第 4 张 issue 的参考资料文件夹里（不入 git）。
 

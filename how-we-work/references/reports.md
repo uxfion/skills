@@ -218,7 +218,7 @@ A report lives at `reports/<YYYYMMDD>/<task>/` (the layout reference of this ski
 
 - Every image and video the page shows is copied into the report's own `figures/`, grouped by task or case, and linked relatively, as files and not as base64 inside the page. A README in `figures/` says which path or script each file came from.
 - A version derived from a page (a Word file, a talk page, a page for another reader) lives in that report's folder, with its build script and a note on how it is built. It gets no folder of its own.
-- In git: the page, the scripts and small manifests. For images, videos and models made from patient data, the common block's guardrail on patient data holds.
+- In git: the page, the scripts and small manifests.
 - **A summary over a stretch of time** (before a group meeting) is a report like any other: its task folder is `reports/<the date it is written>/meeting-summary/`. It states the period it covers and uses its own copies of the figures. The dates of the work come from the records; a folder's date is not the date of its content.
 
 ## Checking and handing over
