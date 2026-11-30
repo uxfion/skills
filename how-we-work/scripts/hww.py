@@ -35,10 +35,11 @@ WORDS = {
 OK, ACT, CANNOT = 0, 1, 2
 COMMON = Path(__file__).resolve().parent.parent / "common.md"
 COMMON_ENV = "HOW_WE_WORK_COMMON"
-# A convention file adds to one reference of the skill and carries its name. Three references take none: two are
-# about the skill itself, and project-rules says where a project's own rules go.
+# A convention file adds to one reference of the skill and carries its name. Four references take none: two are
+# about the skill itself, project-rules says where a project's own rules go, and training-servers is the part of
+# experiments read before a run leaves the local machine: what a project adds to it stands in its experiments file.
 REFERENCES = Path(__file__).resolve().parent.parent / "references"
-NOT_KINDS = {"adopting", "maintaining", "project-rules"}
+NOT_KINDS = {"adopting", "maintaining", "project-rules", "training-servers"}
 CONVENTIONS = Path("docs") / "conventions"
 # The line under a convention file's title. It is the script's piece of the file: add writes it, sync writes it where
 # it is missing and brings a former wording of it up to date.

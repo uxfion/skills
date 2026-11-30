@@ -357,7 +357,7 @@ class Rules(Base):
     def test_add_writes_the_list_and_sync_brings_a_stale_one_up_to_date(self):
         self.put(b"# Project\n\n" + BLOCK + b"\n")
         made = self.project / "docs" / "rules.md"
-        kinds = sorted(f.stem for f in REFERENCES.glob("*.md") if f.stem not in ("adopting", "maintaining", "project-rules"))
+        kinds = sorted(f.stem for f in REFERENCES.glob("*.md") if f.stem not in ("adopting", "maintaining", "project-rules", "training-servers"))
         self.assertNotIn("other", kinds)
         self.assertEqual(self.run_entry("add", "rules", cwd=self.project),
                          (0, [{"code": "ok", "file": "docs/rules.md", "created": True}], ""))
@@ -434,7 +434,7 @@ class Heads(unittest.TestCase):
     def test_each_kind_has_a_head_and_the_block_carries_its_trigger(self):
         common = (ENTRY.parent.parent / "common.md").read_text(encoding="utf-8")
         for path in sorted(REFERENCES.glob("*.md")):
-            if path.stem in ("adopting", "maintaining"):
+            if path.stem in ("adopting", "maintaining", "training-servers"):  # the last is reached from experiments
                 continue
             with self.subTest(reference=path.name):
                 lines = path.read_text(encoding="utf-8").splitlines()

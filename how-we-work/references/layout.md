@@ -12,12 +12,12 @@ The common block in the project's `AGENTS.md` says which record takes what; this
 
 The user steers several projects and comes back to each after days or months; a later session picks the work up with no memory of this one. Both find a thing by where it is and what it is called, without opening it. Two things therefore hold everywhere:
 
-- **One home per kind of thing.** A kind of content lives in one place, and a file lands in the home of its kind the moment it is created. Files left where they were made are what the user has to stop and ask about: 「现在各种根目录下的 MD 文件都很散落，我觉得应该是放在 docs 下面的」; 「为什么在项目根目录下会有 local API 这些东西啊？乱放啊？」
+- **One home per kind of thing.** A kind of content lives in one place, and a file lands in the home of its kind the moment it is created. Files left where they were made (Markdown files scattered over the root, a tool's output beside the code) are what the user has to stop and ask about.
 - **`README.md` holds the project's only directory map.** `AGENTS.md` holds the common block and nothing of the project's, `docs/goal.md` the direction; neither repeats the map. (An existing project whose records are not in the default places names those few places in its `docs/conventions/layout.md`: the adopting reference.) A place that is not on the map does not exist for the next reader.
 
 ## The default map
 
-This is the default for a new project. A project whose map differs follows its own `README.md`, and gives the reason for each difference in its own layout file (`docs/conventions/layout.md`). An existing project keeps the directories and the names it has; in one project the user said so of its experiment folders: 「已经有的就不用改了，未来新的，从新在开始就执行这个命名方式」. Bringing an existing project onto this map is a change of the map (below) and waits for the user.
+This is the default for a new project. A project whose map differs follows its own `README.md`, and gives the reason for each difference in its own layout file (`docs/conventions/layout.md`). An existing project keeps the directories and the names it has (*Names*). Bringing an existing project onto this map is a change of the map (below) and waits for the user.
 
 The last column says whether git tracks the thing. For the inside of an experiment's or a report's folder, that kind's reference has the list. The common block's guardrail on patient data stands above every "yes" in the column.
 
@@ -61,17 +61,17 @@ Where the project stands has no row, because it has no file of its own: what is 
 ## Names
 
 - **Each kind of thing has one form of name**, the one the map gives it. In a project that began with this map, a new thing takes the form the map gives its kind. In an older project whose things are named otherwise, existing names stay, and whether new ones take the default form from now on is the user's to say once (asked at adoption); until they have said, a new thing takes the form its kind already has there.
-- **A name tells what the thing is and when it was made, without opening it.** This is the user's test. They asked for dated, topic-named experiment folders (「尽量保持{日期}_{实验主题}的命名格式」) when a listing no longer showed them 「最新进度和主题（做了什么）」. The date first, so that a listing sorts by time, and a topic in the user's words that says what was done are what must hold; how the date and the words are joined is the project's (the map's paths show the default). A version mark or a running number is added to a name that already says what the thing is (`overview-v2.png`).
+- **A name tells what the thing is and when it was made, without opening it.** This is the user's test: a listing shows the latest progress and what was done. The date first, so that a listing sorts by time, and a topic in the user's words that says what was done are what must hold; how the date and the words are joined is the project's (the map's paths show the default). A version mark or a running number is added to a name that already says what the thing is (`overview-v2.png`).
 
 ## A new directory or kind of file
 
 - **A new top-level directory needs content that no existing home covers.** It is a change of the map: show the user what it would hold and why no existing place takes it, and on their yes add it to the README map in the same change.
-- **A folder tells what it holds.** A top-level directory, and any folder whose name and whose parent's README do not already say what is inside and how its contents are named, gets a README or an index. The test is the user's: 「不然我怎么知道你具体哪个文件夹干了什么？」
+- **A folder tells what it holds.** A top-level directory, and any folder whose name and whose parent's README do not already say what is inside and how its contents are named, gets a README or an index, so that the user can tell which folder did what without opening it.
 - **A new kind of record** (a file that will collect entries) states its entry format at its top before the first entry goes in, and gets a row in the README map.
 
 ## Changing the map
 
-Moving a kind of thing, renaming a top-level directory or bringing an older project onto the default map is a design, and the user decides it. What they need to see is the map itself, before and after: 「你先理清，然后给个大致的版本，不用太详细，给我预览一下，特别是文件结构这一块，什么东西？应该放在哪？」
+Moving a kind of thing, renaming a top-level directory or bringing an older project onto the default map is a design, and the user decides it. What they need to see is the map itself, before and after, as a rough preview: what goes where, the file structure above all.
 
 After a move, two things hold:
 
@@ -82,9 +82,9 @@ After a move, two things hold:
 
 What happens to the old thing depends on who may still need it.
 
-- **A version the user has seen stays beside the new one**, as the common block's guardrail says. Here is what that takes. It covers what the user judges by comparing: a figure, a prompt, a run's outputs, a review or a proposal they read. The new version gets a name of its own (a version mark on the same name, `overview-v2.png` beside `overview-v1.png`; a new run folder) and the seen one is left exactly as it was. A text document under git has its history instead, and a report is a snapshot (the reports reference). The user compares versions and goes back to earlier ones, and has said so in three projects: 「之前的版本记得保存在figures对应的目录下，这样要是不满意可以恢复」; 「可以。之前跑的不能直接被覆盖。」; 「之前探索的实验也不要删掉，可以保留，后面可以回顾反思，这非常重要。」
+- **A version the user has seen stays beside the new one**, as the common block's guardrail says. Here is what that takes. It covers what the user judges by comparing: a figure, a prompt, a run's outputs, a review or a proposal they read. The new version gets a name of its own (a version mark on the same name, `overview-v2.png` beside `overview-v1.png`; a new run folder) and the seen one is left exactly as it was. A text document under git has its history instead, and a report is a snapshot (the reports reference). The user compares versions, goes back to an earlier one when the new one does not satisfy, and looks back on earlier explorations.
 - **What git tracks is changed or removed in git.** Its history is the old version; where a reader would look for the old text, name the commit (`git show <commit>:<path>`).
-- **What git cannot bring back goes to `archive/<YYYYMMDD>/`**, the date being the day it was moved there: files outside git, large outputs, environments, clones, an issue's reference folder when the issue closes, material no longer needed. The archive is the project's recycle bin, as the user defined it: 「不能取消archive，这是存档备份的地方，要按照日期归档，这样误删的可以随时找回，需要迁移或者删除或者重构等找不回旧版本的东西都可以放在archive，按日期存档，不入库，旧的，不需要的，没有用的材料也可以放进去，就是备份和删除的仓库。」 Each dated folder has an `INDEX.md` that lets a later reader put anything back without asking. An invented example (the names, the paths and the commit are made up):
+- **What git cannot bring back goes to `archive/<YYYYMMDD>/`**, the date being the day it was moved there: files outside git, large outputs, environments, clones, an issue's reference folder when the issue closes, material no longer needed. The archive is the project's recycle bin and its backup: dated, outside git, the place from which what was deleted, moved or rebuilt by mistake is put back. Each dated folder has an `INDEX.md` that lets a later reader put anything back without asking. An invented example (the names, the paths and the commit are made up):
 
   ```markdown
   # archive/20260402：目录迁移时换下来的东西
@@ -107,11 +107,11 @@ What happens to the old thing depends on who may still need it.
 The common block's guardrail gives the core: a file that a later step or a later session needs lives in the project. The whole rule goes by who will need the file after this session.
 
 - **Nobody will: the session's scratch directory.** Downloads on their way somewhere, staging copies, one-off scripts, intermediate output that minutes can recreate. It is cleared at milestones.
-- **A resumed session, the user or a later reader will: the project**, in the home of the work it belongs to: the experiment's folder for a run's intermediate results, the issue's reference folder for the material of a design or a review, the git-ignored `research/scratch/` for the progress of a long survey. A session can end at any step, and its scratch directory ends with it: 「可能会因为5h token 的使用量限制而暂停，所以你需要 scratch 保存中间文件和进度。这样断点后也能快速恢复。这点你在记忆中记一下，我提过好多遍了。」
+- **A resumed session, the user or a later reader will: the project**, in the home of the work it belongs to: the experiment's folder for a run's intermediate results, the issue's reference folder for the material of a design or a review, the git-ignored `research/scratch/` for the progress of a long survey. A session can end at any step (a usage limit pauses it), and its scratch directory ends with it.
 - **Outside the project: only when the user names that place for that task.** What the user is to look at reaches them as a path inside the project.
 
   Dated hints from one machine of the user's, where the project sits on a Linux side beside a Windows desktop and a synced drive; another machine has other places, and the rule above is what carries over:
 
-  - 2026-10-26, of scratch files: 「临时文件夹也不要用windows上的」.
-  - 2026-11-03, of material put in the desktop's download folder for review: 「审阅材料放download这个不是我的偏好。如果我特地指出放 Windows+downloads，那就可以做，但是默认你不要这么做」.
-  - 2026-11-04, of a file put on the synced drive: 「就我强调你放 Synology，你才放。一般的话，你就放在 archive 中或者报告中啊」.
+  - 2026-10-26: scratch files do not go to the Windows side.
+  - 2026-11-03: material for review goes to the desktop's download folder only when the user names it.
+  - 2026-11-04: a file goes to the synced drive only when the user names it; otherwise to the archive or a report.

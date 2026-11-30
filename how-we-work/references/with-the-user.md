@@ -13,7 +13,7 @@ The common block has the rules of every turn (*Who decides what*, *Asking, and s
 - **A more fundamental way.** When their plan looks like a detour, name the more fundamental way and ask whether its conditions hold; once they keep their plan, carry it out well.
 - **Looking that produces something.** A message that asks you to look leaves the thing asked about unchanged; what the looking itself produces (a survey's notes, the papers it saves) is written as that kind of work's reference says.
 - **An option the user turned down while exploring** records what worried them then, and may be recommended again with the reason the worry no longer bites.
-- **After a compaction in the middle of a design discussion**, read the original conversation before the next proposal (「你把我们原来的对话找到，阅读一下上下文，再跟我说」).
+- **After a compaction in the middle of a design discussion**, find the original conversation and read it before the next proposal.
 
 ## Showing a design
 

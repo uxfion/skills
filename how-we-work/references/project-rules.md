@@ -55,7 +55,7 @@ An older convention file may carry the headings `## This project only` and `## T
 
 The one home of where the project's rules came from, kept in Chinese.
 
-Grouped by the file the rule stands in; one bullet per source: the rule's first words, the date, the scene, the user's words in 「」. Where a decision or an issue already holds the exchange, the bullet gives its id. A rule nobody said says who proposed it and from which case. A bullet is appended when the user approves or changes a rule, and when a rule moves its bullets move with it. The words behind the common rules are kept with this skill, not in the project.
+Grouped by the file the rule stands in; one bullet per source: the rule's first words, the date, the scene, the user's words in 「」. Where a decision or an issue already holds the exchange, the bullet gives its id. A rule nobody said says who proposed it and from which case. A bullet is appended when the user approves or changes a rule, and when a rule moves its bullets move with it. The words behind the common rules are kept in the skills repository (`docs/how-we-work-sources.md`), not in the project.
 
 The file is read to check where a rule came from or how far it was meant to reach; the rule text is what is followed.
 

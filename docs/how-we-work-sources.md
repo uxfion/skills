@@ -1,0 +1,654 @@
+# how-we-work: where the common rules came from
+
+The common rules (the block, `how-we-work/common.md`, and the references under `how-we-work/references/`) were distilled from what the user said and from what went wrong in the projects. The rule text is what is followed. This file is consulted in three cases: before changing a rule, to see what it was made from; when a rule's reach is in doubt; when a rule may have drifted from what was said.
+
+## Three sets of rules, three sources files
+
+This repository is the place where how-we-work is written, and it is also a project that uses how-we-work. So three sets of rules meet here, each with its own sources file:
+
+| Rules | Where the rules are | Where their sources are |
+|---|---|---|
+| The common rules, the same in every project | this repository's `how-we-work/common.md` (the text of the block in each project's `AGENTS.md`) and `how-we-work/references/*.md` | this file |
+| The design principles for building skills | this repository's `docs/design-principles.md` | this repository's `docs/design-principles-sources.md` |
+| One project's own rules | that project's `docs/rules.md` and `docs/conventions/*.md` | that project's `docs/rules-sources.md` |
+
+This repository's own `docs/rules.md` belongs to the third row: sources for it go to this repository's `docs/rules-sources.md`.
+
+## Entries
+
+Grouped by the file a rule stands in, then by its section; an entry moves with its rule.
+
+- **The rule's leading words**, as the rule text has them: search this file for them.
+  - The user's words, verbatim, in 「」, with the scene in a few words before them where it is known.
+  - `Incident:` what happened in a project, where that is what the rule was made from.
+  - A date where a record gives one; the id of a decision or an issue where that already holds the exchange.
+
+Words a rule has the agent recognise or use (the phrases that switch an unattended run, example messages, a placeholder in a template) are part of the rule and stay in it.
+
+When a rule is added or changed on the user's word, their words go here in the same change.
+
+## common block
+
+The block quotes the user only where the words are content of a rule (a question to answer, example messages, the phrases that switch an unattended run). The exchanges it was made from are in `docs/decisions/` and in the archived issue `docs/issues/archive/20261110-how-we-work-fixed.md`.
+
+## experiments
+
+### One line of work, one directory
+
+- **A smaller copy made to save cost**
+  - Incident: in one project a request to save cost was read as "open smaller copies" and produced many directories; by that project's notes, the user had asked to let the running units finish and hold the rest back until cost allowed, all in the same experiment.
+
+### Environment and upstream code
+
+- **Each experiment owns its environment**
+  - 「你新建一个环境代价也不大啊，你只要确定了 pyproject.toml 就行了，其他都非常快」
+- **`repos/<repo>/` is the reference copy … It is not pinned**
+  - 「Repos也不一定一定要去锁吧，为什么一定要锁定呢？它更新了，你也可以pull下来嘛」
+- **Upstream code has two copies with two jobs**
+  - 「repo 中留一份，experiment 留一份，experiment 那份可以自己改」
+  - 「不要去动上游的东西」
+- **Weights stay with the code that uses them**
+  - 「本身权重就是在 repos 里面或者在 experiment 里面，为什么你会单独把所有的权重放在一个位置呢？」
+
+### Run records
+
+- **The commit in the record is the code that ran**
+  - Incident: one project had to write an early run's model down as "presumed, no written evidence".
+- **Whatever can change under a comparison is recorded per run**
+  - Incident: one harness updated itself in the middle of a campaign, and the change could be dated only from file times.
+- **Training is resumable**
+  - After a run was lost: 「你要记住，以后这种训练的都需要有断点续训」
+
+### Before a run
+
+- **The base first**
+  - After a large batch of model runs on a base that then came into doubt: 「应该把这两个问题全部解决以后，我们再去做下一步。不然的话，前面做的再多工作也是徒劳，后面也会被推翻。」
+  - Of their own order: 「我当时没有想清楚，就直接让你去跑了」
+  - 「在训练前一定要把数据基础做好，你要是数据集做得很烂，再怎么训练也是差的」
+- **The review before a costly run**
+  - Incident: before one such run the review found several defects, among them a run record that named the wrong prompt hash and a metric computed only over the cases that had a label.
+
+### Looking
+
+- **Looking is for understanding**
+  - The user, stopping a line of parameter tuning: 「你要看图、理解图、反思问题，之前为什么画错，之前定义了什么，这样下次不会再犯这类问题」
+  - 「调参根本就解决不了根本上的问题，下次换一个病例，或者换一个视频你还是会犯，根本上的问题是你对这个问题的理解、认知，以及背后潜在的那些规则，还有包括医学知识」
+- **Look at the intermediates before a batch**
+  - 「注意在处理图片的时候要先预览看一下效果确定没问题再处理，而不是一味的执行，注意观察处理的中间状态，视觉评估」
+- **The diagnosis is yours**
+  - 「你自己看图就好了，你能看图的啊」
+- **Failures are grouped before they are fixed**
+  - 「数量比较少，你可以针对特定的视频使用agent视觉定位然后特调」
+- **Process products go where the user can see them**
+  - 「我希望看到你过程中的产物，这样我好把控方向。如果有问题的话，我会及时出来纠正你」
+
+### With an expert's reference
+
+- **An expert's statement outranks your own reading**
+  - Incident: in one project an expert's remark was recorded as "does not hold on this data"; methods were then built and validated against the agent's own definition for months, until the expert's drawings showed the definition had been wrong from the start.
+  - 「老师是经验非常丰富的超声影像科医生，他的勾画应该是准确的」
+- **When expert input surprises you**
+  - 「你要去查证一下，是不是我们在转化过程中或者在标注过程中的问题，还是说它本身就是对的」
+  - 「符合医学常识吗？」
+- **The expert's time is the scarcest resource**
+  - 「实在不确定，最后最后一步，你就找出这三四例，我发给他，让他确认」
+  - After a second annotation request was drafted: 「为什么又要请求勾画一次？老师，他没有那么多时间」
+
+### What a result may claim
+
+- **"This ingredient helps" rests on a control**
+  - Incident: in one project the first model's "the extra input helps" was levelled by a control with the same loss and without that input.
+- **A difference smaller than the run-to-run spread is a tie**
+  - Incident: in one project the verdicts whose interval had excluded zero all came from the single most favourable run. Three per arm was one project's practice; the number is not the user's.
+- **A baseline is a method we ran**
+  - 「我们考虑 baseline 肯定是要有代码可以复训的」
+- **Candidates are chosen by the user's statement of the task**
+  - Incident: in one project a stand-in task had become the selection metric, and the user had to recall the task twice.
+  - 「注意我们最初始的任务是图像增强」
+- **One set of data in several roles is checked role by role**
+  - Asked by the user unprompted: 「还有之前有提到说训练集和实际勾画的提取的信号是同一批，会不会有问题」
+- **A negative says what it negates**
+  - Incident: in one project a single blanket "fail" buried several real findings until the verdict was reopened.
+- **A method found in a survey is tried on our data**
+  - 「你肯定要实测新找到的比较好的方法」
+
+### When something turns out wrong
+
+- **A defect found later is first measured**
+  - Several data defects in a row cost one project no experiment this way: 「这样之前跑的实验结果也不用废弃了」
+- **A flaw in a shared step reopens the verdicts that passed through it**
+  - After one display bug was repaired: 「之前探索出来的其他信号呢，是不是有些一样遇到这个问题，导致渲染的不好，然后被排除。你自己全部检查一遍，再渲染，防止漏了。」
+  - Incident: a family of signals rejected long before turned out to be among the best.
+
+### From one run to the next
+
+- **A run that ends is half the work**
+  - 「你不能运行完就结束了，要评估，要分析，总结反思再改进，有问题再查文献搜索，改进点迭代」
+- **When part works and part fails**
+  - 「失败的可以暂缓，先把成功的案例血管3d重建出来」
+
+## training-servers
+
+- **Choosing where to run**
+  - The user's example of a job long enough to move, an example and not a threshold: 「比方说3个小时以上」
+- **Connect by the SSH alias and nothing else**
+  - 「servers.md，我觉得不应该记用户名，因为可能会变，但是我的ssh别名不会变」
+- **A failed check of a host or a service is not yet a fact about it**
+  - Incident: one short timeout was reported as "the host is offline".
+  - 「为什么你说连不上网，我可以用啊」
+- **Use the caches that are there; create none**
+  - 「直接用默认的uv缓存路径就好了，而且会快一点，有缓存」
+  - 「我用共享的服务器都是放在某个路径的.tmp下的，我希望对我这台机器上的所有的项目都共享」
+- **Keep the tools' defaults**
+  - 「保持默认的不可以吗，如果要有特殊，单独设置不就好了」
+- **Nothing on a shared server carries the user's identity**
+  - 「记得不要出现我的信息」
+- **Installing**
+  - 「需要用curl -LsSf https://astral.sh/uv/install.sh | sh」
+  - 「你可以告诉我命令，我来帮你，我这边自己终端登录的是root」
+- **GPUs**
+  - 「就直接用两张卡吧，竞争」
+  - Later: 「卡1空出来了，只用卡1，腾出卡0，不要竞争了」
+- **Launching**
+  - Incident: a session restart once deleted the driver of a running campaign.
+- **Watching**
+  - 「监控不要放在前台，放在后台好了，前台我们有主线的研究开发任务。」
+  - 「你后台每个小时检查一次好了。如果有问题的话，向我汇报。」
+- **Fetch**
+  - 「所有在外部服务器上训练的，训练完毕后都要及时取回本机，代码、权重等包括所有内容，因为训练服务器不是我一个人在用，而且硬盘上的文件会被定期清除」
+  - 「因为我们主项目都是在这边，就不要有太多的衍生物或者分叉版本，这样的话管起来非常糟糕。训练完毕后，全部内容就取回我们这个项目目录，然后整理归档记录好」
+- **Clean**
+  - 「确定所有内容都保存在本地且能推理后，再清除训练服务器上的内容」
+  - A project still in development may keep things on the server: 「我们这个项目由于还在开发阶段，后面还有逐渐改动，新增…只需要及时取回本机就可以了。记住。」
+
+## reports
+
+### Opening
+
+- **Every page that shows the work is held to one standard**
+  - The standard was drawn from the three pages the user named as satisfying on 2026-11-14 (a group-meeting page from each of two projects and a technical report for a hospital) and from the corrections that led to them. It replaced the split into an internal report and an outward document of 2026-11-10.
+  - 2026-11-14: 「都是呈现。目标是把事情/问题讲清楚梳理清楚展示好」
+  - 2026-11-14: 「不要去刻意把报告或者组会或者对外演讲给分开来」
+
+### The page answers its reader's questions
+
+- **Before writing, design the structure and the line of argument**
+  - 「你要自己整理一下，设计一下结构，如何合理表述，然后再动手写」
+  - For a group meeting: 「我们的汇报要有针对性，针对某个问题去讨论，而不是泛泛而谈」
+  - Where nobody asked: 「按照问题或者我们的干的事情主题来」
+- **An earlier report is a source of facts, never the outline**
+  - Incident: the user pointed at an earlier report and the agent copied its shape: 「也不是一定要一样，你现在这个报告条理太不清晰了」
+  - Incident: once, before a report was written, its outline was put in the chat in a few lines, and the user corrected its starting point there, before a page existed.
+- **A page stands alone**
+  - 「全新的一次汇报，历史的那些东西我不会去看，只看我们现在做的这一份报告。所以，你要讲得全面一点」
+  - Of a page that opened on results: 「一开始那个视频也要展现进去，因为我现在不清楚任务的输入是什么」
+- **Before a group meeting the results are settled first**
+  - How both satisfying meeting pages were made: 「开组会前实验结果基本定型了，然后就集中注意力去优化报告」
+  - Of what is not finished by then: 「有些实验没做完，但是有方向性的效果或优化也可以展示，并不是一定要全部跑完才可以汇报。方案和思路也可以汇报，但最好是有主图辅助」
+
+### The first screen shows the whole
+
+- **Before the first section the reader sees what the work is and where it stands**
+  - Incident: minutes before a group meeting the chosen result sat far down a report: 「既然能选出来，你就在报告里展现出来，而且要放在前面。」
+
+### Each section is carried by its main figure
+
+- **Each question, or each topic, has one main figure**
+  - 「他其实每个问题，或者每个主题都是有一张主图的。非常清晰。」
+- **Under it, how to read it … and what it shows**
+  - Of a figure without them: 「有图，但是我不知道那个图是什么意思啊。你要跟我讲清楚」
+- **A main figure carries its conclusion as its title**
+  - 「二、三、四都要有效果图支撑，不能就说一个结论，那肯定不行」
+  - Of a method or a route drawn as a main figure: 「流程图看得不是很直观，应该要把它弄成类似主图的形式」
+
+### What the page claims
+
+- **A claim is worded no more strongly than its evidence, and its boundary is said once**
+  - Of a boundary repeated through a page: 「你这不是自己否定自己吗？」
+  - 「就感觉你在拆自己的台一样」
+- **What was tried is shown as far as it answers the reader's questions**
+  - At a meeting: 「把核心问题（需要考虑的点）列出来，还有方案，而不是就把决策直接按点列出来。这是组会报告」
+  - In a document sent to be read alone: 「要是一份比较完善的报告，是一个整体，一份技术报告，而不是堆积的实验和尝试，是对外部展示的一份整体技术报告。」
+- **Results are shown generously, with good examples**
+  - 「结果展现要丰富一点，图多一点没事，就是要被人看到效果」
+  - 「例子挑选比较好的」
+
+### One voice
+
+- **The page presents the work as the user's**
+  - 「技术报告中不该出现我和你分离的这种情况，展现人都是我」
+  - 「这三方都是要统一成一个整体去叙述的」
+  - Incident: a section that told how the agent had reviewed frames by eye drew 「看图审查只是我在让你实现的过程中讲到的东西，这不应该呈现在技术报告中吧」; the figure stayed, and the section was retold as the method's quality control.
+
+### Words
+
+- **Plain words, and every term of the project's field explained where it first appears**
+  - 「另外qc是什么，我都不清楚，解释这个名词，全程」
+  - 「所有的报告都要求白底，学术导向，说人话」
+- **How much text follows the page's use**
+  - Of a page spoken over at a meeting: 「汇报要抓重点，不能长篇大论的，用简洁，清晰的话表达出意思，因为汇报的时候不太会看大段的文字」
+  - 2026-11-04, of a technical report for a hospital: 「文字部分，我感觉可以稍微丰富一点，论述得全面一点。特别是那些技术关键点，要讲清楚、理清楚，让人一读就很容易读懂」
+  - Of a page of bullet fragments: 「我看到很多bullet point和标号，感觉让人不是很舒服，很像AI产出的，必要时可以加，没必要的话，稍微避免一点，在论述的时候。」
+- **Length follows the content**
+  - 「不要太长篇大论，也不要太简略，围绕着关键点，收放得当」
+  - Of a page count mentioned on the way: 「17页就17页吧，页数没要求」
+
+### Results are seen at a glance
+
+- **Where an effect is shown, it is seen at a glance**
+  - 「需要展现效果时，展现方式要更直观，让人一眼就能看出来，而不是放在不同的块上很难比较」
+- **One case, or one comparison group, fits one screen**
+  - 「而且一个案例尽量在一个HTML报告的滑动窗口里面。」
+  - Of thumbnails: 「缩略图我不可能再点进去的。」
+- **The reference is shown, once per group**
+  - 「另外展示的视频也要有一列是分割的标签叠加图，这样才有GT的参考」
+  - Of a reference drawn over every image: 「也不是所有图都要上mask，你不觉得这样影响数据吗，增加分割图就可以，而不是叠加在所有图上」
+- **The cases shown cover every category**
+  - 「还需要在最后加入大量案例图，每种类型都要有。」
+- **A video is shown as mp4**
+  - 「将其也一样转成mp4方便我查看」
+
+### Figures
+
+- **Every figure is looked at before its caption is written**
+  - 「都要抽样几个做视觉评估的，不然都不知道对不对」
+- **Text inside a figure is English by default**
+  - The user named Chinese for schematics at two meetings running, 2026-11-12 and 2026-11-13: 「另外示意图都用用中文」
+- **A figure is drawn at its final size and print resolution by the script that draws it**
+  - Of enlarging or resampling it later in the document tool: 「你这些图绘制的时候不就应该是输出600dpi的png了吗？为什么在操作word这边。」
+  - Incident: when every figure of one Word report was drawn at 600 dpi the file grew very large: 「也不是说完全无损，只要看上去比较清晰就可以了」
+  - For that report: 「就留300dpi的就行了」
+- **Raster figures on a page or in a Word file are saved as PNG**
+  - 「另外，我们存图的时候都用PNG吧，因为JPG是被压缩过的」
+- **A flow chart runs left to right**
+  - 「流程图尽量不要竖着放，竖着放我一页不可能放得下，而且要滑页，根本就看不全，要横着放」
+  - The user's test for any schematic or flow chart: 「看到图就能知道背后的逻辑和原理」
+
+### Comparison tables
+
+- **On a page, a table is drawn as in a paper**
+  - 「表格，要按照论文里的风格来」
+  - Of a page where ours did not stand apart: 「哪些是我们的方法，哪些是对比方法，我看不太出来」
+
+### Text by hand, scripts for what is redone
+
+- **An HTML page itself is never the output of a script**
+  - 「直接写html而不是用代码生成html，图表等你可以用代码运行得到。」
+  - The user's reason: 「因为是你的分析归纳总结，不可重复」
+
+### Making the page
+
+- **Tailwind and Mermaid from a CDN**
+  - 「报告使用 CDN 上的 Tailwind 进行布局和样式设置，并使用 CDN 上的 Mermaid 来绘制图表，尤其适用于能够可靠地展现结构图/流程图/序列图的情况。」
+- **Set no font family of your own**
+  - Incident: a named font that was missing on the user's machine fell back to one that is hard to read: 「也不用刻意设置，就是它默认是什么字体」
+
+### The look
+
+- **The look is described here in words**
+  - 「不是把样式提取出来，而是口述出来，用人类的语言描述出来。」
+  - The background is white, always: 「一定是白色的，我就不喜欢黑色背景。」
+
+### What the tools were seen to do
+
+- **A semantic class that carries a Tailwind utility's name breaks the page**
+  - Incident (seen 2026-09-24; seen again 2026-11-10): the CDN compiler drops the whole style block and every image stacks vertically at full size, which the user met as 「现在报告完全不可读」
+
+### By medium
+
+- **A page shown in a talk**
+  - 「因为HTML会放到汇报演讲的时候去讲。」
+- **Word and PowerPoint files**
+  - Incident: installing another office suite to look at a Word file was refused: 「windows上本来就有word啊」
+- **Questions for people outside**
+  - 「医生数据方面的问题最好做成一个HTML这样既可以展现问题，又有图像」
+
+### The folder is a package
+
+- **The folder can be handed to someone as it is**
+  - 「我希望html是可以单独拎出来的」
+- **A version derived from a page**
+  - The user turned down a separate folder for one: 「我觉得是不是也没必要新建一个文件夹，你就直接放在原来那个」
+
+### Checking and handing over
+
+- **Install nothing for this, whatever the installer**
+  - 「卸载掉，没让你装。我自己会检查。」
+  - Incident: the user was the first to see a broken page (every image stacked, a fallback font, a diagram's syntax error); and, before this was settled, the user objected when a browser tool was brought in and its system libraries installed to look at one: 「你为什么要用playwright？」
+
+### After hand-over
+
+- **A page the user has seen is a snapshot**
+  - Of a reworked version: 「你可以新建一份，原来的就不动了」
+  - Of a page the user is still presenting from: 「现有报告现在就不要修改了，我觉得挺好的。有新的东西出来，你就追加进去」
+- **Each report gets a row in `reports/README.md`**
+  - 「你在index的时候也要放一两张典型的图，然后有个链接跳转过去。不然我怎么知道你具体哪个文件夹干了什么？」
+
+## literature
+
+### What the literature is for
+
+- **The user builds on what others have done and wants to know it before building**
+  - 「只有了解到整个行业、整个任务别人已经做了什么以后，我们才可以继续自己的工作，吸取他们的经验，把一些想法应用起来，而不是闭门造车。」
+  - Of work that turns out to be already done or out of date: 「我不希望我的项目做完后发现是已过时的方法」
+  - Of drowning: 「你需要自己有重点。不要被爆炸的信息所淹没了。」
+- **A paper is read for what the project can use, and what it says is weighed, not taken**
+  - 「他们说的并不一定就是正确的，客观的，但是思路上可以借鉴，但是也要持保留意见，你要有自己的判断。」
+
+### One home for each thing
+
+- **The first three rows are the user's decision**
+  - 「我现在都是确定放在 Zotero 笔记里面，而不是用一个专有的项目去管所有这些东西」
+
+### The paper skills, and what they leave to this document
+
+- **The library first**
+  - Incident: asked which datasets the project's reference papers had used, an agent started an online search.
+  - 「论文相关的 PDF，包括结构化出来的文档还有 Markdown 都有啊，你直接去zotero文献库里找就好了。你怎么去网上去找了？」
+
+### How wide to look
+
+- **Each direction is searched at the survey level as well as at the level of the exact task**
+  - 「你记得综合一下关键字，统一去查。我觉得肯定是有人做过相关的工作的，应该做得比较好」
+- **The fields next to ours are listed before the search starts**
+  - 「不是超声模态的也可以考虑，比方说它是在 MRI 上的，我们也可以借鉴。」
+- **The last five years**
+  - 「文献需要在近5年内」
+- **The project's own choices do not narrow it**
+  - 「你在调研文献的时候，不应该被我的这个决定给局限住，你的调研还是一样查文献的。」
+- **A question about named things keeps their size**
+  - Incident: the same question about datasets, where the agent, once in the library, treated every paper in it alike and delivered a library-wide survey where a table of the few named papers was wanted.
+  - 「你要分得清主次嘛.重要的，和我们比较相关的，那就主要看；其他的，大致过一下就好」
+- **A paper the user sends as an example of a direction is both kinds**
+  - 「也不仅仅是指我发给你这篇，你也可以去 papers cool 上或者其他地方去查一些相关的内容」
+- **"Nothing exists" has to show its search**
+  - 「我觉得你文献综述查的现状还是太少了。」
+  - 「不可能一篇都没有的呀，不可能一个开源的权重都没有呀」
+  - Incident: they were right. The first survey had searched only the exact task, and the second, across the neighbouring fields, found several sets of downloadable weights.
+- **A survey sent to a subagent**
+  - Incident: the breadth rule was written in the document the main agent had read, the survey was done by a subagent, and it came back narrow.
+- **One agent on a site at a time**
+  - 「你这种循环千万要注意小心，会被直接拉黑」
+- **What no route reaches is listed with the routes tried and settled with the user afterwards**
+  - 「实在找不到的就不要卡在那里一直循环浪费时间了，事后报告并记录即可，之后在一条一条由用户确认」
+- **Reading shifts the direction without anyone deciding it**
+  - 「你在查文献的过程中，读得越多，方向可能也会慢慢偏移。反正大方向是我决定的，在合理的时间点停下来和我讨论，小方向你自己决定。」
+- **A survey beside a main line**
+  - Incident: literature agents running beside the main line used up the shared limit.
+  - 「你的文献任务暂缓一下，用了太多token导致限额了，影响了主任务。」
+
+### What goes into the library
+
+- **Screen first**
+  - The user's test for what stays out: 「那些没有用的、过时的或者一点意义都没有的文章就不用入库了」
+- **What a survey found useful goes in**
+  - 「你调研过的有用的文献是需要保存下来的。」
+- **A paper needs no code to go in**
+  - 「我们考虑 baseline 肯定是要有代码可以复训的，但是你相关的文献没有这个限制条件可以入库zotero」
+
+### Reading
+
+- **Full text is the evidence**
+  - 「对于那些重要的文献你需要看全文」
+- **Reason from the paper, not from a summary of it**
+  - 「你应该去读原文markdown，而不是总结出来的research」
+
+### An important paper with public code is read against its code
+
+- **This applies when the project will build on the paper**
+  - 「特别重要的，然后也有GitHub仓库的，对照着看，同时做好research的笔记。」
+  - The reason: 「因为后面我们肯定要改 baseline 或者优化我们的 baseline，然后逐渐形成方法。」
+- **Clone the repository into `repos/` first**
+  - 「你如果调研的话，肯定是把这个仓库git clone克隆下来,然后再慢慢看是最方便的」
+
+### How much a paper weighs
+
+- **Strong venues carry a decision; a weak paper never carries one alone**
+  - 「注意顶会顶刊对于计划的决策占比更大，比较小的论文不可作为单独的决策依据。」
+  - The user's two tiers: 「应该分高质量论文：顶刊顶会一区部分二区部分高质量arxiv也算 和 低质量论文：其他小期刊会议（没有影响因子或不是主流）的论文，不能作为主导决策的依据，需要鉴别真假。」
+- **A decision that leans on the literature names its support**
+  - 「决策方向要有顶会顶刊论文支持或者数据支持。决策需要有记录。」
+
+### A survey report
+
+- **A survey is asked for so that the user can decide something**
+  - 「你可以派一个subagent去调研，然后给出调研报告，回头我再决定。」
+- **its structure follows the question it answers, not an earlier report**
+  - 「不要保持一致，根据你自己的情况和实际任务的导向来」
+
+## papers
+
+### One whole, in a manuscript
+
+- **One whole** (the section's opening sentence is the user's)
+  - 「论文的正文中应该展示一个整体，而不是一次次实验或者revised的中间流水。」
+- **A claim that recurs reads the same everywhere**
+  - After a new table went in, and more places were then found: 「文中其他地方也同步改了吗？」
+- **It is a way of reading the paper, not a step to tick off**
+  - When an agent turned it into "check every decision against the full text": 「也不是说"每条决定都要放回全文核对"，就是要把这篇论文看成一个整体」
+- **Sentences are plain and literal**
+  - 「要说人话，一切前提要有高水准的学术写作水平和讲好故事的能力。」
+
+### Not defensive
+
+- **Not defensive** (the section's opening sentence is the user's)
+  - 「你不觉得这样描述很像防御性的写作吗？就是为了怕审稿人会问什么而防御性地提前说，但是实际上在展现的时候，是不是没有必要？」
+  - The user's reason: 「避免防御性写作，这是ai写作的很明显特征」
+- **Where a reader stumbled, or the user expects one to, the text says what was done, once**
+  - Incident: a co-reader could not make two counts add up, and the user had met the same as a reviewer of someone else's paper, so a table of the data was added.
+  - 「这样是否能避免出现数据不清楚，算出来不对的问题，因为我给其他人审稿出现过一次情况。」
+
+### Presenting the method
+
+- **The evaluation is objective, and within that the paper presents the method at its best**
+  - Settled by the user on 2026-11-10.
+- **Never**
+  - 「不伪造，这是现实因素」
+  - Of a change to the way of evaluating: 「注意，这不是为了我们的模型好而去调整，而是更客观地去评价。」
+
+### Facts
+
+- **Every number, table and figure in the paper can be traced**
+  - 「我希望论文里的某一个指标，能快速在对应的文档中或者在对应的机器上找到权重和代码，并进行推理。」
+- **Facts about people, money, ethics and where data came from are the user's**
+  - Incident: in one manuscript the order of the grants turned out to carry meaning.
+- **Numbers agree**
+  - 「就只要数据前后对得上就行了」
+
+### Red until read
+
+- **Every change to the manuscript shows as a change until the user has read it**
+  - The user has had to ask for this repeatedly: 「这些修改需要标红。方便我审阅。」
+- **The red comes off only when the user says they have read those changes properly**
+  - Incident: an agent heard 「我记得大致过了一遍。」, recorded the batch as reviewed and proposed removing the red; the answer was 「不要，我只是说大致看了一遍，没有具体看，所以还是先提交。」
+- **A copy for someone else**
+  - 「然后把标红的标注先取消掉，编译一版，我需要发给别人相对完整的。」
+
+## layout
+
+### What the layout is for
+
+- **One home per kind of thing**
+  - 「现在各种根目录下的 MD 文件都很散落，我觉得应该是放在 docs 下面的」
+  - 「为什么在项目根目录下会有 local API 这些东西啊？乱放啊？」
+
+### The default map
+
+- **An existing project keeps the directories and the names it has**
+  - In one project, of its experiment folders: 「已经有的就不用改了，未来新的，从新在开始就执行这个命名方式」
+
+### Names
+
+- **A name tells what the thing is and when it was made, without opening it**
+  - The user asked for dated, topic-named experiment folders: 「尽量保持{日期}_{实验主题}的命名格式」
+  - When a listing no longer showed them: 「最新进度和主题（做了什么）」
+
+### A new directory or kind of file
+
+- **A folder tells what it holds**
+  - 「不然我怎么知道你具体哪个文件夹干了什么？」
+
+### Changing the map
+
+- **Moving a kind of thing, renaming a top-level directory or bringing an older project onto the default map is a design**
+  - 「你先理清，然后给个大致的版本，不用太详细，给我预览一下，特别是文件结构这一块，什么东西？应该放在哪？」
+
+### Replacing and deleting
+
+- **A version the user has seen stays beside the new one**
+  - Said in three projects: 「之前的版本记得保存在figures对应的目录下，这样要是不满意可以恢复」
+  - 「可以。之前跑的不能直接被覆盖。」
+  - 「之前探索的实验也不要删掉，可以保留，后面可以回顾反思，这非常重要。」
+- **What git cannot bring back goes to `archive/<YYYYMMDD>/`**
+  - The archive as the user defined it: 「不能取消archive，这是存档备份的地方，要按照日期归档，这样误删的可以随时找回，需要迁移或者删除或者重构等找不回旧版本的东西都可以放在archive，按日期存档，不入库，旧的，不需要的，没有用的材料也可以放进去，就是备份和删除的仓库。」
+
+### Temporary files
+
+- **A resumed session, the user or a later reader will: the project**
+  - 「可能会因为5h token 的使用量限制而暂停，所以你需要 scratch 保存中间文件和进度。这样断点后也能快速恢复。这点你在记忆中记一下，我提过好多遍了。」
+- **Outside the project: only when the user names that place for that task**
+  - 2026-10-26, of scratch files: 「临时文件夹也不要用windows上的」
+  - 2026-11-03, of material put in the desktop's download folder for review: 「审阅材料放download这个不是我的偏好。如果我特地指出放 Windows+downloads，那就可以做，但是默认你不要这么做」
+  - 2026-11-04, of a file put on the synced drive: 「就我强调你放 Synology，你才放。一般的话，你就放在 archive 中或者报告中啊」
+
+## records
+
+### What the records are for
+
+- **Rebuild the scene**
+  - When issues were first kept: 「对了，在记问题的时候需要记清楚，上下文（背景）也要记一下」
+- **See how things stand now**
+  - Of a list of what was sent or finished: 「你把它保存下来没有意义啊」
+
+### What holds for every record
+
+- **A decision is written in the turn it settles**
+  - 「注意，不要忘记你的主线程任务。我提到的这些点，你要快速记录」
+
+### Direction: `docs/goal.md`
+
+- **It holds direction only**
+  - 「goal不应该去表达的是整个项目的目标方向，或者说实现的最终目标吗？」
+  - Incident: an agent once kept a "current position" section here and updated it unasked: 「为什么会把记录项目的方向当前进展记入 goal？当前进展是记入 goal 的吗？不太合适吧」
+
+### Decisions: `docs/decisions/<YYYYMM>.md`
+
+- **The entry keeps the options and the thinking, not only the outcome**
+  - 「我们尽量能记录之前的选项来源内容，还有我们的想法」
+  - Of an option that was turned down: 「B 只写“没采用”是不够的，拒绝的原因一样需要写清楚，以便下次复盘的时候，也能清楚当初为什么没有采用。也能查清当初拒绝的原因，如果发现不对的话，也能更好地纠正」
+- **Id: `D<YYYYMMDD>-<n>`**
+  - Incident: the first decision record used one running number: 「如果你用同一个编号，后面会增长得很快。你觉得是不是应该按照日期或者其他方式去编号？」
+
+### To-do: `docs/todo.md`
+
+- **It is the agent's to keep**
+  - 「觉得 todo 应该不是我去维护的，应该是你去维护的，因为做事情的是你」
+- **The user hears of an item when they need to**
+  - 「有时候有些 todo 也不用每一个都列给我，你自己判断就行了，有一些需要我知道的，那你可以跟我讲一下」
+
+### What others said: `docs/meetings.md`
+
+- **It is recorded however it arrives**
+  - Incident: a rule that said "group-meeting notes" left a supervisor's relayed sentence unrecorded until the user asked: 「这些东西你要都要记入到meeting里面,这也相当于一次沟通了」
+- **一、原始记录**
+  - The user later supplying more of the same exchange: 「是因为老师说的没讲完全，我现在补充，以下是他的原话，做好会议记录」
+
+### Issues: `docs/issues/<YYYYMMDD>-<topic>.md`
+
+- **The directory holds open issues only**
+  - 「现在把 fix 的 issue 也放在同一个目录下，我很容易会被干扰，而且看得不是很清楚」
+- **A question still being talked through is not an issue yet**
+  - 「你这个乱七八糟的，还没确定下来就已经在记issue了，删了」
+- **A problem in one of the user's skills goes to the skills repository**
+  - 「你不需要实际测试，你只需要提issue就好了」
+- **Its design is discussed with everything else read-only**
+  - 「就是针对其他内容是只读的，issue 是随时记录的嘛」
+- **It is weighed before it is fixed or ranked**
+  - 「你修之前确定一下这个 issue 值不值得修。有时候我记得有些 issue 是不值得修的」
+- **Resolved means it no longer bites**
+  - 「我感觉可以变成 fixed，因为已经配置好了，暂时还不会遇到问题」
+  - An issue 「不应该是一直未完成的状态」
+- **Its reference folder leaves with it**
+  - 「过时的东西完全没必要。因为他们或多或少已经写进代码或者什么地方了，我只是怕会有遗漏，所以才给你规定这个流程。」
+
+### Specs: `docs/specs/<YYYYMMDD>-<topic>-spec.md`
+
+- **A draft is put here too and reaches the user as a brief in the chat**
+  - 「我不会看的。我只会让你简述给我，你应该放在spec下的」
+
+### Keeping records true
+
+- **Never held: the false statement is taken out, and the correct one stands in its place**
+  - When a later session had built on a false record: 「不要留下任何错误信息的记录，避免越走越远」
+- **A report the user has seen or presented is the exception: its sentence stays, marked**
+  - Settled by the user, 2026-11-10.
+- **How far the removal reaches**
+  - 「会话记录不要动」
+  - Of git history, for that one time: 「仅这次可以修改git提交」
+
+## with-the-user
+
+### Reading what the user said
+
+- **After a compaction in the middle of a design discussion**
+  - 「你把我们原来的对话找到，阅读一下上下文，再跟我说」
+
+## subagents
+
+- **How many, on which model**
+  - Of looking at a result or judging how well something works: 「那种看效果或者评估效果就不能用 Sonnet 了」
+- **What it is for**
+  - 「这些占用你大量上下文的就派给个subagent」
+  - Of a check the main agent would only wait for: 「其实你可以不用给agent，你自己过一遍都行」
+
+## unattended
+
+### Why the user runs unattended
+
+- **The user's time at the keyboard is the scarce thing**
+  - 「在我不在线的这一段时间里，你要尽可能向前推进，因为等我回来后，我希望看到结果。而不是被某个问题卡住。」
+  - They come back to decide, not to start work: 「不要等我做了决定以后，你再去做一堆东西。你要把你能做的以及未来可能需要做的都做好了，等我在的时候，你再集中问我……甚至有些路已经走通了，只是让我确定一下就行了。」
+  - Of an agent that finishes the named task and waits: 「不然的话，无人值守的意义在哪里呢？」
+- **The user's brakes are not about doing too much**
+  - Of pushing on without rethinking: 「如果方向错误的话，你走的再多都没有用」
+
+### The goal document
+
+- **照哪些约定做**
+  - The user has had to remind agents of a skill at the start of a run: 「我是怕你忘记」
+
+### 记录
+
+- **The record is for the agent that resumes**
+  - 「你合理规划记录好，我不会看，是 agent 看」
+
+### At the switch
+
+- **What you say back has the four parts**
+  - Incident: the one time the say-back was done well, the user widened the scope within two minutes.
+
+## maintaining
+
+### What earns a line
+
+- **A rule enters the common rules when it states a principle**
+  - 「并不是所有的决定或者很细的内容都要加进这个 howwework 里面，里面加入的内容一般都是比较常用、经常提起的。像一些针对项目或者很细节的内容，我觉得没有必要」
+- **How often the user has said something is evidence, not the test**
+  - 「也不是说我第二次提到你就马上记，你也是根据它背后的原则规则来的」
+- **Rules come from what went well as much as from corrections**
+  - 「有些用得好的，我觉得还不错的，挺满意的，能提高效率的，你可以记」
+- **Length is no measure, in either direction**
+  - 「篇幅不是问题啊……只要能把原则、规则讲清楚就好了」
+
+### Reconciling the projects
+
+- **Changes in a project are made from here**
+  - 2026-11-14, of what git cannot bring back: 「如果有一些要删的或者比较大的改动的，没有git跟踪的，你进项目那边的archive」
+
+### Committing and releasing a change
+
+- **Before a change is committed**
+  - 「你反正提交前最后一遍要在自己做对话这边，用设计原则全部过一下，还有Writing for agent.」
+  - 2026-11-23, of the third measure: 「现在最后的检查，包括你所有的设计原则思路都是整体对着设计原则和 writing-for-agents 再加上 doctor prompt-audit」
+- **The public repository is scanned before a push**
+  - The user's bar for what a quoted sentence may show: 「只要不是那种直接能定位到学校的，或者说一些凭证信息，应该是无所谓的吧」

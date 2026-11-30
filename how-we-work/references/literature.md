@@ -8,9 +8,9 @@ trigger: "before looking for what others have published (papers, models and weig
 
 ## What the literature is for
 
-The user builds on what others have done and wants to know it before building: 「只有了解到整个行业、整个任务别人已经做了什么以后，我们才可以继续自己的工作，吸取他们的经验，把一些想法应用起来，而不是闭门造车。」 Two failures worry them. One is work that turns out to be already done or out of date: 「我不希望我的项目做完后发现是已过时的方法」. The other is drowning: 「你需要自己有重点。不要被爆炸的信息所淹没了。」
+The user builds on what others have done and wants to know it before building: what the field and the task already hold, whose experience can be taken up, which ideas can be applied. Two failures worry them. One is work that turns out to be already done or out of date. The other is drowning: a search keeps its focus and is not swamped by the mass of what exists.
 
-A paper is read for what the project can use, and what it says is weighed, not taken: 「他们说的并不一定就是正确的，客观的，但是思路上可以借鉴，但是也要持保留意见，你要有自己的判断。」
+A paper is read for what the project can use, and what it says is weighed, not taken: its claims may be neither correct nor objective, its ideas can still be borrowed, and the judgement is yours.
 
 ## One home for each thing
 
@@ -26,7 +26,7 @@ A paper is read for what the project can use, and what it says is weighed, not t
 | A public dataset met on the way | The project's dataset register |
 | Someone else's code | `repos/` (the experiments reference of this skill, on upstream code) |
 
-The user settled the first three rows: 「我现在都是确定放在 Zotero 笔记里面，而不是用一个专有的项目去管所有这些东西」. So the project's own folders hold surveys, findings, the paper index and decisions; papers, their parsed texts and the notes on them are in the library, taken out and put back by the paper skills. A project that still keeps papers and notes in its own folders is in the earlier state: those copies are leads, and the library is where you look and write.
+The first three rows are the user's decision: these live in the library, not in a project set up to manage them. So the project's own folders hold surveys, findings, the paper index and decisions; papers, their parsed texts and the notes on them are in the library, taken out and put back by the paper skills. A project that still keeps papers and notes in its own folders is in the earlier state: those copies are leads, and the library is where you look and write.
 
 ## The paper skills, and what they leave to this document
 
@@ -44,28 +44,28 @@ These are the skills' to govern, and this document says nothing of its own about
 
 What the skills do not say is the rest of this document: where to start, how wide to look, what is worth importing, how much a paper weighs in a decision, and where the project records what it took from a paper.
 
-**The library first.** A question about what a paper says, or about what the papers we already have say, starts in the library, through paper-read. Before importing, downloading or cloning anything, check what the user already has: the library, `repos/`, the model caches. The case: asked which datasets the project's reference papers had used, an agent started an online search. 「论文相关的 PDF，包括结构化出来的文档还有 Markdown 都有啊，你直接去zotero文献库里找就好了。你怎么去网上去找了？」
+**The library first.** A question about what a paper says, or about what the papers we already have say, starts in the library, through paper-read: the PDFs, the structured texts and the Markdown are there. Before importing, downloading or cloning anything, check what the user already has: the library, `repos/`, the model caches.
 
 ## How wide to look
 
-Two corrections from the user pull in opposite directions. The kind of question decides which one applies.
+Two rules pull in opposite directions, and the kind of question decides which one applies.
 
 **A question about the field is searched wide.** "Has anyone done this", "what is the state of the art", "is there a public model for it", "what should our baseline be": the search starts at the level of the whole project, not of the exact task.
 
-- Each direction is searched at the survey level as well as at the level of the exact task, with the key words of the directions combined: 「你记得综合一下关键字，统一去查。我觉得肯定是有人做过相关的工作的，应该做得比较好」.
-- The fields next to ours are listed before the search starts; the project's own file names them. For a medical-imaging project, as an example: other imaging modalities, other anatomy, the general form of the problem outside medicine, foundation models and model zoos. 「不是超声模态的也可以考虑，比方说它是在 MRI 上的，我们也可以借鉴。」
-- The last five years: 「文献需要在近5年内」. Older work enters where the field still builds on it.
+- Each direction is searched at the survey level as well as at the level of the exact task, with the key words of the directions combined: someone has usually done related work, and done it well.
+- The fields next to ours are listed before the search starts; the project's own file names them. For a medical-imaging project, as an example: other imaging modalities, other anatomy, the general form of the problem outside medicine, foundation models and model zoos. Work on another modality can be borrowed from.
+- The last five years. Older work enters where the field still builds on it.
 - Top venues and representative work first.
-- The project's own choices do not narrow it: 「你在调研文献的时候，不应该被我的这个决定给局限住，你的调研还是一样查文献的。」
+- The project's own choices do not narrow it: a decision the user made for the project is no limit on what the survey looks for.
 - Starting points for sources, to extend as the question needs: papers.cool; Google Scholar and publishers, reached the way paper-fetch reaches a page; Hugging Face (`hf`) and GitHub (`gh`) for models and code; the field's guidelines and handbooks for a question of practice (how the field's practitioners delineate, measure or grade something).
 
-**A question about named things keeps their size.** When the user asks about particular papers (ones they sent, ones named in a meeting, "the main few"), find those first, read them deeply, and skim what surrounds them. The amount of material at hand does not set the size of the task. The case: the same question about datasets, where the agent, once in the library, treated every paper in it alike and delivered a library-wide survey where a table of the few named papers was wanted. 「你要分得清主次嘛.重要的，和我们比较相关的，那就主要看；其他的，大致过一下就好」
+**A question about named things keeps their size.** When the user asks about particular papers (ones they sent, ones named in a meeting, "the main few"), find those first, read them deeply, and skim what surrounds them. The amount of material at hand does not set the size of the task: where a table of the few named papers is wanted, a survey of the whole library is the wrong answer.
 
-A paper the user sends as an example of a direction is both kinds: read it, then look for its neighbours. 「也不仅仅是指我发给你这篇，你也可以去 papers cool 上或者其他地方去查一些相关的内容」
+A paper the user sends as an example of a direction is both kinds: read it, then look for its neighbours, on papers.cool and elsewhere.
 
 **The size follows the question.** A quick look (「查一下」) is answered in the chat, with the table of what was searched when the answer is that nothing was found. The survey file, its progress file and the imports belong to a survey the user asked for or will decide from.
 
-**"Nothing exists" has to show its search.** The user does not believe a narrow negative: 「我觉得你文献综述查的现状还是太少了。」 「不可能一篇都没有的呀，不可能一个开源的权重都没有呀」. They were right: the first survey had searched only the exact task, and the second, across the neighbouring fields, found several sets of downloadable weights. So before a report says that no paper, model, weights, code or dataset exists for something, the search has covered the neighbouring fields and the last five years, and the answer carries what was searched: each direction, its queries, where they were run, what each found, the years, and what was left unsearched. An invented example of the form (the project, the models, the addresses and the sizes are made up):
+**"Nothing exists" has to show its search.** A narrow negative is not believed, and rightly: a survey that searches only the exact task finds nothing where one across the neighbouring fields finds downloadable weights. So before a report says that no paper, model, weights, code or dataset exists for something, the search has covered the neighbouring fields and the last five years, and the answer carries what was searched: each direction, its queries, where they were run, what each found, the years, and what was left unsearched. An invented example of the form (the project, the models, the addresses and the sizes are made up):
 
 > **结论：没有能直接用于田间茶叶病斑分割的公开权重。** 相邻领域有 3 个能下载的权重（2 个输出病斑掩膜，1 个只分叶片），可以作为迁移的起点。
 >
@@ -83,39 +83,39 @@ A paper the user sends as an example of a direction is both kinds: read it, then
 
 **A dataset found** is entered in the project's dataset register with its link, size, licence and what it could serve. A small one is downloaded to the project's place for outside data, with a note of its source beside it (link, version, licence, date, checksum). A large one is registered and discussed with the user before any download. Where it needs a registration, an agreement or a signature, record the route: the account and the signature are the user's. One whose licence forbids redistribution is used locally only.
 
-**A survey sent to a subagent** takes its breadth from its brief, because the subagent knows only what the brief tells it. The case: this breadth rule was written in the document the main agent had read, the survey was done by a subagent, and it came back narrow. Besides naming this document, the brief gives what the subagent cannot work out alone: the question in the user's words, the project's directions and the neighbouring fields to cover, the years, what the library already holds, and what the answer will be used to decide. The subagent hands back the papers worth keeping as identifiers; importing them is the main agent's, so that the library has one writer. Whether the subagent may send agents of its own is the common block's rule (*Subagents*).
+**A survey sent to a subagent** takes its breadth from its brief, because the subagent knows only what the brief tells it. A rule that only the main agent has read does not reach it. Besides naming this document, the brief gives what the subagent cannot work out alone: the question in the user's words, the project's directions and the neighbouring fields to cover, the years, what the library already holds, and what the answer will be used to decide. The subagent hands back the papers worth keeping as identifiers; importing them is the main agent's, so that the library has one writer. Whether the subagent may send agents of its own is the common block's rule (*Subagents*).
 
 **On the web, every agent is the user**: their address, their browser, their institution's login, so a site that sees a crowd blocks the user. Inside the paper skills their own rules apply. For any other searching, yours or a subagent's:
 
-- One agent on a site at a time, requests made by hand and seconds apart; a script never loops over a site or sweeps it (「你这种循环千万要注意小心，会被直接拉黑」).
+- One agent on a site at a time, requests made by hand and seconds apart; a script never loops over a site or sweeps it: a loop gets the user blocked outright.
 - Requests carry nothing personal, an email address included.
 - When your own search or fetch tool is refused, that route is closed and the site is not: go on to the next route (an OpenCLI adapter where there is one, then the user's browser through opencli) before reporting failure.
 - A login or a verification page that only the user can pass is left as it is and brought to the user. Any other block met in the user's browser itself (a bot check, a 403, a 429) ends the work on that site for the run and is reported. Here this document is stricter than the common block's three tries: what a site refuses or blocks is not tried again.
-- What no route reaches is listed with the routes tried and settled with the user afterwards: 「实在找不到的就不要卡在那里一直循环浪费时间了，事后报告并记录即可，之后在一条一条由用户确认」.
+- What no route reaches is listed with the routes tried and settled with the user afterwards, one by one; the search does not stay stuck on it.
 
-**A survey resumes from disk.** The usage limit or the end of a session can stop a survey at any point, and what it had found has to be there afterwards. Its intermediate results and a progress file (`research/scratch/<YYYYMMDD>-<topic>/progress.md`, a folder per survey: what is done, what is in flight, what comes next) are kept in the project as the work goes; the layout reference of this skill, on temporary files, has the user's words and the reason. A survey stopped midway keeps what it has, and its top says what is missing.
+**A survey resumes from disk.** The usage limit or the end of a session can stop a survey at any point, and what it had found has to be there afterwards. Its intermediate results and a progress file (`research/scratch/<YYYYMMDD>-<topic>/progress.md`, a folder per survey: what is done, what is in flight, what comes next) are kept in the project as the work goes; the layout reference of this skill, on temporary files, has the reason. A survey stopped midway keeps what it has, and its top says what is missing.
 
-**Reading shifts the direction without anyone deciding it**: 「你在查文献的过程中，读得越多，方向可能也会慢慢偏移。反正大方向是我决定的，在合理的时间点停下来和我讨论，小方向你自己决定。」 When what you have read would change the project's direction, bring it to the user at that point.
+**Reading shifts the direction without anyone deciding it.** The more is read, the further the direction can drift. The large direction is the user's and the small ones are yours: when what you have read would change the project's direction, stop at a sensible point and bring it to the user.
 
-**A survey beside a main line** comes under the rule that the main line comes first on quota (the subagents reference of this skill). The case behind that rule was a literature one: literature agents running beside the main line used up the shared limit. 「你的文献任务暂缓一下，用了太多token导致限额了，影响了主任务。」
+**A survey beside a main line** comes under the rule that the main line comes first on quota (the subagents reference of this skill): literature agents running beside the main line can use up the shared limit and stall the main task.
 
 ## What goes into the library
 
-- **Screen first.** A paper goes in when the project has a use for it. The user's test for what stays out: 「那些没有用的、过时的或者一点意义都没有的文章就不用入库了」
-- **What a survey found useful goes in**, not left behind as a link or as a summary of its abstract in a report: 「你调研过的有用的文献是需要保存下来的。」 A survey the user asked for therefore includes importing the useful papers it found: for those papers, the request for the survey is the request to add them that paper-to-zotero's rule on authorization asks for. The library is outside the project and is written only through paper-to-zotero, whose `SKILL.md` holds as written for everything else. Your report on the survey lists the papers that went in. A search you began on your own ends with the useful papers listed by identifier and proposed for import.
-- **A paper needs no code to go in.** The bar for a baseline is higher than the bar for the library: 「我们考虑 baseline 肯定是要有代码可以复训的，但是你相关的文献没有这个限制条件可以入库zotero」
+- **Screen first.** A paper goes in when the project has a use for it. What is useless, out of date or without any point stays out.
+- **What a survey found useful goes in**, not left behind as a link or as a summary of its abstract in a report. A survey the user asked for therefore includes importing the useful papers it found: for those papers, the request for the survey is the request to add them that paper-to-zotero's rule on authorization asks for. The library is outside the project and is written only through paper-to-zotero, whose `SKILL.md` holds as written for everything else. Your report on the survey lists the papers that went in. A search you began on your own ends with the useful papers listed by identifier and proposed for import.
+- **A paper needs no code to go in.** The bar for a baseline is higher than the bar for the library: a baseline needs code it can be retrained from, a paper in the library does not.
 - **The collection** is the project's, named in the project's `docs/conventions/literature.md`, so every import names it. Where that file does not name one yet, ask at the first import and write the answer there.
 
 ## Reading
 
 Whether a paper is read through or only looked up, and how, is paper-read's. What the project adds:
 
-- **Full text is the evidence.** A conclusion drawn from an abstract is a direction to look in, and is labelled as that. A paper that a recommendation or a decision rests on has been read in full: 「对于那些重要的文献你需要看全文」.
-- **Reason from the paper, not from a summary of it**: 「你应该去读原文markdown，而不是总结出来的research」. A survey report or a finding points to the paper's note and full text in the library and does not replace them. Where a synthesis and a paper note disagree, the note, checked against the PDF, is right; correct the synthesis and say what differed.
+- **Full text is the evidence.** A conclusion drawn from an abstract is a direction to look in, and is labelled as that. A paper that a recommendation or a decision rests on has been read in full.
+- **Reason from the paper, not from a summary of it**: read the paper's own Markdown. A survey report or a finding points to the paper's note and full text in the library and does not replace them. Where a synthesis and a paper note disagree, the note, checked against the PDF, is right; correct the synthesis and say what differed.
 
 ### An important paper with public code is read against its code
 
-This applies when the project will build on the paper (a baseline to retrain and change, a method to borrow parts from) and its repository is public. 「特别重要的，然后也有GitHub仓库的，对照着看，同时做好research的笔记。」 The reason: 「因为后面我们肯定要改 baseline 或者优化我们的 baseline，然后逐渐形成方法。」 The aim is to know how they built it, not to port it.
+This applies when the project will build on the paper (a baseline to retrain and change, a method to borrow parts from) and its repository is public: the baseline will be changed and improved until it becomes the method, so the paper is read against its code, with notes kept. The aim is to know how they built it, not to port it.
 
 What the reading brings back, as a starting set to extend for the paper in hand:
 
@@ -125,12 +125,12 @@ What the reading brings back, as a starting set to extend for the paper in hand:
 - what the release lacks: training code, weights, data, configurations;
 - what we can borrow, each marked as reused as it is, re-implemented, or taken as a setting.
 
-Clone the repository into `repos/` first (the experiments reference of this skill, on upstream code), so that the reading is of files, not of web pages: 「你如果调研的话，肯定是把这个仓库git clone克隆下来,然后再慢慢看是最方便的」. When the reading is done by paper-read's reader, its dispatch says that the project will build on this paper and why, and gives the clone's path and commit; where in the dispatch these go is paper-read's. What the code shows about the paper goes into the paper note, as paper-read's note format records a source outside the paper. What the project decides to borrow is a decision of the project's (*Recording what a paper gives the project*, below).
+Clone the repository into `repos/` first (the experiments reference of this skill, on upstream code), so that the reading is of files, not of web pages. When the reading is done by paper-read's reader, its dispatch says that the project will build on this paper and why, and gives the clone's path and commit; where in the dispatch these go is paper-read's. What the code shows about the paper goes into the paper note, as paper-read's note format records a source outside the paper. What the project decides to borrow is a decision of the project's (*Recording what a paper gives the project*, below).
 
 ## How much a paper weighs
 
-- **Strong venues carry a decision; a weak paper never carries one alone.** 「注意顶会顶刊对于计划的决策占比更大，比较小的论文不可作为单独的决策依据。」 The user's two tiers: 「应该分高质量论文：顶刊顶会一区部分二区部分高质量arxiv也算 和 低质量论文：其他小期刊会议（没有影响因子或不是主流）的论文，不能作为主导决策的依据，需要鉴别真假。」 A weak paper can still supply an idea to test.
-- **A decision that leans on the literature names its support**: high-quality papers, or the project's own data. 「决策方向要有顶会顶刊论文支持或者数据支持。决策需要有记录。」
+- **Strong venues carry a decision; a weak paper never carries one alone.** Two tiers: high quality is the top journals and conferences, the first quartile and part of the second, and strong arXiv papers; low quality is the other small journals and conferences (no impact factor, or outside the mainstream), which cannot lead a decision and whose claims need checking. A weak paper can still supply an idea to test.
+- **A decision that leans on the literature names its support**: high-quality papers, or the project's own data. The decision is recorded.
 - **The venue raises the weight; it does not settle the claim.** Whether a paper's conclusions hold is judged in its paper note, where paper-read has its reader weigh them. Where a paper disagrees with what the project measured on its own data, say so and raise it; the paper's word alone does not overturn the measurement.
 
 ## Recording what a paper gives the project
@@ -169,7 +169,7 @@ An invented example (the project, the papers, the numbers and the paths are made
 
 ## A survey report
 
-A survey is asked for so that the user can decide something. Its result reaches them in the chat as findings and a proposal; the report is the file behind that, and the decision stays theirs: 「你可以派一个subagent去调研，然后给出调研报告，回头我再决定。」 It is in Chinese, and its structure follows the question it answers, not an earlier report: 「不要保持一致，根据你自己的情况和实际任务的导向来」. Every survey report opens with these lines:
+A survey is asked for so that the user can decide something. Its result reaches them in the chat as findings and a proposal; the report is the file behind that, and the decision stays theirs. It is in Chinese, and its structure follows the question it answers, not an earlier report. Every survey report opens with these lines:
 
 > 文件性质：调研报告，供用户决定，不是决定。编写日期 YYYY-MM-DD。
 >

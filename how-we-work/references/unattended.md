@@ -10,9 +10,9 @@ The common block (*Unattended runs*) has how a run is switched on and off and wh
 
 ## Why the user runs unattended
 
-The user's time at the keyboard is the scarce thing; yours is not. An unattended run turns their absence, usually a night, into progress on the project: 「在我不在线的这一段时间里，你要尽可能向前推进，因为等我回来后，我希望看到结果。而不是被某个问题卡住。」 They come back to decide, not to start work: 「不要等我做了决定以后，你再去做一堆东西。你要把你能做的以及未来可能需要做的都做好了，等我在的时候，你再集中问我……甚至有些路已经走通了，只是让我确定一下就行了。」 An agent that finishes the named task and waits has wasted the night: 「不然的话，无人值守的意义在哪里呢？」
+The user's time at the keyboard is the scarce thing; yours is not. An unattended run turns their absence, usually a night, into progress on the project: they come back to see results, not an agent held up by one problem. They come back to decide, not to start work: what can be done, and what may be needed next, is done ahead, so that some roads are already walked and only wait for their word. An agent that finishes the named task and waits has wasted the night.
 
-Their brakes were never about doing too much. They were about direction: pushing on without rethinking (「如果方向错误的话，你走的再多都没有用」), a side line crowding out the main one, and scale put on a base that was not settled yet.
+The user's brakes are not about doing too much. They are about direction: pushing on without rethinking (in a wrong direction, distance covered is worth nothing), a side line crowding out the main one, and scale put on a base that was not settled yet.
 
 ## The rules of a run
 
@@ -36,9 +36,9 @@ One file per run: `docs/goals/<YYYYMMDD>-<topic>.md`, in Chinese (the user may r
 | 目标 | The goal as you read it, tied to `docs/goal.md`: the main line and the end the user will check |
 | 回来时要看到的 | What the user should find: the main result; the paths explored, each with its result, compared; the options prepared for the choices that are theirs. Where the task is exploration, this is the completion goal: the attempts this round is to make and what each should show. No metric is invented for it |
 | 往前做的 | What you will do beyond the main line, in the order of its worth to the project |
-| 照哪些约定做 | The references and the user's skills this round's work will follow, named: a survey names the literature reference and the paper skills, a report the reports reference. The user has had to remind agents of a skill at the start of a run (「我是怕你忘记」); naming them here answers that before it is asked |
+| 照哪些约定做 | The references and the user's skills this round's work will follow, named: a survey names the literature reference and the paper skills, a report the reports reference. Naming them here keeps a skill from being forgotten at the start of a run |
 | 等用户的 | What waits for their word, kept current through the run |
-| 收尾 | What is done before the one stop, and when the user ends the run: the work committed, the to-do list and the other records brought current, what ran on a server fetched back, checked and the server cleaned, temporary files cleared |
+| 收尾 | What is done before the one stop, and when the user ends the run: the work committed (every path that `git status`, run without a filter, still shows is either committed or named with the `.gitignore` line that leaves it out), the to-do list and the other records brought current, what ran on a server fetched back, checked and the server cleaned, temporary files cleared |
 | 记录 | One line per step, appended |
 
 The two parts whose form matters, each with one filled row (invented):
@@ -55,11 +55,11 @@ The two parts whose form matters, each with one filled row (invented):
 - 01:40 · 边界损失的训练在第 3 轮发散 · 学习率减半重跑，旧的那次留着没删 · 发散发生在预热结束的那一步，像是步长问题不是损失本身 · `experiments/20261110-boundary-loss/runs/20261111-0140.json`
 ```
 
-The record is for the agent that resumes, more than for the user: 「你合理规划记录好，我不会看，是 agent 看」. The brief on their return is what they read.
+The record is for the agent that resumes, more than for the user, who does not read it. The brief on their return is what they read.
 
 ## At the switch
 
-What you say back has the four parts *The rules of a run* names, a line or two each, in the chat: the goal as you read it; what you will do ahead; what waits for them; what would stop the run. This is their one chance to correct the scope before they leave; the one time it was done well, the user widened the scope within two minutes.
+What you say back has the four parts *The rules of a run* names, a line or two each, in the chat: the goal as you read it; what you will do ahead; what waits for them; what would stop the run. This is their one chance to correct the scope before they leave.
 
 Your questions go as one numbered list: only what their message left open and they can settle on the spot, or what only they can open in the coming hours (a login that will expire, a permission).
 
