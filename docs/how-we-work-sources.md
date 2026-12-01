@@ -50,6 +50,24 @@ The block quotes the user only where the words are content of a rule (a question
   - Incident: in another, 2026-11-26, a session ended with 1,304 paths uncommitted and 89 GB left on a training server. The user: 「训练服务器上的产物都取回了吗」「完全不按照我们的规则和hww来」
   - Until 2026-11-30 the list stood only in one cell of the unattended reference's table.
 
+### Who decides what
+
+- **The user's words are a direction, not the final plan** (D20261201-18; the survey is in the issue `20261130-how-we-work-acted-when-asked-to-discuss`)
+  - 2026-12-01, after the main agent had changed rule text on a reply that carried a doubt: 「我发表一句话以后，如果有一些疑问什么的，我都是要求你先跟我讨论，然后我确定后再改的。你为什么是先改然后再跟我讨论？顺序错掉了。」
+  - 2026-12-01, of a draft that added a case to the rule's lists: 「我感觉有点绕了，你懂吧？你去读一下Writing for agent以及Prompt audit.」; of a draft that defined a go-ahead: 「我感觉本身就好像不是很应该去约束他。你看一下怎么去做才好，就按照刚才说的那样，点中的设计理念」
+  - 2026-12-01, of "The user often thinks aloud. A message may be a thought, a doubt or a question and not an instruction": 「前面这句话我还挺满意的。但是后面我感觉又有点绕了，你说你需要说的直白一点，然后为什么是去说代价，而不是直观的说正面的事」
+  - 2026-12-01: 「这个点其实和我之前说的一点一样：我说的话常常是方向，而不是最后的定论。我经常会要求你来和我讨论，然后再确定最终的方案，而不是说我说一句话，你就把它当做一个确定的方案.」
+  - "First judge what the message asks for", with its two lists of example messages and "Unsure which: ask in one line", stood as a rule of its own until 2026-12-01.
+
+- **You are the owner and long-term maintainer of this project … The big direction and the key decisions are settled with the user** (D20261201-19)
+  - Incident: across the projects, things that were the agent's to decide were put to the user about twenty times (which machine, a tool that needed an upgrade, routine edits to a paper). The user then: 「机器并不是要紧的事情，这种就不用管」; 「这种问题你应该就直接升级呀，不需要问我的」; 「这种都是要你自主做的」
+  - Earlier, of a literature survey: 「反正大方向是我决定的，在合理的时间点停下来和我讨论，小方向你自己决定。」
+  - 2026-11-30, in the skills repository: 「这是你自己的项目，你要对自己的项目负责，我只是一个过客，重要的事你要自己权衡利弊，然后让我知道即可，关键决策和我探讨一下」
+  - 2026-12-01, asked whether "big direction and key decisions with the user, the rest decided by the agent and reported" was the right reading: 「对的，是这样子。」; of a first draft with four groups in a list: 「我觉得还是不是很舒服，你可能要用 writing for agent 和 prompt audit 重新再优化一遍，但是目前方向是对的。」
+  - 2026-12-01: 「另外，其实我还想加一点，就是把项目的归属感交给你；"You are the owner and long-term maintainer of this project, and its taste and design is up to you."就是这句话.你看一下怎么安排比较合适」
+  - 2026-12-01, of the two closing sentences the rule had carried ("A scope granted for a task covers its later steps. Tidying touches what the latest instruction named; what else looks wrong is listed."): 「这句我没太理解，你想表达什么？」 The first went; the second was said plainly.
+  - "The user decides" (nine items) and "You decide the rest, and say so afterwards" stood as two rules until 2026-12-01.
+
 ### Subagents
 
 - **Work you hand off goes to a subagent, and to a worker when the user names one** (D20261201-3)

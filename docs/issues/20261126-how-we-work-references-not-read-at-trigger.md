@@ -30,7 +30,7 @@
   - 对照 `ad7a87a` 前后两个版本，看哪些内容移走之后不再被执行。
 
   这三个是否成立、选哪个，由用户在 skills 仓库的会话里判断。
-- **状态**：open
+- **状态**：主体已改，未发布（2026-11-30，D20261130-14：*When to read what* 重写）。还开着一件：通用块第一段「A reference may make a rule of this block stricter or more specific, and says so where it does」这句承诺，参考资料里 12 处更严而没有明说，没有动；2026-12-01 删「跑之前提交」时去掉了唯一照做的一处。其余是发布后的检验（两周后重跑扫描；Codex 上实测）。见文末「本张还开着的」。
 
 ## 另一例：hc_deduction 项目 · 2026-11-27
 
