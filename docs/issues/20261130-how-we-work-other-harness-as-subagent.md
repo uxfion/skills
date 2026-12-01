@@ -363,7 +363,7 @@ main agent 提的定义，按「怎么启动的」分，不按牌子分：
 - （2026-12-01 晚，D20261201-15）`references/subagents.md` 整份按三原则过了一遍，去掉和通用块重复的句子，五条变三条。
 - （2026-12-01 晚，D20261201-7）实验参考里剩下三处和提交挂钩的地方也去掉了：示例的 `repo_commit`、`repo_dirty` 两个字段，「Committed before the run …」和「committed first, so the hash …」。用户：「我不知道为什么你要死扣着这个结果前的提交……我们之前好像讨论过呀，我说我没给你答复吗？」
 - （2026-12-01 晚，D20261201-8）`references/subagents.md` 里「A subagent runs on the session's model」删了；「最多 8 个」只留数字：subagent (worker) 合计 8 个，没有「小检查到 10 个」的例外，没有理由那半句（D20261201-9）。
-- （2026-12-01 晚，D20261201-10 到 -14）从这张 issue 带出来的另外几处：`references/subagents.md` 去掉「主线优先用用量」；各份参考里不再按当时的用量定规矩，提示不带日期和「见过几次」。原则是用户说的：交付的是整体，不带历史和中间状态。`docs/design-principles.md` 里三处「dated hints」给用户看过，没有回答，没动。
+- （2026-12-01 晚，D20261201-10 到 -14）从这张 issue 带出来的另外几处：`references/subagents.md` 去掉「主线优先用用量」；各份参考里不再按当时的用量定规矩，提示不带日期和「见过几次」。原则是用户说的：交付的是整体，不带历史和中间状态。`docs/design-principles.md` 里相反的七处随后同步了（D20261201-16）。
 - 三原则过一遍时看到、没动的：`docs/design-principles.md`（上游）§4 的角色仍是三个，§1 仍有 `sonnet`、`luna`。
 - 发布后对账：hc_deduction 和 diffusion 约定文件里和这次改动重复或相反的句子（它们写了「跑之前提交」的做法没有，要看）；三个项目各自「subagent 用 Opus」的记忆不受影响。
 
