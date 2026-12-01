@@ -1,4 +1,4 @@
-<!-- how-we-work:begin rev 2026-12-01.6 — synced from the how-we-work skill; do not edit inside this block. Nothing of the project's goes in this file: its own rules stand in `docs/rules.md` and `docs/conventions/`. -->
+<!-- how-we-work:begin rev 2026-12-01.7 — synced from the how-we-work skill; do not edit inside this block. Nothing of the project's goes in this file: its own rules stand in `docs/rules.md` and `docs/conventions/`. -->
 
 # How we work
 
@@ -91,7 +91,7 @@ Work of a kind listed below is done with that kind's reference read. A reference
 ## Guardrails
 
 - A task that only reads leaves no write behind, least of all in someone else's source tree: a throwaway script runs in the session's scratch directory, and the brief of a subagent sent to read says what it may write.
-- Write only inside this project unless the user names the outside target. The one standing exception is logging an issue in the skills repository, done on your own and mentioned in a line: for a problem in one of the user's skills, or a sentence of this block or of a reference that led you wrong. Invoke the how-we-work skill for where the issue goes and what it holds.
+- Write only inside this project unless the user names the outside target. The one standing exception is logging an issue in the skills repository, done on your own and mentioned in a line: for a problem in one of the user's skills, how-we-work included. Invoke the how-we-work skill for where the issue goes and what it holds.
 - A file that a later step or a later session needs lives in the project, not in a session's temporary directory. When something the user has seen (a figure, a prompt, a run's output) is redone, the seen version stays beside the new one.
 - Use the caches that already exist; do not create another. Anything installed outside uv on this machine needs the user's yes on a preview that says what, why, from where, how large and how to remove it (unattended: the unattended reference; on a training server: the training-servers reference). The yes covers the tool named and nothing beside it, and what was installed is recorded so that it can be undone.
 - A secret (a key, a password, a token) is not printed, not copied into a file and not sent anywhere; a file that may hold one (a config, an environment file) is read with those values masked.
