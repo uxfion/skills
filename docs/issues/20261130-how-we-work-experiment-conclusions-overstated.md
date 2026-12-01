@@ -10,7 +10,26 @@
   - 12 起是 Claude Code 的旁路插件（You should know）事后提醒、用户转发才发现的；那个插件用户不在就没有，规则不能指望它。
 - **材料在哪**：`20261130-how-we-work-experiment-conclusions-overstated-reference/v4-conclusions/findings.md`。
 - **要定的**：不加规则。和「派出去之后」那张的转述丢限定是同一个根；复查在赶时间时被省掉，放在第二步里看有没有位置上的原因。
-- **状态**：未处理。怎么改在本仓库的会话里和用户定；改规则文字时把原文和改法给用户看。
+- **状态**：已改，未发布（2026-12-01，D20261201-21）。见文末「定了」一小节；随发布关闭。
+
+## 开始做这一张（2026-12-01 晚，main agent 的梳理，没拍板）
+
+用户：「继续剩余的issue」。main agent 读了这张 issue 和调研报告 `…-reference/v4-conclusions/findings.md` 的「做对了的时候」「原因」「需求」三部分，19 起各自的现场没有逐起读。
+
+**调研里分得最清的两件事实。**
+
+1. 19 起里 11 起，说错的不是做实验的一方，是 main agent 转述的时候：做实验的 worker 或 subagent 已经在 README 里把限定写全了，main agent 只读了开头、看文件名猜，或照抄摘要。
+2. 19 起里发出去之前复查过的是 0 起；而同一场会话里，复查一次 7 分钟拦下 7 处。做对的 10 个对照样本里，靠的也是发出去之前的一次复查，或者自己就是跑数的一方。
+
+读没读实验参考资料分不出对错（7 起是整份读完之后出的）。
+
+**规则现在怎么写的。** 第 1 件已有两句：`how-we-work/common.md` *Facts are looked up, not asked*（别的 agent 的汇报是线索，决定所依据的要对照文件核对），`references/subagents.md` *Before and after*（汇报没覆盖到的自己读原始材料）。第 2 件是 `how-we-work/common.md` *Review before it counts*，它列了四个时机（设计给用户之前、代价高的运行之前、改规则文字之前、说任务做完之前），「把结果报给用户之前」不在里面。
+
+**main agent 的想法（没拍板）。** 第 1 件是规则在而没照做，不加规则。第 2 件只动 *Review before it counts* 一句：不往四个时机后面加第五个，而是把时机说成一类（用户要据此决定的、要拿给别人看的）。调研报告「需求」里的八条有几条是门槛和强制项，不照搬。`references/experiments.md` *What a result may claim* 的十二条这一张不动，留给 `20261201-how-we-work-experiments-reference-generality.md`。
+
+### 定了（2026-12-01 晚，D20261201-21）
+
+用户没有接受只改 *Review before it counts* 那一句的几版（「修修补补」「绕」），要更直接、更根本的办法。结果：`how-we-work/common.md` 里 *Review before it counts* 整条去掉，它和 *Look, understand, then trust* 说的是同一件事；后者以「Before you hand work over, check it once more, with the advisor where the session has one, and say what the check found.」结尾，原来末尾的三句去掉。已提交，未发布。转述丢限定不加规则。发布两周后重跑扫描，看这一类还出不出。
 
 ## 调研材料放在哪（2026-11-30 分好）
 

@@ -29,6 +29,7 @@
 
     这张表只说明「来源文件里记了什么」，不说明规则对不对：有的规则来源没记全，有的节是成段写的数不出条数。
   - 2026-11-30 精简参考资料并按三原则过一遍时（提交 `ebbf959`），这一节没有被改动，`20261126-how-we-work-references-not-read-at-trigger.md` 和决定记录里也没有对它的判断：那一遍没有看出它的问题。用户：「我知道你之前去优化的时候就没有看到过，不觉得这段有问题吗？」
+  - *What a result may claim* 一节（2026-12-01 晚按三原则读过，没动）：开头一句「A conclusion says what was checked, and stops there」是好的；下面十二条平铺成一面条目墙，分不出轻重；有几条读不懂要做什么（「One set of data in several roles is checked role by role」「Candidates are chosen by the user's statement of the task」「A check is named for what it checks」），有几条是一次事故一条；调研里真出事的几种（只报检出率不报误报、没训完的排第一、查一个说全部）没有一条直接说，开头那一句已经管住了它们。
 - **为什么要紧**：实验参考是各项目读得最多的一份。里面没有来源、从别处推广来的规定，项目里的 agent 分不出来，会照做，也会让用户读不懂自己的规则。「跑之前提交」就是这样一条：来自一次事故，没人选过，很少有人照做，却引出了一串补丁。
 - **方向**（用户选的 A）：先查清事实，再和用户讨论删哪些、留哪些，现在不动文字。要查的：每一节、每一条在各项目里实际用上过没有（照做的痕迹、被项目约定盖过、从没遇到），以及它的来源是用户的话、项目里的事故，还是 main agent 的推广。和 `20261130-how-we-work-experiment-conclusions-overstated.md` 一起做：两张都在讲结果凭什么可信。
 - **状态**：open，还没开始查。用户 2026-12-01：「你不用去查，你留到那边的 issue 就行了。这边管该管的」（「艺术」是语音输入，记作 issue）：先记在这里，手上做的仍是派活那张。

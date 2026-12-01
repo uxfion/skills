@@ -36,6 +36,11 @@ The block quotes the user only where the words are content of a rule (a question
 - **The work is held to the same standard as what it builds … each done by the lightest means that settles it** (D20261130-12; the same sentence in `docs/design-principles.md` §3)
   - 2026-11-30: 「尽量只做必要的检查吧。有一些明显不是必要的，或者直接看 HTML 就能解决的，就没必要全部做。我是担心有些 Agent 会曲解，导致所有的都要渲染一遍，这样的话就很浪费，也没有必要」; 「如果有一些用轻量工具（像 jq、rg 或者 Python 解析器之类的）就能解决的问题，就没必要上重的工具去渲染，能用简单的方法解决的，那肯定用简单的方法解决这应该是一个思路，都是通用的。」
 
+- **Before you hand work over, check it once more** (in *Look, understand, then trust*; D20261201-21; the survey is in the issue `20261130-how-we-work-experiment-conclusions-overstated`)
+  - Incident: across the projects, nineteen conclusions were reported stronger than their evidence; none had been checked again before it went out, and in one session a single review caught seven such places in seven minutes.
+  - 2026-12-01, of a rewrite of *Review before it counts* that opened with its reason: 「其实有一点像修修补补的感觉了」「你说的话不直接，绕弯」; of a second, with the four moments in a row: 「Review before it counts 这个也有问题，我感觉还是在绕。你看一看有没有更直接、能解决更根本问题的方法」
+  - *Review before it counts* stood as a principle of its own until 2026-12-01; so did three sentences at the end of *Look, understand, then trust* (the user checking a result themselves, a faulty shared step, a negative from one method), the last two of which the experiments reference has.
+
 ### When to read what
 
 - **Work of a kind listed below is done with that kind's reference read … Before starting on a request** (D20261130-14; the issue `20261126-how-we-work-references-not-read-at-trigger` has the survey and the earlier drafts)

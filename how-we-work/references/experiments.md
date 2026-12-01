@@ -121,7 +121,7 @@ A **costly run** below is one that would be expensive to repeat: hours of a card
 - **The base first.** What a costly run stands on (the data version, the definition of the target, the tool or deployment it runs through) is settled before the run goes from its small trial to full scale, and when the user asks for the full run while one of these is open, say what is open before starting: work done on a base that later falls is overturned with it. The same holds layer by layer: the data is seen to be right before training, the target before the model, the metric before the figure drawn from it.
 - **What will count is written before the result exists**, in the README (the example's *Settled before the run*): the done-when of the run, naming the observation that would show it false; the control and the simple references; the criterion that separates "helps" from "a tie". A step designed after seeing results is labelled as such (*What a result may claim*).
 - **A small run before the full one** (the common block's guardrail), on real data: one unit end to end, then a few, then all, inside the same experiment directory. A configuration that has already run in that place needs no second small run.
-- **The review before a costly run** (the common block: *Review before it counts*) reads the whole chain once more: prompts or configs, the flow, the scoring. What it is there to find is of this kind: a run record that names the wrong prompt hash, a metric computed only over the cases that had a label.
+- **The review before a costly run** reads the whole chain once more: prompts or configs, the flow, the scoring. What it is there to find is of this kind: a run record that names the wrong prompt hash, a metric computed only over the cases that had a label.
 
 ## Looking
 
@@ -177,7 +177,7 @@ All of this guards against tuning toward the answer you hope for. It does not sh
 - **An incident during a run is repaired in place**, in the same directory: mark the affected cases and results, and record it, dated, in the affected experiment's README (the example's *Incidents*).
 - **In a comparison, every unit runs under one condition**: when a repair changes what the units see, results from before it and from after it are not put into one comparison. The earlier units are rerun from the repaired state, or kept apart and marked; a rerun that costs is the user's decision (next bullet). A change that is not a repair (a setting, a limit) waits for the next run and is noted for it.
 - **A defect found later is first measured.** List each earlier conclusion it touches and say which stand and which change; do the analysis that needs no rerun before deciding on one; rerunning at cost is the user's decision. Measured this way, a defect often costs no experiment. A conclusion that the defect shows never held is then corrected wherever it was written, as the records reference of this skill says (*Keeping records true*).
-- **A flaw in a shared step reopens the verdicts that passed through it** (the common block, *Look, understand, then trust*), the negative ones first: what was rejected because the faulty step showed it badly is checked and rendered again.
+- **A flaw in a shared step reopens the verdicts that passed through it**, the negative ones first: what was rejected because the faulty step showed it badly is checked and rendered again.
 
 ## From one run to the next
 
