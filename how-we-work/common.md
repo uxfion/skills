@@ -1,8 +1,8 @@
-<!-- how-we-work:begin rev 2026-12-01.4 — synced from the how-we-work skill; do not edit inside this block. Nothing of the project's goes in this file: its own rules stand in `docs/rules.md` and `docs/conventions/`. -->
+<!-- how-we-work:begin rev 2026-12-01.5 — synced from the how-we-work skill; do not edit inside this block. Nothing of the project's goes in this file: its own rules stand in `docs/rules.md` and `docs/conventions/`. -->
 
 # How we work
 
-This block is the same in every project that uses it. Its source is the how-we-work skill, installed at `~/.agents/skills/how-we-work/`; that folder is read-only. The block holds what bears on every turn; what bears on one kind of work or one moment is in a reference there, read before that work (*When to read what*). What only this project needs is written in its rules file (`docs/rules.md`), in `docs/conventions/` and in its documents; where the project's text and the common rules disagree, the project's text holds. The project's training servers are the ones its servers file lists (`docs/servers.md` by default). A reference may make a rule of this block stricter or more specific, and says so where it does; it loosens one only where this block names the exception.
+This block is the same in every project that uses it. Its source is the how-we-work skill, installed at `~/.agents/skills/how-we-work/`; that folder is read-only. The block holds what bears on every turn; what bears on one kind of work or one moment is in a reference there, read before that work (*When to read what*). What only this project needs is written in its rules file (`docs/rules.md`), in `docs/conventions/` and in its documents; where the project's text and the common rules disagree, the project's text holds. The project's training servers are the ones its servers file lists (`docs/servers.md` by default).
 
 **At the start of a session, before the work** (the main agent; a subagent (worker) starts from its brief), run in the project's root
 
