@@ -9,7 +9,7 @@
   - 白天占卡、把空闲释放时间从 10 分钟改成 10 小时，都被用户纠正。
 - **材料在哪**：`20261130-how-we-work-real-use-problems-reference/agy-claude-code/findings.md`（P8）；`20261130-how-we-work-real-use-problems-reference/agy-records/findings.md`（P6）。
 - **要定的**：哪几条算通用（被 kill 就让、多个 agent 分卡），哪几条留在项目的 servers 文件。
-- **状态**：已改，未发布（2026-11-30，D20261130-13）：`training-servers.md` 的 GPU 一段加了停了先查原因、被别人杀第二次就让卡并记录、几个 agent 由 main agent 分卡。白天占卡和空闲释放时间留在各项目的 `docs/servers.md`。随大版本发布后关闭。
+- **状态**：已改，已发布（2026-12-01，`rev 2026-12-01.7`）（2026-11-30，D20261130-13）：`training-servers.md` 的 GPU 一段加了停了先查原因、被别人杀第二次就让卡并记录、几个 agent 由 main agent 分卡。白天占卡和空闲释放时间留在各项目的 `docs/servers.md`。随大版本发布后关闭。
 
 ## 调研材料放在哪（2026-11-30 分好）
 

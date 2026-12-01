@@ -8,7 +8,7 @@
   - hc 已记成项目记忆 `experiment-folders-english.md`，等于项目盖过了通用规则。
 - **材料在哪**：`20261130-how-we-work-real-use-problems-reference/agy-claude-code/findings.md`（P11）；`20261130-how-we-work-real-use-problems-reference/agy-records/findings.md`（P9、表 A）；main agent 核过原文。
 - **要定的**：那一句和后面的示例 README 用什么语言；没跑完的实验 README 写到什么程度。
-- **状态**：已改，未发布（2026-11-30，D20261130-7）：那一句改成 README 是给没在场的 agent 读的、所以用英文，示例整份换成英文。「没跑完的写到什么程度」现有文字已涵盖（开始时写、结束那天补全）。随大版本发布后关闭；那时在对账里删掉 hc_deduction 的记忆 `experiment-folders-english.md`。
+- **状态**：已改，已发布（2026-12-01，`rev 2026-12-01.7`）（2026-11-30，D20261130-7）：那一句改成 README 是给没在场的 agent 读的、所以用英文，示例整份换成英文。「没跑完的写到什么程度」现有文字已涵盖（开始时写、结束那天补全）。随大版本发布后关闭；那时在对账里删掉 hc_deduction 的记忆 `experiment-folders-english.md`。
 
 ## 调研材料放在哪（2026-11-30 分好）
 

@@ -10,7 +10,7 @@
   - 记忆在清理时被当成「通用块已经说了」删掉（编号不用汉字那一条）。
 - **材料在哪**：`20261130-how-we-work-wrap-up-declared-done-reference/v1-wrap-up/findings.md`、`20261130-how-we-work-acted-when-asked-to-discuss-reference/v3-discuss-or-do/findings.md`、`20261130-how-we-work-experiment-conclusions-overstated-reference/v4-conclusions/findings.md`（各自的「纠正之后」）；`20261130-how-we-work-real-use-problems-reference/agy-claude-code/findings.md`（P7、P10）。
 - **要定的**：跨项目都会遇到的教训怎么更快到通用规则；什么不该升。
-- **状态**：已改，未发布（2026-12-01，D20261201-22）。见文末「定了」一小节；发布并对账后关。
+- **状态**：已改，已发布（2026-12-01，`rev 2026-12-01.7`）（2026-12-01，D20261201-22）。见文末「定了」一小节；发布并对账后关。
 
 ## 归到这一张的相关问题（2026-11-30 合并）
 
