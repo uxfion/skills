@@ -32,4 +32,27 @@
   - *What a result may claim* 一节（2026-12-01 晚按三原则读过，没动）：开头一句「A conclusion says what was checked, and stops there」是好的；下面十二条平铺成一面条目墙，分不出轻重；有几条读不懂要做什么（「One set of data in several roles is checked role by role」「Candidates are chosen by the user's statement of the task」「A check is named for what it checks」），有几条是一次事故一条；调研里真出事的几种（只报检出率不报误报、没训完的排第一、查一个说全部）没有一条直接说，开头那一句已经管住了它们。
 - **为什么要紧**：实验参考是各项目读得最多的一份。里面没有来源、从别处推广来的规定，项目里的 agent 分不出来，会照做，也会让用户读不懂自己的规则。「跑之前提交」就是这样一条：来自一次事故，没人选过，很少有人照做，却引出了一串补丁。
 - **方向**（用户选的 A）：先查清事实，再和用户讨论删哪些、留哪些，现在不动文字。要查的：每一节、每一条在各项目里实际用上过没有（照做的痕迹、被项目约定盖过、从没遇到），以及它的来源是用户的话、项目里的事故，还是 main agent 的推广。和 `docs/issues/archive/20261130-how-we-work-experiment-conclusions-overstated-fixed.md` 一起做：两张都在讲结果凭什么可信。
-- **状态**：open，还没开始查。用户 2026-12-01：「你不用去查，你留到那边的 issue 就行了。这边管该管的」（「艺术」是语音输入，记作 issue）：先记在这里，手上做的仍是派活那张。
+- **状态**：处理中（2026-12-01 夜）：事实查完，提议见文末「查到的事实和提议」，没拍板。
+
+## 查到的事实和提议（2026-12-01 夜，main agent；提议没拍板）
+
+用户：「你继续做」「继续优化」。main agent 把 `how-we-work/references/experiments.md` 和 `maintaining.md` 整份读了，对了三样：每条规则的出处，各项目自己的实验约定，各项目实际的实验目录。
+
+**出处。** 整份约 3,900 词，约 58 条规则。`docs/how-we-work-sources.md` 的 *experiments* 部分有 30 条带来源：24 条有用户的原话，6 条只有项目里的事故。另有两条在当初清点各项目规则的材料里查到来自项目（不覆盖以前的结果；一轮只改一组参数）。按节看：*Looking*（5 条）、*With an expert's reference*（4 条）、*Environment and upstream code*（4 条）每条都有用户的原话；*Validating a heuristic* 一条来源都没有，它的用词（heuristic、known-bad、severity）在当初收的用户原话和各项目规则清点里出现次数是 0，只在本仓库的 `docs/design-principles.md` §3 *Heuristics validated blind* 里有。
+
+**实际用了哪些**（diffusion、ceus、hc_deduction 三个项目共 208 个实验目录，计数来自对目录和 README 的搜索，没有逐个读）：
+
+| 参考里的规定 | 实际 |
+|---|---|
+| 一条线一个带日期的目录 | 接入之后的都是 |
+| 每个实验一份 README | 170 个有；diffusion 11 月的实验照着示例的小节写（当时示例是中文的），hc_deduction 和 ceus 用各自的形式 |
+| 实验日志 `docs/experiment-log.md` | 三个项目都在记 |
+| `runs/<时间>.json` 运行记录 | 16 个目录里有（共 167 份）；diffusion 和 hc_deduction 在约定文件里写了自己的记录形式 |
+| 每个实验自带环境 | 27 个；ceus 在约定文件里写明全项目共用一个环境 |
+| `outputs/`、`preview/` | 16 个、6 个；diffusion 用的是 `out` |
+| `docs/exploration-tree.md` | 只有 ceus 有 |
+| *Validating a heuristic* 里的做法 | hc_deduction 的实验设计里有盲评和冻结，是它自己的研究规则；「混入已知好坏样本」没有项目用过 |
+
+**main agent 的判断。** 整份参考不是都有问题：大多数规则是从用户的话和项目里的事故来的。真有问题的是三类：(1) 从别处搬来、项目里用不上的：*Validating a heuristic* 整节，和 *Run records* 里「The data records its own facts too」（那是本仓库设计原则里「事实在上游记」的推广）；(2) 一次事故留下、换个项目读不懂的：*What a result may claim* 里「A check is named for what it checks」；(3) 有来源但写得读不懂的：「One set of data in several roles is checked role by role」「Candidates are chosen by the user's statement of the task」等。目录和记录的那些固定名字，项目里照做的不多，但参考里本来就写着项目可以用自己的，先不动。
+
+**提议（没拍板）。** 删：*Validating a heuristic* 整节；「The data records its own facts too」；「A check is named for what it checks」。改写成直白的话、意思不变：第 (3) 类，由 main agent 改完报告。别的不动。
