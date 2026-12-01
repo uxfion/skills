@@ -71,12 +71,12 @@ The common block's guardrail on installs leaves the unattended run to this docum
 
 ## Keeping the run alive
 
-A run ends in ways the task does not show. The block's rule is that a turn ends only with something that will call the main agent back, or at the one stop. What is known about the ways a run dies, as dated hints (Claude Code, 2026-11-10; another harness may differ, and these change with versions):
+A run ends in ways the task does not show. The block's rule is that a turn ends only with something that will call the main agent back, or at the one stop. What is known about the ways a run dies (seen on Claude Code; another harness may differ, and these change with versions):
 
 | What ends it | What was seen |
 |---|---|
 | All work handed to subagents or a training run | The main agent is called back when a background task of its own finishes; nothing calls it back for a job on a remote server unless something local is watching it |
-| The 5-hour usage limit | The session waited and resumed by itself after the reset (seen once, 2026-11-10) |
+| The 5-hour usage limit | The session waited and resumed by itself after the reset |
 | The weekly limit, a machine restart | Nothing resumes. The state is in the goal document, so the user's 「继续」 is enough |
 | `/goal` | A check after every turn that sends the agent back to work while a condition is unmet; a turn that ends with a subagent or a background command still running is judged only once they return. Only the user can set it: when the goal document is written, give them the whole line in a code block to paste, with the completion condition written in the line itself (the judging model sees the conversation, not files). First used 2026-11-10 in this form, still being tried: `/goal Unattended run; the goal document is <path>. NOT met, and work continues, unless the conversation shows (a) a message from the user that ends the run, or (b) Claude's latest message has a section "没有用户就做不下去了" that lists every remaining piece of work, the decision of the user's each hangs on, that the options for each are prepared, and that docs/goal.md, the to-do list and the open issues were re-read in this turn. Not reasons to stop: an item finished; a report or commit written; Claude says what it will do next; a question pending; subagents still running.` |
 

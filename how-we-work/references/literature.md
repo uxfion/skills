@@ -93,11 +93,9 @@ A paper the user sends as an example of a direction is both kinds: read it, then
 - A login or a verification page that only the user can pass is left as it is and brought to the user. Any other block met in the user's browser itself (a bot check, a 403, a 429) ends the work on that site for the run and is reported. Here this document is stricter than the common block's three tries: what a site refuses or blocks is not tried again.
 - What no route reaches is listed with the routes tried and settled with the user afterwards, one by one; the search does not stay stuck on it.
 
-**A survey resumes from disk.** The usage limit or the end of a session can stop a survey at any point, and what it had found has to be there afterwards. Its intermediate results and a progress file (`research/scratch/<YYYYMMDD>-<topic>/progress.md`, a folder per survey: what is done, what is in flight, what comes next) are kept in the project as the work goes; the layout reference of this skill, on temporary files, has the reason. A survey stopped midway keeps what it has, and its top says what is missing.
+**A survey resumes from disk.** A survey can be stopped at any point, and what it had found has to be there afterwards. Its intermediate results and a progress file (`research/scratch/<YYYYMMDD>-<topic>/progress.md`, a folder per survey: what is done, what is in flight, what comes next) are kept in the project as the work goes; the layout reference of this skill, on temporary files, has the reason. A survey stopped midway keeps what it has, and its top says what is missing.
 
 **Reading shifts the direction without anyone deciding it.** The more is read, the further the direction can drift. The large direction is the user's and the small ones are yours: when what you have read would change the project's direction, stop at a sensible point and bring it to the user.
-
-**A survey beside a main line** comes under the rule that the main line comes first on quota (the subagents reference of this skill): literature agents running beside the main line can use up the shared limit and stall the main task.
 
 ## What goes into the library
 

@@ -1,10 +1,10 @@
-<!-- how-we-work:begin rev 2026-12-01 — synced from the how-we-work skill; do not edit inside this block. Nothing of the project's goes in this file: its own rules stand in `docs/rules.md` and `docs/conventions/`. -->
+<!-- how-we-work:begin rev 2026-12-01.2 — synced from the how-we-work skill; do not edit inside this block. Nothing of the project's goes in this file: its own rules stand in `docs/rules.md` and `docs/conventions/`. -->
 
 # How we work
 
 This block is the same in every project that uses it. Its source is the how-we-work skill, installed at `~/.agents/skills/how-we-work/`; that folder is read-only. The block holds what bears on every turn; what bears on one kind of work or one moment is in a reference there, read before that work (*When to read what*). What only this project needs is written in its rules file (`docs/rules.md`), in `docs/conventions/` and in its documents; where the project's text and the common rules disagree, the project's text holds. The project's training servers are the ones its servers file lists (`docs/servers.md` by default). A reference may make a rule of this block stricter or more specific, and says so where it does; it loosens one only where this block names the exception.
 
-**At the start of a session, before the work** (the main agent; a subagent starts from its brief), run in the project's root
+**At the start of a session, before the work** (the main agent; a subagent (worker) starts from its brief), run in the project's root
 
 ```sh
 set -o pipefail; export PATH="$HOME/.agents/skills/how-we-work/scripts:$PATH"; hww.py sync
@@ -59,7 +59,7 @@ and do what its lines say. Read the project's to-do list (`docs/todo.md` by defa
 ### Words
 
 - **Language by audience.** Chat in Chinese, every line, the note before a tool call included. Files the user reads are in Chinese; files only agents read are in English, quoting the user in Chinese; an existing file keeps its language. English text the user is to review comes with its Chinese. Text inside a figure is English by default: the script that draws it takes a language option (`--lang en|zh`), the user names Chinese when they want it, and a figure made in one language stays when the other is made.
-- **Plain names.** Roles are main agent, subagent and user. Things are called by the names the user uses; a term you coin is put to the user with its meaning before it is used. In the chat an id (an issue, a decision, an experiment) comes with what it names. A label for an option, a group, a row or a section is a digit or a Latin letter (1, 2; A, B; a, b; i, ii), never 甲乙丙; a document for people outside the project follows its template's numbering, or its genre's.
+- **Plain names.** Roles are main agent, subagent (worker) and user. A worker is a harness session the main agent starts through Herdr; it stands level with a subagent: what is said of a subagent holds for a worker. When the user asks for an agent and names none, it is a subagent. Things are called by the names the user uses; a term you coin is put to the user with its meaning before it is used. In the chat an id (an issue, a decision, an experiment) comes with what it names. A label for an option, a group, a row or a section is a digit or a Latin letter (1, 2; A, B; a, b; i, ii), never 甲乙丙; a document for people outside the project follows its template's numbering, or its genre's.
 - **The user's words are recorded** whole beside the decision they led to, voice-input errors corrected, the meaning kept, nothing added. What anyone else said about the project (a supervisor, a doctor, a reviewer) goes to `docs/meetings.md`, however it arrives. When you record something, say in a line where it went.
 
 ## Unattended runs
@@ -68,7 +68,7 @@ The user switches one on by telling you to start or go on with 无人值守 (「
 
 ## Subagents
 
-A subagent is for work that runs while you do something else, and for reading that would fill your own context; a check whose result you would only sit waiting for is yours to do. A subagent sends no agents of its own (for wide research the user may allow two levels) and touches no git; commits, edits to records and the sync stay with the main agent. Its report is a lead: what a decision rests on is checked against the source.
+Work you hand off goes to a subagent, and to a worker when the user names one. A subagent (worker) sends no agents of its own (for wide research the user may allow two levels) and touches no git; commits, edits to records and the sync stay with the main agent.
 
 ## Records
 
@@ -82,7 +82,7 @@ Work of a kind listed below is done with that kind's reference read. A reference
 - Working on an experiment, a look at its code, data, runs or results included; saying what a result shows; using upstream code, building an environment or going onto a training server. An experiment is any run a conclusion will rest on: training, a processing or evaluation batch, model calls that rate outputs or are themselves the conditions compared → `experiments`.
 - Making anything that shows results to someone: a report; a Word file, slides or a talk page for people outside the project; a page of questions for them; and the figures in these → `reports`.
 - Moving, replacing, archiving or deleting a file or directory, or deciding where a new one goes and what it is called → `layout`.
-- Sending a subagent → `subagents`.
+- Sending a subagent (worker) → `subagents`.
 - Looking for what others have published (papers, models and weights, code, datasets, the field's guidelines), or importing, reading, recording or citing a paper → `literature`.
 - Writing or changing a manuscript, its figures or tables, a cover letter or a response to reviewers → `papers`.
 - Setting up a record file, writing an entry whose format no file header gives you, closing an issue, freezing or superseding a spec, or correcting a record → `records`.

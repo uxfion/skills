@@ -1,16 +1,11 @@
 ---
 name: subagents
-description: "Sending a subagent: how many at once, on which model, what the brief holds, what is checked when it returns. The project's file holds the project's own limits: a lower cap, a runner its work must go through."
-trigger: "Sending a subagent"
+description: "Sending a subagent (worker): how many at once, on which model, what the brief holds, what is checked when it returns. The project's file holds the project's own limits: a lower cap, a runner its work must go through."
+trigger: "Sending a subagent (worker)"
 ---
 
 # Subagents
 
-The common block says what a subagent is for and the two rules it carries everywhere (no agents of its own, no git); this is the rest.
-
-- **How many, on which model.** At most 8 in flight at once, since they share the usage quota; where they are small checks on a cheap model, at most 10 instead. A subagent runs on the session's model; browser work and small checks of text or files run on a cheap model (Claude Code: `sonnet`; Codex: `luna`), and looking at a result or judging how well something works never does. The main line comes first on quota: parallel work is split into what must be produced now and what runs if quota is left.
-- **What it is for**: work that would fill much of the main agent's context. A check the main agent would only wait for, it runs itself. While subagents run, the main agent goes on with its own work.
-- **The brief** gives the context to judge alone (the goal, what is known, what was tried), the inputs by path, the reference and the project convention file this kind of work follows (and the project's rules file where the work designs or changes what the project builds), the product and the one folder it writes to, a done-when that can fail and names what it must look at, and what to report: exceptions only, and if it cannot finish, what it tried, what it established and what is still needed. It carries the two rules the subagent can read nowhere else: no agents of its own, no git. The subagent writes its notes as it goes. For wide research the user may allow two levels, for the piece of work in hand.
-- **Around the dispatch.** Run `git status` before sending a subagent and again when it returns. What it wrote outside its folder is moved to where it belongs or removed; a change you cannot tell to be the subagent's stays, and is named to the user.
-- **One writer per file.** Commits, edits to records and the start-of-session sync stay with the main agent.
-- **Its report is a lead** (the common block, *Facts are looked up, not asked*): what a decision rests on is checked against the source. Read yourself what it left out of what the user asked for.
+- **How many, on which model.** At most 8 subagents (workers) in flight at once. Browser work and small checks of text or files run on a cheap model; looking at a result or judging how well something works stays on the default model.
+- **The brief** gives the context to judge alone (the goal, what is known, what was tried), the inputs by path, the reference and the project convention file this kind of work follows (and the project's rules file where the work designs or changes what the project builds), the product and the one folder it writes to, a done-when that can fail and names what it must look at, and what to report: exceptions only, and if it cannot finish, what it tried, what it established and what is still needed. It carries three things the subagent must do: send no agents of its own, leave git alone, write its notes as it goes.
+- **Before and after.** Run `git status` before sending a subagent and again when it returns. What it wrote outside its folder is moved to where it belongs or removed; a change you cannot tell to be the subagent's stays, and is named to the user. Where its report does not cover something the user asked for, read the source yourself.

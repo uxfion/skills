@@ -14,7 +14,7 @@
 - **为什么要紧**：同一条规则立在两个项目里，是它该进通用规则的最好证据（maintaining 参考）。hc_deduction 那次「reference 没读、提交没做」也发生在工作交给 worker 之后。
 - 用户对调研的分工：「注意，他们只是提出 issue，找到相关的材料和问题并整理起来，具体解决如何优化还是在你claude code主对话这边」。
 - **方向**：先调研：这套做法在各项目里实际怎么用、遇到过什么问题、通用规则需要说什么。输出在参考资料的 `agy/`，任务说明是参考资料里的 `brief.md`。没拍板。
-- **状态**：open，调研中。
+- **状态**：改完，等发布（2026-12-01）。先读文末「现状（2026-12-01 下午）」一节：五处改动已写进 `how-we-work/` 并提交（D20261201-3 到 -6），未发布；发布并对账后关。
 
 ## skills 仓库这边自己遇到的（2026-11-30）
 
@@ -204,6 +204,211 @@ main agent 的方向（没拍板）：把这三样补进 `references/subagents.m
 记在 `docs/decisions/202612.md`：D20261201-1（how-we-work 里不再提病人数据，已改）；D20261201-2（跑之前的提交仍只归主对话；几套常用的派法不带日期，派之前问用户用哪一套；终端状态和文件并用）。上面「2026-11-30 夜」各节里有几段其实写在 12-01 零点以后。
 
 herdr 的「integration」（用户问的那个钩子）：本机一个都没装（`herdr integration status`）。按 herdr 0.9.5 的文档，Claude Code 和 Codex 的 integration 报的是会话标识，用来在 herdr 的服务重启后恢复会话；它们的状态（空闲、在干活、做完、卡住）仍然是 herdr 读屏幕判断的，装了也不变。装不装是用户的机器配置，没有动。
+
+## 整套设计（2026-12-01 白天，main agent 提的，没拍板）
+
+> 2026-12-01：用户没有接受这一节的表和「每种主对话一套默认」，见下一节「用户：默认用 harness 自带的 subagent；把混在一起的拆开」。九条里各条的内容仍是材料。
+
+### 用户这次说的
+
+main agent 问四套派法（自己的 subagent 同级、降一级、Codex worker、agy worker）对不对，用户：
+
+- 「还有一种情况就是agy主agent，然后会派同级的sub agent。我感觉你这套就是几套常用的方案，需要分清楚：什么作为 harness、什么作为主模型，这个是确定的嘛？因为我在打开一个项目的时候，这些就已经确定了。至于具体用哪个 sub agent 和哪个 worker，是可以问一嘴的。你把整套方案都全面地优化设计一下，因为现在我觉得你不是很清楚，没达到我想要的程度。」（原话里的「哈纳斯」是语音输入，记作 harness。）
+- 「然后按照我们三原则来 design principle + writing for agents + doctor prompt-audit」
+- 「另外有一点，我不是很希望会阻塞任务的进行，有时候如果我没有回的话，就是做的默认一套。还有一点我刚才想到了，agy 和 codex 一般不会遇到 token 用量的限制，大部分情况下是 Claude Code 那边会遇到用量紧张，所以会派其他的 worker」（原话里的「排」是语音输入，记作「派」。）
+
+这几句细化了 D20261201-2 的第 2 点（「派之前问用户一句」）：问不能挡住活，用户没回就按默认的一套走。第 1 点（跑之前的提交归主对话）和第 3 点（终端状态和文件并用）不变。
+
+### 这次查的两件事实
+
+- agy 当主对话（`agy --help`、`agy models`，2026-12-01）：有分级的模型（Gemini 4 Neon / Carbon / Hydrogen，也能选 Claude Opus 5.5、Sonnet 5.5）。它派自己的同级 subagent 是用户说的。它经 herdr 派别的 harness 当 worker：它在 herdr 的 pane 里有 shell，原理上可以，实际没有用过的记录，**未确认**。
+- herdr 的 `SKILL.md`（已安装的版本）有三处和设计有关：(a) 「Antigravity and Grok can be idle while background tasks or subagents keep running, so a settled-state wait is not proof those jobs have finished」，所以终端状态停了不等于做完；(b) 读屏读不全时才让对方写文件，「do not request file output in the initial prompt」，和我们的做法方向相反；(c) 不关不是自己开的 tab，blocked 时先读屏再发键。
+
+### 想法
+
+派活分两层。**第一层在打开会话时就定了，不问**：主对话是哪个 harness、哪个主模型。**第二层每次派活时定**：这份活交给谁。交给谁只有三种：自己的 subagent（同级）、自己的 subagent（降一级）、别的 harness 的 worker（经 herdr）。每种主对话有一套默认；main agent 派之前用一行说出交给谁、为什么，然后直接派，不等回答；用户说换就换，说过的话在这场会话里一直算数。
+
+派出去以后的事只有一套，不管交给谁：留在主对话的事、任务文件、第一句话、途中、交回、验收、返工、收。
+
+### 第一层和第二层的表
+
+| 主对话（打开时已定） | 用量 | 默认交给谁 | 用户点名时 |
+|---|---|---|---|
+| Claude Code | 会紧 | 边界清楚的执行活（代码、跑卡、数据、表、排查）→ Codex worker；给人读的 → 主模型够格时留在主对话自己做，不够格时 → agy worker；调研、第二意见 → agy worker；起一个 worker 不值当的小活（读几个文件、小检查）→ 自己的 subagent 降一级 | 自己的 subagent 同级（用量足时） |
+| agy | 基本不受限 | 自己的 subagent 同级 | Codex worker（未确认 agy 经 herdr 派过没有） |
+| Codex（ceus 是这样用的） | 基本不受限 | 自己的 subagent | 给人读的东西不在这里出：用户在这种会话里怎么处理，未确认 |
+
+主模型在表里起两个作用：「同级」「降一级」是相对它说的；主对话自己能不能做给人读的东西也看它（Claude Code 开在 Opus 5.5 以下时不能）。
+
+谁能做给人读的东西（报告、论文、图，尤其主图）：Claude Code 上 Opus 5.5 或以上的模型，和 agy；Codex 不做，最高一级也不做。这一行跟着模型换代改，由用户一句话改。
+
+默认的一套写在哪：项目的 `docs/conventions/subagents.md` 写了默认就用项目的（hc_deduction、diffusion 已经写了「Codex worker 是默认执行者」）；没写就用 `references/subagents.md` 里上面这张表。同时在跑的合计最多 8 个，各种都算。
+
+以上表里的默认、「说过的话整场会话算数」、无人值守时同样按默认走，都是 main agent 提的。
+
+### 派出去以后的一套（写进 `references/subagents.md`，对哪种主对话、哪种接手方都成立）
+
+1. **留在主对话的。** 读这类工作的参考资料和项目约定（任务文件要靠它写）；提交，包括跑之前那一次；记录；开场同步；问用户；验收；把结果转述给用户。给人读的东西，接手方做不了的就留下。
+2. **交给谁。** 上面的表，一行说明后就派。
+3. **任务文件。** 交给 worker 的一律有；交给自己的 subagent 的，活不止一来一回（会返工、要跑东西）时有，一次性的读和小检查写在派发的那段话里。放在接手方只许写的那个文件夹里。里面有：目标和为什么；输入的路径；已经定了的和不在范围内的；这类工作的参考资料和项目约定里这份活必须做到的那几句（照抄，因为 worker 读长文件会被截断，代价正落在任务文件没复述的部分）；交回什么、写在哪个文件；能失败的完成条件；要停下来的地方；它别处读不到的几句（你是 subagent：不跑开场、不碰 git、不再派 agent、只写这个文件夹；任务没说死的自己定并写进汇报；实在定不了，写 `BLOCKED.md` 停下）。
+4. **第一句话。** 发给 worker 的第一句只有三件事：你是这个项目 main agent 的 subagent，跳过 `AGENTS.md` 的开场；读哪份任务文件；只写哪个文件夹。依据：71 个 Codex worker 里第一句写明身份的只有 2 个，这 2 个是仅有的没碰开场同步的；样本小，是目前最好的线索，下一次真实派发时要再看。
+5. **途中。** 每个接手方做完时主对话各自被叫回，不用一条命令依次等几个；等待断了就重挂。主对话接着做自己的事，第一份产出出来就看。显示卡住时先读它的屏幕再发任何键。
+6. **交回。** 终端里只回一两行：做完还是卡住，结果文件的路径。内容在结果文件里。**做完 = 终端状态停了，并且结果文件在**（agy 后台还在跑时也会显示空闲）。主对话对它说的话也一样：短的直接发，长的写成它文件夹里的文件，发路径。
+7. **验收。** 派之前和回来后各一次 `git status`；完成条件由主对话自己核对；结果文件整份读完再转述，转述时带上它写的限定；它的汇报是线索。
+8. **返工和中断。** 回原来的会话；会话没了就恢复那个会话；恢复不了才开新的，给同一份任务文件和它留下的记录。
+9. **收。** 验收通过的同一步里关掉：先退出 harness（Ctrl+D），再关 tab；只关主对话自己开的。
+
+### 跑之前的提交（D20261201-2 第 1 点）放进流程里是什么样
+
+任务文件里写一处停：代码写好、小样跑通，回一行「可以跑了」。主对话把它文件夹里的代码提交（这次提交只是存档，不是审查，审查在验收），回一句「跑」。代码在派之前就有的（只让它跑），派之前提交，不设这处停。8 个 worker 同时跑时主对话会多被叫回 8 次，每次是一条提交加一句话；几个同时到的并成一次提交。代价是有的，换来的是 hc 11-27 那 16 个目录、Claude Code 那 19 个 subagent 缺的东西：跑的是哪份代码。
+
+### 拿真事走一遍：hc_deduction 11-27（8 个 Codex worker，46 个目录没提交）
+
+按这套：主对话是 Claude Code，项目约定写了默认 Codex worker，main agent 说一行「8 个实验交给 Codex worker（项目默认）」就派。派之前它自己读 experiments 参考（当时写的是「worker 自读」，自己没读），所以任务文件里有「跑之前提交」对应的那处停、有运行记录和服务器清场那几句（当时被截掉、3 个 worker 漏了）。第一句话写明身份，worker 不跑开场同步（当时 26 个全跑了）。每个 worker 到「可以跑了」停一下，主对话提交再放行。做完回一行加结果文件，主对话读完整份再对用户说，验收过就 Ctrl+D、关 tab。当时出的四件事（没读参考、没提交、跑了开场、tab 没关）各落在第 1、3、4、9 条上。
+
+agy 当主对话派同级 subagent 的情况：第一层是 agy，默认就是自己的同级 subagent，不用起 worker，第 3 到 9 条照用（任务文件按第 3 条看活的大小，第 4 条的第一句话只对 worker）。
+
+### 各放在哪个文件
+
+- `how-we-work/common.md`：*Subagents* 三句改成两种都管，并说留在主对话的是什么；*Plain names* 的角色里加 worker（别的 harness 里由 main agent 启动的 subagent）；*When to read what* 里「Sending a subagent」那一行改成把活交给别的 agent。
+- `how-we-work/references/subagents.md`：上面的表和九条，去掉写死的 `sonnet`、`luna`。文件名不改（各项目的约定文件跟着这个名字）。
+- 项目的 `docs/conventions/subagents.md`：默认交给谁、模型和启动命令、任务文件夹放哪、登记表。hc_deduction 和 diffusion 各写了一遍的通用部分，发布后对账时删掉。
+- herdr 这个 skill：命令和状态。不是本仓库的，不抄进来。
+
+### 对照三原则
+
+- 设计原则：合的地方：状态在文件里、一样东西一个写的人（§1）；共有的形状定一次、其余按活写（§3）；给接手方的是背景和必须成立的，怎么做归它（§4）；用现成的 herdr 命令，不另写派发脚本（§3 *Orchestrate, don't absorb*）；设置只为用户要选的东西：项目默认加当次改口（§3）。不合的两处，都是有意的：herdr 的 skill 说第一次不要让对方写文件，我们让结果一律落文件（用户定的，读屏一屏之外读不全）；表里出现一个模型门槛「Opus 5.5 或以上」，是用户的原话，main agent 此前自己定的「规则里不出现模型名」对这一行不成立。
+- writing-for-agents：`common.md` 里只留每一轮都要的三句和一个指针，九条在指针后面；每条写要成立的事，不写命令；「不碰 git」这类写成它该做什么（写好先报）。
+- prompt-audit（原文 `github.com/anthropics/skills` 的 `skills/claude-api/shared/prompt-audit.md`，2026-12-01 取来整份读过；第一稿这一条只凭设计原则 §4 转述的一句写的，已换掉）。它对这套设计说的：
+  - **只有作者知道的留下**（Step 3、保留清单第 1 条）：谁能做给人读的东西和为什么、留在主对话的是什么、做完的判据，都是查不到的背景，留。herdr 的命令、各 harness 的模型名查得到，不进 `references/subagents.md`。
+  - **写死的模型名会悄悄过时**（Group 2，*Volatile specifics*、*History narratives*）：支持去掉 `sonnet`、`luna`。「Opus 5.5 或以上」这一处仍然违反这条，留下的理由是它带着用户给的原因（Codex 的文字难读、图没有品味），是质量线而不是配置；这是有意的例外，用户定。
+  - **选项菜单冲淡规则，写一个默认加一个出口**（Group 2，*Time-sensitive content*）：和用户说的「没回就按默认的一套」是同一件事。所以表里每种主对话只有一套默认，用户点名是出口，不写成四选一。
+  - **一串「不要」**（1c、1e，保留清单第 5 条）：给接手方的那几句（不跑开场、不碰 git、不再派 agent、只写一个文件夹）每一句对应的失误都在现在的模型上重现过，留；各配上正面的说法（代码写好先报、由主对话提交）。
+  - **一次事故一条补丁**（1d，*Patch accretion*）和**只帮到一场会话的规则**（Group 2，*The recency trap*）：九条不能写成九个事故的补丁。它们的共同原因是两个：接手方不知道自己的身份和边界；交出去以后主对话该做的没有写成「仍归主对话」。起草时每条从这两个原因写，事故和数字留在这张 issue，不进参考资料。
+  - **条目墙把规则和理由拆开**（1c）：行为上的要求写成带「因为」的句子，表只用来放查的东西（那张谁派给谁的表）。
+  - **能用代码管住的不靠文字**（1d，*Unenforced instructions*）：第一句话写明身份只有 2 例支持。下一次真实派发如果挡不住 worker 跑开场同步，后手是让 `hww.py sync` 自己认出它是被派出来的（派发时带一个环境变量）然后不做事。现在不做。
+
+### 没做的
+
+没有给派发写脚本；两个项目自己的登记表和范围检查脚本留在项目里。会话标识的登记（崩溃后恢复用）一次都没用上过，不进 `references/subagents.md`，等 herdr 的 integration 装不装定了再看。
+
+## 用户：默认用 harness 自带的 subagent；把混在一起的拆开（2026-12-01）
+
+用户看过上一节的表后：「也不对，我其实现在想不太好怎么具体去用。默认还是和 harness 同一套，用 harness 自带的那个 sub agent。因为他这样是原生的工作最衔接的时候，一般都是用这个。然后除非我指定说subagent用 codex/agy worker 来做。我现在其实觉得，很多东西混在一起，很多问题，搞得很庞大，很难去梳理。你帮我梳理开来」（原话里的「哈勒斯」是语音输入，记作 harness。）
+
+定了的（用户定的）：交给谁不用表。默认是主对话所在 harness 自带的 subagent；只有用户点名时才用 Codex 或 agy 的 worker。这取代 D20261201-2 第 2 点的「几套常用的派法、派之前问一句」和上一节的表。
+
+main agent 据此把这张 issue 拆成互不依赖的四件（没拍板，等用户看）：
+
+1. **交给谁。** 上面这一句，定了。
+2. **写死的模型名。** `references/subagents.md` 里的 `sonnet`、`luna` 去掉。
+3. **交出去以后，主对话该做的事掉了。** 对自带的 subagent 和 worker 都成立，代价最大：没读那类工作的参考资料、跑之前没提交（D20261201-2 第 1 点已定归主对话）、转述时丢限定。
+4. **worker 这条通道。** 只在用户点名 worker 时用到：任务文件、第一句话、怎么知道做完、结果落文件、返工、关 tab，以及 Codex 不做给人读的东西。hc_deduction 和 diffusion 各自的约定文件里已经写了一套。
+
+### 两个词各指一件事（2026-12-01，main agent 提的定义，没拍板）
+
+用户：「我们还可能要区分一下，到底什么时候用 subagent，什么时候用 worker。你懂吧，就是用一个专有名词指代一件事情或者一个东西。不然的话，整一个都混在一起了」
+
+main agent 提的定义，按「怎么启动的」分，不按牌子分：
+
+- **subagent**：主对话用所在 harness 自带的功能派出的 agent。和主对话在同一个 harness 里，结果直接回到主对话。默认用它。
+- **worker**：主对话经 herdr 在另一个 tab 里启动的一个独立的 harness 会话。只在用户点名时用，靠终端和文件来往。
+
+两个都管的规则写「subagent 或 worker」，不造第三个词。此前 main agent 写过「worker 是 subagent 的一种」「对 worker 说你是 subagent」，和这个分法冲突，作废。
+
+用户（2026-12-01）对边界的回答：「A 经由herdr去操作的都是worker。但有一个问题就是，我有时候会说你派个 Agent，那 Agent 和这几个的区别是什么？」
+
+- 定了的（用户定的）：经 herdr 操作的都是 worker，同一个牌子的 harness 也算。上面两条定义随之成立。
+- 「agent」（main agent 的回答，告诉了用户）：它是总称，main agent、subagent、worker 都是 agent，不是第三种东西。用户说「派个 agent」而没点名时，按默认就是 subagent；点了 Codex、agy、herdr 或 worker 的，是 worker。规则文字里说被派出去的一方时不单用「agent」。
+
+用户（2026-12-01）看过「你说的 / 我理解成 / 我做什么」那张对照后：「可以，我觉得这样是合理的。主对话这边一般都是 main agent、main thread、主对话或者对话框。」
+
+- 定了的（用户采纳了 main agent 的建议）：没点名的「派个 agent」是 subagent；点了 Codex、agy、herdr 或 worker 的是 worker；两个词不混用；有两种读法时 main agent 说一行按哪种理解的就照做。
+- 用户说的 main agent、main thread、主对话、对话框，指的都是 main agent。
+
+## 现状（2026-12-01 下午；接着做时先读这一节）
+
+上面各节是讨论的经过。现在成立的只有这些，都只记在这里和决定记录里，`how-we-work/` 一个字没改（用户：「现在还没到直接去改 common 的时候。你先在 issue 里把我们刚才说的那些内容或者名称都整理规范清楚，这样的话，到时候查 issue 一查就清楚了」）：
+
+**词（D20261201-3）**
+
+| 词 | 指什么 |
+|---|---|
+| main agent | 用户对话的那一方；用户也叫它 main thread、主对话、对话框 |
+| subagent | main agent 用所在 harness 自带的功能派出的 |
+| worker | main agent 经 Herdr 启动的独立的 harness 会话，同牌子的也算 |
+| agent | 总称；没点名的「派个 agent」指 subagent |
+
+**名字的写法（D20261201-4）**：harness 写全称：Claude Code、Antigravity、Codex、Herdr。简称只在指命令时用代码体：`agy`、`codex`、`herdr`。用户口头说的 agy 就是 Antigravity。这一节以上的旧文字不回头改。
+
+**交给谁（D20261201-3）**：默认 subagent；用户点名才用 worker；派之前不问。
+
+**跑实验和提交不挂钩（D20261201-5）**：一次运行不要求对应某个提交，开跑前不用提交；提交照 `how-we-work/common.md` *Git* 的里程碑走。说得清跑的是什么，靠实验自己整理好，那是实验参考管的事。subagent 和 worker 的规矩里不出现「提交」，也不替别的参考资料讲它们管的事。D20261201-2 第 1 点（跑之前的提交归谁）作废。
+
+**此前定的、仍然成立的（D20261201-2 第 3 点）**：终端状态和文件并用。**用户说过的**：给人读的东西由 Claude Code（Opus 5.5 或以上）或 Antigravity 做，Codex 不做；关 worker 先 Ctrl+D 再关 tab。
+
+**写进 `how-we-work/` 的（2026-12-01 傍晚，D20261201-6；已提交，未发布，通用块 `rev 2026-12-01.2`）：**
+
+1. `how-we-work/common.md` *Plain names*：角色写成 subagent (worker)，定义 worker，说明同级；没点名的 agent 是 subagent。
+2. `how-we-work/common.md` *Subagents*：四句变两句（交给谁；不再派 agent、不碰 git、提交和记录和同步归 main agent）。「subagent 有什么用」「汇报只是线索」两句删了。
+3. `how-we-work/common.md` 开场括号和 *When to read what* 一行写成 subagent (worker)。
+4. `how-we-work/references/subagents.md`：去掉 `sonnet`、`luna`，删「What it is for」一条。
+5. `how-we-work/references/experiments.md` *Run records*：删「跑之前提交」一条；开头一句去掉 `committed`。
+
+**没有做、也不打算加的：** 「整套设计」一节的九条。任务说明里指明这类工作归哪份参考资料管，`references/subagents.md` 的 *The brief* 本来就有。
+
+**留着的：**
+
+- worker 怎么启动、怎么盯、怎么关：在 Herdr 的 skill 和项目的约定文件里（hc_deduction、diffusion 各有一套）。how-we-work 里只有定义。真用出问题再开新的一张。
+- （2026-12-01 晚，D20261201-15）`references/subagents.md` 整份按三原则过了一遍，去掉和通用块重复的句子，五条变三条。
+- （2026-12-01 晚，D20261201-7）实验参考里剩下三处和提交挂钩的地方也去掉了：示例的 `repo_commit`、`repo_dirty` 两个字段，「Committed before the run …」和「committed first, so the hash …」。用户：「我不知道为什么你要死扣着这个结果前的提交……我们之前好像讨论过呀，我说我没给你答复吗？」
+- （2026-12-01 晚，D20261201-8）`references/subagents.md` 里「A subagent runs on the session's model」删了；「最多 8 个」只留数字：subagent (worker) 合计 8 个，没有「小检查到 10 个」的例外，没有理由那半句（D20261201-9）。
+- （2026-12-01 晚，D20261201-10 到 -14）从这张 issue 带出来的另外几处：`references/subagents.md` 去掉「主线优先用用量」；各份参考里不再按当时的用量定规矩，提示不带日期和「见过几次」。原则是用户说的：交付的是整体，不带历史和中间状态。`docs/design-principles.md` 里三处「dated hints」给用户看过，没有回答，没动。
+- 三原则过一遍时看到、没动的：`docs/design-principles.md`（上游）§4 的角色仍是三个，§1 仍有 `sonnet`、`luna`。
+- 发布后对账：hc_deduction 和 diffusion 约定文件里和这次改动重复或相反的句子（它们写了「跑之前提交」的做法没有，要看）；三个项目各自「subagent 用 Opus」的记忆不受影响。
+
+不再成立的：「整套设计」一节的表和「每种主对话一套默认」；「worker 是 subagent 的一种」。
+
+### 用户对「跑之前提交」和 harness 名字写法的两个问题（2026-12-01 下午，讨论中，没拍板）
+
+用户：「还有一点，为什么跑之前一定要提交呢？这点是从哪里定的？你觉得要保留吗？因为我感觉提交这个东西就直接是交给 commit at milestone，而不是说你一个小任务跑之前都要提交一次，那 commit 不就爆炸了吗？所以你觉得在worker或者sub agent这里提到提交合适吗？我觉得不合适。还有一点就是你对外agy其实指的是antigravity,因为我觉得你现在写的就不统一，有时候写的是简称，有时候写的是全称，然后首字母大写的.你这个也得规范一下：如果都用，要么都用简称（比方说 claude code, agy, codex 都是小写的），要么就是全称 Claude Code, Antigravity, Codex.」（「work」「全程」是语音输入，记作 worker、全称。）
+
+main agent 查到的出处：`how-we-work/references/experiments.md` *Run records*：「Commit before a run whose result will be reported or compared, however small the change (stricter than the block's milestones …)」。它从 how-we-work 第一版（提交 `f928602`）就在，来源是一次事故（一个项目只能把早期一次运行用的模型写成「推测，无书面证据」，见 `docs/how-we-work-sources.md` *Run records*），不是用户的话。D20261201-2 第 1 点的「1A」是在这条规则存在的前提下选了谁来提交，用户没有选过这条规则本身。
+
+main agent 的看法（告诉了用户，没拍板）：目的要留，手段换掉。目的是事后说得出一次要汇报或比较的运行跑的是哪份代码。提交是做到这件事的重办法；运行记录里本来就有 `repo_commit` 和 `repo_dirty`，工作区有没提交的改动时把那份差异存进这次运行的输出文件夹，同样说得清，提交照通用块的里程碑走。这样 subagent 或 worker 的规矩里不用提提交，「不碰 git」和「跑之前先提交」的冲突也就没有了，D20261201-2 第 1 点和「现状」一节第 3 件里的那处停随之取消。两处用提交的哈希证明「先于结果」的地方（开跑前写下什么算数、留出集冻结）是另一件事，次数少，留着。
+
+harness 名字的写法：main agent 建议全称（Claude Code、Antigravity、Codex、Herdr），简称只在指命令时用代码体（`agy`、`codex`、`herdr`）。等用户选。
+
+用户的回答（2026-12-01 下午）：「1. 运行记录存下差异，提交照里程碑走。这句话你说明白点，我根本就好像不太读得懂什么意思。你是在绕还是在用一些很奇怪的词语？然后提交，你觉得要在这里讲吗？没必要在这边提到吧？就这个字眼就不应该出现吧？ 2. 按照你的方案」
+
+- 名字的写法定了（用户采纳了 main agent 的建议）：全称，见「现状」一节和 D20261201-4。
+- 「跑之前提交」：main agent 那句话没说清楚，用白话重讲了一遍，等用户看。用户的意思之一已经清楚：subagent 和 worker 的规矩里不出现「提交」这个词。
+
+用户（2026-12-01 下午），在 main agent 用白话重讲「脚本启动时把没提交的改动存成文件」之后：「我不是很懂，为什么跑实验或者运行这一次，一定要把跟提交 commit 提交号相关的内容都弄上？不相关也没关系啊，只要咱们在验证里面做好整理就行了。而且，做好整理是他本分的事情，你又在其他地方指指点点的，这算啥呀？」
+
+main agent 的理解，告诉了用户：(1) 运行和提交不挂钩，连「存差异」这个替代办法也不要；(2) 说得清跑的是什么是实验自己整理的本分，归实验参考；讲派活的地方不去讲它。记作 D20261201-5，「现状」一节已照此改。
+
+用户紧接着：「你解决问题完全就是不根本的，你要从根本去考虑」
+
+main agent 退回去想的（告诉了用户，没拍板）：这一天的三次返工是同一个毛病：把现有的规则当成既定的，两条撞了就再加一个机关去调和（一张默认表、一处等提交的停、一个存差异的脚本），没有先问那条规则该不该在。从根上看，把活交出去只多出三件事：交给谁；接手的一方拿到背景（目标、写在哪、这类工作归哪份参考资料管）；回来的东西 main agent 自己核对。别的（提交、运行记录、收尾、结论怎么说）各有自己的家，谁做都照那里的，讲派活的地方不重讲。照这个看，这张 issue 的结果主要是定两个词、一句默认和删掉几句，不是新写九条。
+
+### 五处改法给用户看之后（2026-12-01 傍晚，讨论中，`how-we-work/` 没动）
+
+用户同意「定两个词和一句默认，删几句，不新写」的方向（「你刚才说的那几点都是OK的，我同意。你看一下怎么解决，怎么去优化.」），并指出 main agent 那句「按……来收」的问法不对：「什么叫做"来收"？让我决定就做决定了吗？」main agent 的理解：方向同意不等于文字定了，具体方案由 main agent 做出来给用户看。
+
+main agent 给了五处改法（`common.md` *Plain names*、*Subagents*、开场括号和 *When to read what* 一行；`references/subagents.md` 删模型名和重复的两句、加一句对 worker 同样成立；`references/experiments.md` 拿掉「跑之前提交」）。用户：
+
+- 「「派个 agent」「让 Codex 做」这种我感觉就用英文就好了，不然的话加个中文很奇怪，而且也不是特殊的中文触发词。」
+- 「还有一点，sub agent 这个概念harness本身就理解，你去说明它有什么用，要不要去掉？跟我讨论。」
+- 「5 你这个是不是改成了一个负面的论述？Write for agent 包括 prompt audit的要求是正面的描述吧」
+
+main agent 答了三点（例子连同中文短语去掉、只定义 worker；「subagent 有什么用」和「汇报只是线索」两句倾向删；第 5 处整条删掉、理由并进那一节开头一句）。用户：
+
+- 「我觉得在一开始就要讲清楚，subagent 和 worker 就是同级的。我现在感觉你可以把它分开了，导致你的文本利用率不高. 直接subagent (worker)这样不就行了吗？他们本来就是同级的呀.」（「沃克」是语音输入，记作 worker。）
+- 「删」（答的是那两句去不去掉。）
+- 「runs/<YYYYMMDD-HHMM>.json 这个json要进git吗？评估一下」
+
+main agent 据此的理解：两个词仍各指各的东西（怎么启动的不同），但地位相同、规矩相同；开头说一次，之后写「subagent (worker)」，不逐句写「subagent or a worker」。运行记录进不进 git 的评估（告诉了用户，没拍板）：进，它是小文本，是 `outputs/`（不进 git）被清掉以后唯一留下的凭据，随下一次里程碑提交一起进去，不为它单独提交；`references/experiments.md` 里同一件事说了三处（目录说明、「Git holds …」一段、*Run records* 开头的 `committed`），第三处那个词最容易被读成「跑一次提交一次」，去掉。
 
 ## 调研材料放在哪（2026-11-30 分好）
 

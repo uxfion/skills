@@ -50,6 +50,13 @@ The block quotes the user only where the words are content of a rule (a question
   - Incident: in another, 2026-11-26, a session ended with 1,304 paths uncommitted and 89 GB left on a training server. The user: 「训练服务器上的产物都取回了吗」「完全不按照我们的规则和hww来」
   - Until 2026-11-30 the list stood only in one cell of the unattended reference's table.
 
+### Subagents
+
+- **Work you hand off goes to a subagent, and to a worker when the user names one** (D20261201-3)
+  - 2026-12-01, of a table of defaults per harness: 「默认还是和 harness 同一套，用 harness 自带的那个 sub agent。因为他这样是原生的工作最衔接的时候，一般都是用这个。然后除非我指定说subagent用 codex/agy worker 来做。」
+  - 2026-12-01: 「我不是很希望会阻塞任务的进行，有时候如果我没有回的话，就是做的默认一套」
+  - What a subagent is for, and "its report is a lead", stood here until 2026-12-01 (D20261201-6): 「sub agent 这个概念harness本身就理解，你去说明它有什么用，要不要去掉？」; then 「删」.
+
 ### Words
 
 - **A label for an option, a group, a row or a section is a digit or a Latin letter … never 甲乙丙** (D20261130-8)
@@ -57,7 +64,12 @@ The block quotes the user only where the words are content of a rule (a question
   - 2026-10-31: 「不要用甲乙丙，我讨厌这种选项。用 1、2、3、ABC、小写 abc、罗马数字都可以，但不要用中文」
   - 2026-11-30, after a list grouped 甲 to 戊: 「你成功踩到了雷点，我之前说过，不要用中文的序号.全部改掉」
   - 2026-11-30, on the draft of the rule: 「还有小写的字母也可以用。正式的中文文档倒是无所谓，可以用一二三，但是甲乙丙一般都不会用，还有一点，本身它模板里自带了一些中文的序号表达，你就沿用它模板里的」
-- **Roles are main agent, subagent and user**
+- **Roles are main agent, subagent (worker) and user** (D20261201-3, -6)
+  - 2026-12-01, of a design that mixed the two: 「我们还可能要区分一下，到底什么时候用 subagent，什么时候用 worker。你懂吧，就是用一个专有名词指代一件事情或者一个东西。不然的话，整一个都混在一起了」
+  - 2026-12-01: 「经由herdr去操作的都是worker」; 「然后worker一切都是指通过herdr出去的。」
+  - 2026-12-01, of the draft that wrote "a subagent or a worker" each time: 「我觉得在一开始就要讲清楚，subagent 和 worker 就是同级的。我现在感觉你可以把它分开了，导致你的文本利用率不高. 直接subagent (worker)这样不就行了吗？他们本来就是同级的呀.」
+  - 2026-12-01, of 「派个 agent」 read as a subagent: 「可以，我觉得这样是合理的。主对话这边一般都是 main agent、main thread、主对话或者对话框。」; of the Chinese phrases the draft carried as examples: 「这种我感觉就用英文就好了，不然的话加个中文很奇怪，而且也不是特殊的中文触发词。」
+  - Harness names in full, the short form only as the command (D20261201-4): 「要么都用简称（比方说 claude code, agy, codex 都是小写的），要么就是全称 Claude Code, Antigravity, Codex.」; of the full names: 「按照你的方案」
   - 2026-11-30, of the Chinese word the sentence carried until then: 「你不觉得突然出现一个中文的用户很奇怪吗？不应该改成user吗？」
 
 ## experiments
@@ -86,8 +98,10 @@ The block quotes the user only where the words are content of a rule (a question
 
 ### Run records
 
-- **The commit in the record is the code that ran**
+- **Every run writes `runs/<YYYYMMDD-HHMM>.json`**
   - Incident: one project had to write an early run's model down as "presumed, no written evidence".
+  - "Commit before a run whose result will be reported or compared" stood here until 2026-12-01 (D20261201-5): 「我感觉提交这个东西就直接是交给 commit at milestone，而不是说你一个小任务跑之前都要提交一次，那 commit 不就爆炸了吗？」; 「为什么跑实验或者运行这一次，一定要把跟提交 commit 提交号相关的内容都弄上？不相关也没关系啊，只要咱们在验证里面做好整理就行了。」
+  - The same day, of the three places the reference still tied to a commit (the record's `repo_commit` and `repo_dirty`, "Committed before the run" under *What will count is written before the result exists*, "committed first" under *Frozen before any held-out result is seen*), which the main agent had kept and asked about again: 「我不知道为什么你要死扣着这个结果前的提交，或者说，某一个实验就要提交一次，我们不太理解。我们之前好像讨论过呀，我说我没给你答复吗？」 All three went (D20261201-7).
 - **Whatever can change under a comparison is recorded per run**
   - Incident: one harness updated itself in the middle of a campaign, and the change could be dated only from file times.
 - **Training is resumable**
@@ -422,7 +436,7 @@ The block quotes the user only where the words are content of a rule (a question
   - 「实在找不到的就不要卡在那里一直循环浪费时间了，事后报告并记录即可，之后在一条一条由用户确认」
 - **Reading shifts the direction without anyone deciding it**
   - 「你在查文献的过程中，读得越多，方向可能也会慢慢偏移。反正大方向是我决定的，在合理的时间点停下来和我讨论，小方向你自己决定。」
-- **A survey beside a main line**
+- **A survey beside a main line** (the rule was removed on 2026-12-01, D20261201-11: 「用量这种东西不应该写到 reference 中的，因为这仅仅是某一次对话、某一次 session 的临时状况啊」; the words below are kept)
   - Incident: literature agents running beside the main line used up the shared limit.
   - 「你的文献任务暂缓一下，用了太多token导致限额了，影响了主任务。」
 
@@ -645,8 +659,11 @@ The block quotes the user only where the words are content of a rule (a question
 ## subagents
 
 - **How many, on which model**
+  - 2026-12-01 (D20261201-8), of "A subagent runs on the session's model" and the cap of 8: 「改，但是我感觉这句话的限制是什么？因为前面那句话好像不是很有用，后面那句话本身最多 8 个都是作为subagent（worker）一起是生效的」 (「生子」 as dictated, read as 生效). The first sentence went; the cap counts both.
+  - 2026-12-01 (D20261201-9), of the reason the main agent had written after the cap ("since they share the usage quota and the machine") and of the higher cap for small checks: 「因为他们共用用量，和这台机器是什么东西啊？你觉得放进去合适吗？还有小模型也都限制掉吧，都限制默认8个，不然又有一堆条件。」 (「提词器」 as dictated, read as 机器); of the one sentence that was left: 「对啊，这样不就清爽很多了吗？」
+  - 2026-12-01 (D20261201-10), of "The main line comes first on quota: parallel work is split into what must be produced now and what runs if quota is left": 「我觉得你后面主线优先用量，然后并行，这种有必要吗？如果有特殊的需求，我会跟你说。如果没有跟你说，那就是默认的。」 It went. Of the sentence before it, which the main agent had proposed to cut in half: 「浏览器操作和小检查用便宜模型；看效果、评估效果的活保持默认。这个我没让你去掉呀，这样不是还行吗？我只是觉得后面那几句……很不舒服」
   - Of looking at a result or judging how well something works: 「那种看效果或者评估效果就不能用 Sonnet 了」
-- **What it is for**
+- **What it is for** (removed from the reference and the block on 2026-12-01, D20261201-6; the words are kept)
   - 「这些占用你大量上下文的就派给个subagent」
   - Of a check the main agent would only wait for: 「其实你可以不用给agent，你自己过一遍都行」
 

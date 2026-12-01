@@ -201,10 +201,10 @@ An example: the head of a group-meeting page with its style block, the answer ta
 
 ### What the tools were seen to do
 
-Dated hints; judge each against what the tools do now.
+Hints; judge each against what the tools do now.
 
-- **A semantic class that carries a Tailwind utility's name breaks the page** (seen 2026-09-24; seen again 2026-11-10). `.grid{@apply grid …}` is a circular `@apply`: the CDN compiler drops the whole style block, base styles included, and every image stacks vertically at full size: the page becomes unreadable. The same goes for `.flex`, `.table`, `.hidden`, `.block`, `.container`. Names that have worked: `.fig` for an image grid, `.cols2`, `.cols3` and so on for its columns. A search of the style block for a class that applies its own name finds the fault before the user does.
-- **Mermaid rejects some text unless it is quoted** (seen 2026-09-24). Node text with punctuation needs double quotes (`A["…"]`), a dotted edge's label is written `-.->|"…"|`, and a semicolon inside a sequence message breaks the parse. Look at each rendered diagram.
+- **A semantic class that carries a Tailwind utility's name breaks the page**. `.grid{@apply grid …}` is a circular `@apply`: the CDN compiler drops the whole style block, base styles included, and every image stacks vertically at full size: the page becomes unreadable. The same goes for `.flex`, `.table`, `.hidden`, `.block`, `.container`. Names that have worked: `.fig` for an image grid, `.cols2`, `.cols3` and so on for its columns. A search of the style block for a class that applies its own name finds the fault before the user does.
+- **Mermaid rejects some text unless it is quoted**. Node text with punctuation needs double quotes (`A["…"]`), a dotted edge's label is written `-.->|"…"|`, and a semicolon inside a sequence message breaks the parse. Look at each rendered diagram.
 
 ## By medium
 

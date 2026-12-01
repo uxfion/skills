@@ -83,7 +83,7 @@ The example is a reference: an experiment takes the headings that fit it, and ad
 
 ## Run records
 
-Every run writes `runs/<YYYYMMDD-HHMM>.json`, committed. It holds checksums and settings, never data. An example:
+Every run writes `runs/<YYYYMMDD-HHMM>.json`: from it, anyone can say later exactly what ran. It holds checksums and settings, never data. An example:
 
 ```json
 {
@@ -93,8 +93,6 @@ Every run writes `runs/<YYYYMMDD-HHMM>.json`, committed. It holds checksums and 
   "ended": "2026-10-17T03:05:48+08:00",
   "interruptions": [{"at": "2026-10-17T00:52:30+08:00", "why": "host restart", "resumed_from": "checkpoint 3"}],
   "command": "uv run train.py --config configs/finetune.yaml --seed 2",
-  "repo_commit": "8c41d07",
-  "repo_dirty": false,
   "upstream": {"<repo>": "3f2a9c1"},
   "config": "configs/finetune.yaml",
   "config_sha256": "<sha256>",
@@ -108,7 +106,6 @@ Every run writes `runs/<YYYYMMDD-HHMM>.json`, committed. It holds checksums and 
 
 The field names are a starting set: a project whose scripts already write run records keeps its own names. What must hold whatever the names, and why:
 
-- **The commit in the record is the code that ran.** Commit before a run whose result will be reported or compared, however small the change (stricter than the block's milestones: before such a run the edit does not wait for a later one); `repo_dirty` says when it was not so. A run without a record cannot be defended later: what it ran can only be written down as presumed.
 - **Whatever can change under a comparison is recorded per run**: the upstream commit, the config, the data by checksum, the host and GPU, and for model-call experiments the model snapshot, the effort setting and the harness version (a harness can update itself in the middle of a campaign). Data paths are written relative to the data root, which moves.
 - **`not_done` states what this run did not do**, in fields a report can read, so that a later report does not present the undone as done.
 - **`status` is one of `running`, `done`, `failed`, `interrupted`.** Failed and interrupted runs are kept and marked. A run resumed from its own checkpoint is the same run: its record keeps its name and its `outputs/` folder, goes back to `running`, and lists each interruption (when, why, the checkpoint it resumed from). `interrupted` is the final status only of a run that nobody resumed. An infrastructure failure (the host went down, a time limit set too low) is `interrupted`, never a failure of the method.
@@ -122,7 +119,7 @@ The field names are a starting set: a project whose scripts already write run re
 A **costly run** below is one that would be expensive to repeat: hours of a card, money or the usage quota, an expert's or the user's time.
 
 - **The base first.** What a costly run stands on (the data version, the definition of the target, the tool or deployment it runs through) is settled before the run goes from its small trial to full scale, and when the user asks for the full run while one of these is open, say what is open before starting: work done on a base that later falls is overturned with it. The same holds layer by layer: the data is seen to be right before training, the target before the model, the metric before the figure drawn from it.
-- **What will count is written before the result exists**, in the README (the example's *Settled before the run*): the done-when of the run, naming the observation that would show it false; the control and the simple references; the criterion that separates "helps" from "a tie". Committed before the run, the hash shows it predates the results. A step designed after seeing results is labelled as such (*What a result may claim*).
+- **What will count is written before the result exists**, in the README (the example's *Settled before the run*): the done-when of the run, naming the observation that would show it false; the control and the simple references; the criterion that separates "helps" from "a tie". A step designed after seeing results is labelled as such (*What a result may claim*).
 - **A small run before the full one** (the common block's guardrail), on real data: one unit end to end, then a few, then all, inside the same experiment directory. A configuration that has already run in that place needs no second small run.
 - **The review before a costly run** (the common block: *Review before it counts*) reads the whole chain once more: prompts or configs, the flow, the scoring. What it is there to find is of this kind: a run record that names the wrong prompt hash, a metric computed only over the cases that had a label.
 
@@ -166,7 +163,7 @@ A conclusion says what was checked, and stops there.
 
 A heuristic (a threshold, a scoring rule, an automatic QC, a selection rule) is known to work only on the cases it was shaped on, so it is validated on cases it never touched, by a grader who cannot tell what you hope for. One thing has a fixed order; the rest must hold however the work is arranged.
 
-- **Frozen before any held-out result is seen.** This is the one order: the code, the thresholds and the severity definitions are committed first, so the hash predates the results.
+- **Frozen before any held-out result is seen.** This is the one order: the code, the thresholds and the severity definitions are settled and written down first.
 - **Tested on data it was not shaped on.** A held-out set that has been looked at is spent, and the next validation needs new data; cases looked at while debugging are locked out of it.
 - **Graded blind, with controls.** Known-good and known-bad items are hidden among the real ones; a grader that passes a known-bad item is not trusted on the rest. The graders' raw marks are reported beside your own summary of them.
 - **Your own eyes on what a decision rests on**: the few items the decision turns on, and a sample of the items that passed.
