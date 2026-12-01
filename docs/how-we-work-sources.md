@@ -173,10 +173,10 @@ The block quotes the user only where the words are content of a rule (a question
   - Incident: in one project the verdicts whose interval had excluded zero all came from the single most favourable run. Three per arm was one project's practice; the number is not the user's.
 - **A baseline is a method we ran**
   - 「我们考虑 baseline 肯定是要有代码可以复训的」
-- **Candidates are chosen by the user's statement of the task**
+- **The task the user stated decides between candidates**
   - Incident: in one project a stand-in task had become the selection metric, and the user had to recall the task twice.
   - 「注意我们最初始的任务是图像增强」
-- **One set of data in several roles is checked role by role**
+- **The same data in two roles is a leak until checked**
   - Asked by the user unprompted: 「还有之前有提到说训练集和实际勾画的提取的信号是同一批，会不会有问题」
 - **A negative says what it negates**
   - Incident: in one project a single blanket "fail" buried several real findings until the verdict was reopened.

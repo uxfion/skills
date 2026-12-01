@@ -32,7 +32,7 @@
   - *What a result may claim* 一节（2026-12-01 晚按三原则读过，没动）：开头一句「A conclusion says what was checked, and stops there」是好的；下面十二条平铺成一面条目墙，分不出轻重；有几条读不懂要做什么（「One set of data in several roles is checked role by role」「Candidates are chosen by the user's statement of the task」「A check is named for what it checks」），有几条是一次事故一条；调研里真出事的几种（只报检出率不报误报、没训完的排第一、查一个说全部）没有一条直接说，开头那一句已经管住了它们。
 - **为什么要紧**：实验参考是各项目读得最多的一份。里面没有来源、从别处推广来的规定，项目里的 agent 分不出来，会照做，也会让用户读不懂自己的规则。「跑之前提交」就是这样一条：来自一次事故，没人选过，很少有人照做，却引出了一串补丁。
 - **方向**（用户选的 A）：先查清事实，再和用户讨论删哪些、留哪些，现在不动文字。要查的：每一节、每一条在各项目里实际用上过没有（照做的痕迹、被项目约定盖过、从没遇到），以及它的来源是用户的话、项目里的事故，还是 main agent 的推广。和 `docs/issues/archive/20261130-how-we-work-experiment-conclusions-overstated-fixed.md` 一起做：两张都在讲结果凭什么可信。
-- **状态**：处理中（2026-12-01 夜）：事实查完，提议见文末「查到的事实和提议」，没拍板。
+- **状态**：已改，未发布（2026-12-01，D20261201-26）：见文末「改了什么，还留着什么」。发布后关。
 
 ## 查到的事实和提议（2026-12-01 夜，main agent；提议没拍板）
 
@@ -56,3 +56,17 @@
 **main agent 的判断。** 整份参考不是都有问题：大多数规则是从用户的话和项目里的事故来的。真有问题的是三类：(1) 从别处搬来、项目里用不上的：*Validating a heuristic* 整节，和 *Run records* 里「The data records its own facts too」（那是本仓库设计原则里「事实在上游记」的推广）；(2) 一次事故留下、换个项目读不懂的：*What a result may claim* 里「A check is named for what it checks」；(3) 有来源但写得读不懂的：「One set of data in several roles is checked role by role」「Candidates are chosen by the user's statement of the task」等。目录和记录的那些固定名字，项目里照做的不多，但参考里本来就写着项目可以用自己的，先不动。
 
 **提议（没拍板）。** 删：*Validating a heuristic* 整节；「The data records its own facts too」；「A check is named for what it checks」。改写成直白的话、意思不变：第 (3) 类，由 main agent 改完报告。别的不动。
+
+## 改了什么，还留着什么（2026-12-01 夜，D20261201-26）
+
+用户：「按照你的推荐来。要符合我们的三原则，有时候你可能会忘记，必要的时候你要去读」。改之前把设计原则 §3、§4，writing-for-agents 和 prompt-audit 重读了一遍。
+
+改了的：删 *Validating a heuristic* 整节、「The data records its own facts too」、「A check is named for what it checks」；两条读不懂的改成直白的话；一句重复去掉；一处补上已有的限定。约 3,900 词变成约 3,600 词。
+
+按三原则过一遍时看到、没有动的（不在用户点头的范围内，改不改以后再说）：
+
+- *Run records* 里 `status` 那一条把四个取值和「续跑算同一次运行」写得很细，属于给判断性的事写死了做法。
+- *Before a run* 的「A small run before the full one」和通用块 *Guardrails* 的「Before a full run, run a small one」重复了一半。
+- *What a result may claim* 还是十一条平铺，其中几条是模型本来就知道的研究常识；调研的结论是这类规则在不在都不影响出不出事，出事是因为交出去之前没查。
+- 目录和记录的固定名字（`runs/`、`outputs/`、`preview/`、每个实验自带环境）各项目照做的不多；参考里已经写了项目可以用自己的形式。
+

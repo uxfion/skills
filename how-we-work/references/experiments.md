@@ -6,7 +6,7 @@ trigger: "Working on an experiment, a look at its code, data, runs or results in
 
 # Experiments
 
-Three sections apply only in their case: *With an expert's reference*, *Validating a heuristic*, *On a training server*. Every experiment needs the rest.
+Two sections apply only in their case: *With an expert's reference* and *On a training server*. Every experiment needs the rest.
 
 ## What an experiment leaves behind
 
@@ -110,7 +110,6 @@ The field names are a starting set: a project whose scripts already write run re
 - **`not_done` states what this run did not do**, in fields a report can read, so that a later report does not present the undone as done.
 - **`status` is one of `running`, `done`, `failed`, `interrupted`.** Failed and interrupted runs are kept and marked. A run resumed from its own checkpoint is the same run: its record keeps its name and its `outputs/` folder, goes back to `running`, and lists each interruption (when, why, the checkpoint it resumed from). `interrupted` is the final status only of a run that nobody resumed. An infrastructure failure (the host went down, a time limit set too low) is `interrupted`, never a failure of the method.
 - **A finished run is never overwritten.** Redoing or repeating it is a new run in the same experiment directory: a new record under `runs/` and a new folder under `outputs/`. A derived dataset that several experiments share sits in a versioned directory, and changed data is a new version.
-- **The data records its own facts too.** A fact about the data is written by the processing step that has it in hand (for example the physical scale of an image, written by the step that extracts the image, while the header that states it is still open), to a fixed place that later steps read.
 
 **Training is resumable**: the same command, run again after a stop at any moment, carries on from the last checkpoint as if it had not stopped. Before the first full run, stop once at the first checkpoint and confirm that it resumes. A batch script works the same way: run again, it skips what is finished and says what it skipped. Where a run is many independent units (one per case, one per model call), each unit leaves its own small record.
 
@@ -150,27 +149,13 @@ A conclusion says what was checked, and stops there.
 - **A difference smaller than the run-to-run spread is a tie.** A stochastic pipeline is not read from one run: measure the spread over seeds or repeats and write the tie rule beforehand (three per arm is a starting number, not a rule). A verdict read from a single run may rest on the most favourable one.
 - **A baseline is a method we ran.** A method counts as a comparison baseline only when its training code is public and it has been retrained on our data under our protocol; a number copied from a paper is not a row of the comparison. A paper without code may still be read and cited (the literature reference).
 - **Candidates are compared along one path**: the same cases, display, scale and scoring. Every difference between the arms other than the intended one is written down the moment it is found and carried into the README and the report.
-- **Candidates are chosen by the user's statement of the task.** A proxy target you set yourself may guide a search; it does not decide between candidates.
-- **One set of data in several roles is checked role by role**: choosing the target, selecting the model, scoring, and any "ground truth" made the same way as the training target.
+- **The task the user stated decides between candidates.** A stand-in measure you set yourself may guide the search; it does not pick the winner.
+- **The same data in two roles is a leak until checked**: the cases that chose the target, selected the model or made a "ground truth" the way the training target was made are checked before they also score the result.
 - **A negative says what it negates.** Name what was tested and on which dimension it failed; one failed probe rules out that probe; a negative obtained with a cheap stand-in is "inconclusive". A blanket "fail" buries the findings inside it.
-- **What was added after seeing results is labelled post hoc** and reported apart from what was fixed in advance; it does not revise earlier conclusions. A tie by the advance criterion is written as a tie.
+- **What was added after seeing results is labelled post hoc** and reported apart from what was fixed in advance; it does not revise earlier conclusions.
 - **Picked cases show how a method works, not how often.** With a small sample give counts, not percentages. Which cases are shown to the user is in the reports reference of this skill.
-- **A check is named for what it checks**: "locally stable", not "registration passed".
 - **A plan is not a result**: what has not run is not written as a finding, and where only part was looked at, the text says which part.
 - **A method found in a survey is tried on our data** before it is recommended or dismissed.
-
-## Validating a heuristic
-
-A heuristic (a threshold, a scoring rule, an automatic QC, a selection rule) is known to work only on the cases it was shaped on, so it is validated on cases it never touched, by a grader who cannot tell what you hope for. One thing has a fixed order; the rest must hold however the work is arranged.
-
-- **Frozen before any held-out result is seen.** This is the one order: the code, the thresholds and the severity definitions are settled and written down first.
-- **Tested on data it was not shaped on.** A held-out set that has been looked at is spent, and the next validation needs new data; cases looked at while debugging are locked out of it.
-- **Graded blind, with controls.** Known-good and known-bad items are hidden among the real ones; a grader that passes a known-bad item is not trusted on the rest. The graders' raw marks are reported beside your own summary of them.
-- **Your own eyes on what a decision rests on**: the few items the decision turns on, and a sample of the items that passed.
-
-While the heuristic is still being shaped on development data, each stage ends with the question whether a better approach exists.
-
-All of this guards against tuning toward the answer you hope for. It does not show that the definition being tested is the right one (*With an expert's reference*).
 
 ## When something turns out wrong
 
@@ -181,7 +166,7 @@ All of this guards against tuning toward the answer you hope for. It does not sh
 
 ## From one run to the next
 
-A run that ends is half the work. After each run: look at sampled outputs before the numbers, write the verdict and its reasoning, bring the line's node in `docs/exploration-tree.md` to its present state, then choose the next step across all open directions and add the choice to the tree's 选择记录. Where the result raises a question, search the literature before the next change.
+A run that ends is half the work. After each run: look at sampled outputs before the numbers, write the verdict and its reasoning, bring the line's node in `docs/exploration-tree.md` (or the place where the project tracks its directions) to its present state, then choose the next step across all open directions and record the choice there. Where the result raises a question, search the literature before the next change.
 
 - **One group of related parameters per round**, old and new on the same cases; with several changed at once nobody can say which one moved the result.
 - **An untried sibling direction comes before a third refinement of the same branch.**
