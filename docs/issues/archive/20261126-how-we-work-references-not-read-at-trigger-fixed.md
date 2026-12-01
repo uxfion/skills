@@ -1,3 +1,5 @@
+> 已解决（2026-12-01）：参考资料精简并审过一遍（用户的话和事故移到 `docs/how-we-work-sources.md`，训练服务器部分单独成一份）；通用块 *When to read what* 重写成一步、每行以动作开头（D20261130-14）；第一段「参考资料更严的地方会明说」那句去掉（D20261201-20）。遗留：整份读过参考的比例（调研时 18%）和 Codex 上读不读得全，发布两周后重跑扫描时看（`docs/todo.md` B7）。 参考资料文件夹移到了 `archive/20261201/20261126-how-we-work-references-not-read-at-trigger-reference/`（不入 git）。
+
 # how-we-work：到了触发时机，reference 没有被读
 
 - **来源 · 日期**：CEUS 项目的会话（Claude Code，Opus 5.5）· 2026-11-26。用户在组会后问这次工作为什么没照 HWW 来。同一天同一项目里，Codex 跑了一整夜无人值守，也有同样的情况。
@@ -30,7 +32,7 @@
   - 对照 `ad7a87a` 前后两个版本，看哪些内容移走之后不再被执行。
 
   这三个是否成立、选哪个，由用户在 skills 仓库的会话里判断。
-- **状态**：已改，已发布（2026-12-01，`rev 2026-12-01.7`）（2026-11-30，D20261130-14：*When to read what* 重写；2026-12-01，D20261201-20：通用块第一段「参考资料更严的地方会明说」那句承诺整句去掉，12 处不用再去标）。剩下的是发布后的检验（两周后重跑扫描；Codex 上实测）。随发布关闭。
+- **状态**：已解决（2026-12-01），见文件开头。
 
 ## 另一例：hc_deduction 项目 · 2026-11-27
 
@@ -83,7 +85,7 @@
 
 ## 调研：各项目的会话记录 · 2026-11-30
 
-skills 仓库的会话做的。用户：「你看最近有些issue，去调研一下」。只查，没有改任何规则文字。脚本和中间结果在参考资料 `20261126-how-we-work-references-not-read-at-trigger-reference/`（git 不跟踪）：`scan_cc.py` 扫 Claude Code 的会话记录，`codex_scan.py`、`codex_one.py`、`trunc.py` 扫 Codex 的；改完规则以后可以原样重跑，对比前后。
+skills 仓库的会话做的。用户：「你看最近有些issue，去调研一下」。只查，没有改任何规则文字。脚本和中间结果在参考资料 `archive/20261201/20261126-how-we-work-references-not-read-at-trigger-reference/`（git 不跟踪）：`scan_cc.py` 扫 Claude Code 的会话记录，`codex_scan.py`、`codex_one.py`、`trunc.py` 扫 Codex 的；改完规则以后可以原样重跑，对比前后。
 
 **怎么数的。** 接入之后，ceus、hc_deduction、diffusion、network 和本仓库的 Claude Code 主会话（不含 subagent）。把会话按上下文压缩切成段；一段里某类工作的触发动作第一次出现时（派 subagent；读写 `experiments/` 下的文件；`mv`/`rm` 项目里的文件；写 `reports/` 下的页面），看这一段里此前有没有把对应的 reference 整份读过。触发动作是按命令和路径粗判的，会有误判；records、with-the-user、literature 的时机从记录里判不出来，没有数。
 
@@ -332,7 +334,7 @@ main agent 的看法：来历性的原话移出 reference 和块，方向同意�
 - 通用块 `common.md` 一个字没动，`rev` 仍是 `2026-11-23.1`。测试通过。
 - 没发布：各项目用的还是旧版。用户决定先不发布，做一个大版本（待办 B5）。当天的提交后来按主题并过，到会话结束本地共 16 个没推送。
 
-**调研做完了（2026-11-30 晚），结果是 10 张 issue，本张是其中第 1 张。** 接下来从哪里开始，看 `20261130-how-we-work-real-use-problems.md` 最后一节「会话结束时的状态」。下面写的第二步方案和「放在两步之后」的几件事仍然有效，调研给它们补了材料（见本张末尾并进来的三小节，和第 2、3 张 issue）。
+**调研做完了（2026-11-30 晚），结果是 10 张 issue，本张是其中第 1 张。** 接下来从哪里开始，看 `20261130-how-we-work-real-use-problems-fixed.md` 最后一节「会话结束时的状态」。下面写的第二步方案和「放在两步之后」的几件事仍然有效，调研给它们补了材料（见本张末尾并进来的三小节，和第 2、3 张 issue）。
 
 **第二步：2026-11-30 夜做了，见后面「第二步做了」一节；本段下面写的是当时的方案，其中「在对话里说一行」和「三个时刻」没有采用。** 当前的方案（没拍板）：读 reference 变成一个步骤，绑在三个看得见的时机上：动手做一个请求之前；压缩之后；要进入一类没说到的工作之前。说出这件事经过哪几类（包括派出去做的部分），一份一份单独读，动手前在对话里用一行说出读了哪几份，有目标文件或待办行的同时记进去。依据：`start_scan.py`（开头的步骤 20/20，途中的触发 18%）；agy 第二轮的批评和它起草的英文步骤在参考资料 `agy-opinion-2-20261130.md`。各份文件头的触发语要磨尖（一个分支一条、以动作开头）。这一步改通用块，逐处给用户看。唯一没有数据的地方：交互会话里「动手做一个请求之前」是否像「会话开头」一样每次做到；发布后两周重跑 `scan_cc.py` 检验。
 
@@ -343,7 +345,7 @@ main agent 的看法：来历性的原话移出 reference 和块，方向同意�
 - README 的目录表里没有 `docs/` 下各文件的行，`docs/how-we-work-sources.md` 因此没登记。
 - 发布时：推送要用户当轮点头；改了 reference 没改块，`rev` 不用动；发布后各项目同步，再看各项目的约定文件里有没有指向被拆走或删掉的小节。
 
-**参考资料文件夹里有什么**（`20261126-how-we-work-references-not-read-at-trigger-reference/`，git 不跟踪）：扫描脚本 `scan_cc.py`、`sum.py`、`sess.py`、`partial.py`、`follow.py`、`codex_idx.py`、`codex_scan.py`、`codex_one.py`、`trunc.py`、`complaints.py`、`start_scan.py`、`audit_signals.py`；精简用的 `trim_*.py`、`audit_*.py`、`decided_three.py`、`trim_lib.py`；出处文件的各组草稿 `sources-parts/`（每份末尾有「留在规则里」的清单）和拼装脚本 `assemble_sources.py`、核对脚本 `check_sources.py`；agy 的两轮意见和任务说明。
+**参考资料文件夹里有什么**（`archive/20261201/20261126-how-we-work-references-not-read-at-trigger-reference/`，git 不跟踪）：扫描脚本 `scan_cc.py`、`sum.py`、`sess.py`、`partial.py`、`follow.py`、`codex_idx.py`、`codex_scan.py`、`codex_one.py`、`trunc.py`、`complaints.py`、`start_scan.py`、`audit_signals.py`；精简用的 `trim_*.py`、`audit_*.py`、`decided_three.py`、`trim_lib.py`；出处文件的各组草稿 `sources-parts/`（每份末尾有「留在规则里」的清单）和拼装脚本 `assemble_sources.py`、核对脚本 `check_sources.py`；agy 的两轮意见和任务说明。
 
 ## 第二步做了（2026-11-30 夜，D20261130-14）
 
@@ -364,7 +366,7 @@ main agent 的看法：来历性的原话移出 reference 和块，方向同意�
 - **检验**：「动手做一个请求之前」是否像「会话开头」一样每次做到，没有数据。发布后两周原样重跑 `scan_cc.py`，和 18% 比。
 - **Codex 上读不读得全**（并进来的第一小节）：文件减过大小、规则里写了一次读一份，够不够要实测。
 - **「参考资料更严的地方会明说」那句承诺**（并进来的第二小节）：2026-12-01 整句去掉了（D20261201-20），这一件了结。
-- 收尾是另一张 issue（`20261130-how-we-work-wrap-up-declared-done.md`）：unattended 那行现在写的是「开启或续跑」，结束不在里面；要给通用块加一句，先给用户看。
+- 收尾是另一张 issue（`20261130-how-we-work-wrap-up-declared-done-fixed.md`）：unattended 那行现在写的是「开启或续跑」，结束不在里面；要给通用块加一句，先给用户看。
 
 ## 归到这一张的相关问题（2026-11-30 合并）
 
@@ -379,7 +381,7 @@ main agent 的看法：来历性的原话移出 reference 和块，方向同意�
   - 用户当面说「你全部读一遍experiments.md」，分两段读仍被截断。
   - ceus 11-26 收尾那场连续 6 次 `cat …references/… >/dev/null`：命令执行了，内容没进上下文。Claude Code 上没有这种做法。
   - worker 被截断的代价落在任务文件没复述的那部分（抽查 11 个：7 个没事，3 个漏了环境文件和运行记录，1 个漏了服务器上的规矩）。
-- **材料在哪**：`20261130-how-we-work-real-use-problems-reference/agy-codex/findings.md`（问题 2）；`20261130-how-we-work-wrap-up-declared-done-reference/v1-wrap-up/findings.md`（原因 4）；`20261130-how-we-work-other-harness-as-subagent-reference/agy/findings.md`（第二轮第 3 点）。Claude Code 上 30 KB 的截断经核对只有 2 次真造成漏读。
+- **材料在哪**：`archive/20261201/20261130-how-we-work-real-use-problems-reference/agy-codex/findings.md`（问题 2）；`archive/20261201/20261130-how-we-work-wrap-up-declared-done-reference/v1-wrap-up/findings.md`（原因 4）；`archive/20261201/20261130-how-we-work-other-harness-as-subagent-reference/agy/findings.md`（第二轮第 3 点）。Claude Code 上 30 KB 的截断经核对只有 2 次真造成漏读。
 - **要定的**：第一步减过文件大小之后在 Codex 上够不够，要实测；读的方式（一次一份）属于第二步的范围。
 
 ### 参考资料比通用块更严或不同的地方，多数没有明说
@@ -389,7 +391,7 @@ main agent 的看法：来历性的原话移出 reference 和块，方向同意�
 - **出过的事**：
   - 逐份核对共 19 处：4 处明说了（跑之前提交、网站拒绝后不再试、渲染检查不装东西、组会示意图用中文），3 处是通用块点名交给参考资料的，其余 12 处没有说，其中 2 处实际是放宽或相反的例外。
   - 19 处里 16 处的责任在把活派出去之后仍落在主 agent 身上。
-- **材料在哪**：`20261130-how-we-work-real-use-problems-reference/agy-records/findings.md`（第二轮第 2 点的整张表，带两边原句和行号）。
+- **材料在哪**：`archive/20261201/20261130-how-we-work-real-use-problems-reference/agy-records/findings.md`（第二轮第 2 点的整张表，带两边原句和行号）。
 - **要定的**：是让那 12 处各补一句，还是改通用块第一段那句承诺；逐处看。
 
 ### 通用块指向训练服务器内容的那一处指偏了
@@ -398,10 +400,10 @@ main agent 的看法：来历性的原话移出 reference 和块，方向同意�
 - **规则现在怎么写的**：通用块 *Guardrails*：「(unattended: the unattended reference; on a training server: the experiments reference)」。那一节的内容 2026-11-30 已拆到 `training-servers.md`，现在要经 `experiments.md` 里的一句转过去才读得到。
 - **出过的事**：
   - 是 main agent 拆分时留下的，还没有发布，没出过事。
-- **材料在哪**：`20261130-how-we-work-real-use-problems-reference/agy-records/findings.md`（第二轮第 2 点）。
+- **材料在哪**：`archive/20261201/20261130-how-we-work-real-use-problems-reference/agy-records/findings.md`（第二轮第 2 点）。
 - **要定的**：通用块那个括号里写哪一份（改通用块，要给用户看原文）。
 
 ## 调研材料放在哪（2026-11-30 分好）
 
-这张 issue 的材料都在 `20261126-how-we-work-references-not-read-at-trigger-reference/`（不入 git），先看里面的 `sources.md`：它列出每个文件是什么。四份纵向报告整份搬进了各自的 issue；五份横向报告按小节摘了和本张有关的部分（`from-agy-*.md`），原件留在 `20261130-how-we-work-real-use-problems-reference/`。
+这张 issue 的材料都在 `archive/20261201/20261126-how-we-work-references-not-read-at-trigger-reference/`（不入 git），先看里面的 `sources.md`：它列出每个文件是什么。四份纵向报告整份搬进了各自的 issue；五份横向报告按小节摘了和本张有关的部分（`from-agy-*.md`），原件留在 `archive/20261201/20261130-how-we-work-real-use-problems-reference/`。
 

@@ -1,6 +1,8 @@
+> 已解决（2026-12-01）：通用块 *Who decides what* 九条变七条：*First judge* 并进「The user's words are a direction, not the final plan」；「The user decides」和「You decide the rest」并成以 owner 那句开头的一条（D20261201-18、-19）。遗留：「让讨论却动了手」和「该自己定的也来问」两个数，发布两周后重跑扫描时重数（`docs/todo.md` B7）。 参考资料文件夹移到了 `archive/20261201/20261130-how-we-work-acted-when-asked-to-discuss-reference/`（不入 git）。
+
 # how-we-work：谁定什么的两头：只让讨论却动手了，该自己定的也来问
 
-- **来源 · 日期**：2026-11-30 的真实使用调研（`20261130-how-we-work-real-use-problems.md`），由 main agent 从调研材料里拆出，一个问题一张。
+- **来源 · 日期**：2026-11-30 的真实使用调研（`20261130-how-we-work-real-use-problems-fixed.md`），由 main agent 从调研材料里拆出，一个问题一张。
 - **性质**：主要是规则清楚而没照做；规则原文有两处小空当。
 - **规则现在怎么写的**：通用块 *Who decides what*：「First judge what the message asks for. Asked to do something (「推送」「开始做」, a pick among options you showed): do it. Asked to look, think, review, research or discuss …: give findings and a proposal in the chat, and leave the thing asked about unchanged until the user decides.」
 - **出过的事**：
@@ -9,9 +11,9 @@
   - 做对的多得多：从给出的选项里选一个共 42 次，40 次判断对；明确叫停 35 次全没动。
   - 「a pick among options you showed: do it」真成为理由的只有 1 次（还在逐个定方案时用户答了第一问）；一半确认一半讨论的话（「A，第 2 点跟我讨论」）规则没说先后，1 次。
   - 差别最大的是用户那句话里有没有明确的「不要动」。
-- **材料在哪**：`20261130-how-we-work-acted-when-asked-to-discuss-reference/v3-discuss-or-do/findings.md`。
+- **材料在哪**：`archive/20261201/20261130-how-we-work-acted-when-asked-to-discuss-reference/v3-discuss-or-do/findings.md`。
 - **要定的**：那半句动不动（它 40/42 是好用的，main agent 倾向不动或只动极小）；其余 14 次是模型没照做，用户 2026-11-30 说过不为这种情况层层打补丁。
-- **状态**：已改，已发布（2026-12-01，`rev 2026-12-01.7`）（2026-12-01，D20261201-18、-19）：*Who decides what* 九条变七条。见文末两小节；发布并对账后关。
+- **状态**：已解决（2026-12-01），见文件开头。
 
 ## 归到这一张的相关问题（2026-11-30 合并）
 
@@ -25,7 +27,7 @@
   - 20 次：选机器、升级卡住的工具、论文的常规修改、明显该保留的东西，都拿来问。用户：「机器并不是要紧的事情，这种就不用管」「这种问题你应该就直接升级呀，不需要问我的」「这种都是要你自主做的」。
   - 5 组来回摆：刚因为乱动被纠正就什么都问；刚因为多问被说，60 秒后就不答问题直接大干。
   - 两个项目（本仓库、hc_deduction）已经用「You are the owner and long-term maintainer… its design is up to you」盖过了通用块的「设计归用户」；本仓库随后又补了「重要的变动要和用户一起定」。
-- **材料在哪**：`20261130-how-we-work-acted-when-asked-to-discuss-reference/v3-discuss-or-do/findings.md`（第四节）；`20261130-how-we-work-real-use-problems-reference/agy-claude-code/findings.md`（P10）；`20261130-how-we-work-real-use-problems-reference/agy-records/findings.md`（P7）。
+- **材料在哪**：`archive/20261201/20261130-how-we-work-acted-when-asked-to-discuss-reference/v3-discuss-or-do/findings.md`（第四节）；`archive/20261201/20261130-how-we-work-real-use-problems-reference/agy-claude-code/findings.md`（P10）；`archive/20261201/20261130-how-we-work-real-use-problems-reference/agy-records/findings.md`（P7）。
 - **要定的**：和「讨论被当成开工」是一段规则的两头，要一起看那一段的轻重，不能只往一边加。
 
 ## 开始做这一张（2026-12-01 晚，main agent 的梳理，没拍板）
@@ -69,5 +71,5 @@ main agent 的理解：这一句不该是一条管住 agent 的规定（哪些�
 
 ## 调研材料放在哪（2026-11-30 分好）
 
-这张 issue 的材料都在 `20261130-how-we-work-acted-when-asked-to-discuss-reference/`（不入 git），先看里面的 `sources.md`：它列出每个文件是什么。四份纵向报告整份搬进了各自的 issue；五份横向报告按小节摘了和本张有关的部分（`from-agy-*.md`），原件留在 `20261130-how-we-work-real-use-problems-reference/`。
+这张 issue 的材料都在 `archive/20261201/20261130-how-we-work-acted-when-asked-to-discuss-reference/`（不入 git），先看里面的 `sources.md`：它列出每个文件是什么。四份纵向报告整份搬进了各自的 issue；五份横向报告按小节摘了和本张有关的部分（`from-agy-*.md`），原件留在 `archive/20261201/20261130-how-we-work-real-use-problems-reference/`。
 

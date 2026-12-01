@@ -1,3 +1,5 @@
+> 已解决（2026-12-01）：subagent 和 worker 两个词同级，默认 subagent、用户点名才用 worker；`references/subagents.md` 剩三条；跑实验不和提交挂钩；diffusion 和 hc_deduction 各自「默认派 Codex worker」的开头已改（D20261201-3 到 -15、-23、-24）。遗留：worker 怎么启动、怎么盯、怎么关仍在 Herdr 的 skill 和项目的约定文件里，how-we-work 只有定义；真用出问题再开新的一张。 参考资料文件夹移到了 `archive/20261201/20261130-how-we-work-other-harness-as-subagent-reference/`（不入 git）。
+
 # how-we-work：把活派出去：自己的 subagent，和经 herdr 用别的 harness 当 worker
 
 - **来源 · 日期**：用户，在 skills 仓库的会话里 · 2026-11-30。
@@ -14,7 +16,7 @@
 - **为什么要紧**：同一条规则立在两个项目里，是它该进通用规则的最好证据（maintaining 参考）。hc_deduction 那次「reference 没读、提交没做」也发生在工作交给 worker 之后。
 - 用户对调研的分工：「注意，他们只是提出 issue，找到相关的材料和问题并整理起来，具体解决如何优化还是在你claude code主对话这边」。
 - **方向**：先调研：这套做法在各项目里实际怎么用、遇到过什么问题、通用规则需要说什么。输出在参考资料的 `agy/`，任务说明是参考资料里的 `brief.md`。没拍板。
-- **状态**：已发布（2026-12-01，`rev 2026-12-01.7`）；diffusion 和 hc_deduction 各自那一节的开头已照新规则改（D20261201-23、-24）。两周后重跑扫描再关。先读文末「现状（2026-12-01 下午）」一节：五处改动已写进 `how-we-work/` 并提交（D20261201-3 到 -6），已发布（2026-12-01，`rev 2026-12-01.7`）；发布并对账后关。
+- **状态**：已解决（2026-12-01），见文件开头。
 
 ## skills 仓库这边自己遇到的（2026-11-30）
 
@@ -43,7 +45,7 @@
 
 它的第四部分（通用规则要覆盖什么）分了三层，这个分法 main agent 同意：与哪个 harness 无关的约定归 how-we-work；用哪个 harness、哪个模型、任务文件放哪归项目；herdr 的命令和状态归 herdr 这个 skill。但第四部分里有几条已经是做法而不是需求（每个 worker 单独挂一个后台等待、tab 起统一前缀），这些属于 herdr 的用法，不进通用规则。herdr 的 SKILL.md 第 202 行（第一句话里不要让对方写文件）和这里的做法相反，是要和那个 skill 对齐的一处。
 
-怎么改不在这里定：和 `20261130-how-we-work-real-use-problems.md` 的清单一起交给用户。
+怎么改不在这里定：和 `20261130-how-we-work-real-use-problems-fixed.md` 的清单一起交给用户。
 
 ## agy-herdr 第二轮答复，验收通过（2026-11-30 23:00），tab 已关
 
@@ -78,7 +80,7 @@
   - diffusion 11-25：当天 20 份任务文件都没写权重存到数据服务器，约 3 TB 留在训练服务器（用户：「我记得之前应该都规定清楚了」）。
   - 转述时把限定丢了：19 起结论说过头里 11 起是这样。worker 在 README 里写全了限定，主 agent 只读了前 40 行，或看文件名猜配置。
   - 给人读的页面交给 Codex 执笔：3 份全部作废。diffusion 11-25 定了「给人读的留在 Claude Code」，只写进了 diffusion，第二天 ceus 照旧出事。
-- **材料在哪**：`20261130-how-we-work-wrap-up-declared-done-reference/v1-wrap-up/findings.md`、`20261130-how-we-work-report-pages-rework-reference/v2-reports/findings.md`、`20261130-how-we-work-experiment-conclusions-overstated-reference/v4-conclusions/findings.md`；`20261130-how-we-work-other-harness-as-subagent-reference/agy/findings.md`（问题 3、4、10）；`20261130-how-we-work-real-use-problems-reference/agy-records/findings.md`（19 处里 16 处仍在主 agent）。
+- **材料在哪**：`archive/20261201/20261130-how-we-work-wrap-up-declared-done-reference/v1-wrap-up/findings.md`、`archive/20261201/20261130-how-we-work-report-pages-rework-reference/v2-reports/findings.md`、`archive/20261201/20261130-how-we-work-experiment-conclusions-overstated-reference/v4-conclusions/findings.md`；`archive/20261201/20261130-how-we-work-other-harness-as-subagent-reference/agy/findings.md`（问题 3、4、10）；`archive/20261201/20261130-how-we-work-real-use-problems-reference/agy-records/findings.md`（19 处里 16 处仍在主 agent）。
 - **要定的**：和「经 herdr 用别的 harness」那张 issue 一起定：不管派给谁，主 agent 留什么、任务说明带什么、回来怎么转述。
 
 ### subagent「不碰 git」和「跑之前先提交」撞在一起
@@ -88,7 +90,7 @@
 - **出过的事**：
   - Claude Code 的 subagent：217 次结果进了汇报或比较的运行（22 个 subagent）里，19 个 subagent 开跑前没有任何提交；主 agent 事后提交了 18 个，但开跑之后代码又改了 1 到 103 次，事后的提交还原不了当时跑的代码。
   - hc_deduction 2026-11-27：Codex worker 新建的 16 个实验目录全部没有跑前提交，其中实验 C 的设定到组会之后才入库。
-- **材料在哪**：`20261130-how-we-work-real-use-problems-reference/agy-behaviour/findings.md`（第 1 项，第二轮第 4 点）；`20261130-how-we-work-wrap-up-declared-done-reference/v1-wrap-up/findings.md`（事件 14）。
+- **材料在哪**：`archive/20261201/20261130-how-we-work-real-use-problems-reference/agy-behaviour/findings.md`（第 1 项，第二轮第 4 点）；`archive/20261201/20261130-how-we-work-wrap-up-declared-done-reference/v1-wrap-up/findings.md`（事件 14）。
 - **要定的**：派出去的实验，跑之前的那次提交由谁、在什么时候做。
 
 ### subagent 参考资料把模型写死，实际由用户按用量指定
@@ -100,7 +102,7 @@
   - 三个项目各记了一条「主模型是 Fable 时 subagent 用 Opus」的记忆，等于各自盖过了这一句。
   - `luna`：2026-11-09 的 Codex 还把 `gpt-6-luna` 列在可选模型里，11-18 起菜单里没有了；写死的模型名 9 天就过时。
   - diffusion 2026-11-25：一夜同时 10 个 Opus subagent，各自上下文 40 万到 65 万 token，用户要求少派、省用量。
-- **材料在哪**：`20261130-how-we-work-other-harness-as-subagent.md`（用户原话）；`20261130-how-we-work-real-use-problems-reference/agy-records/findings.md`（P5，第二轮第 1 点）；`20261130-how-we-work-real-use-problems-reference/agy-behaviour/findings.md`（第 4 项，第二轮第 9 点）。
+- **材料在哪**：`20261130-how-we-work-other-harness-as-subagent-fixed.md`（用户原话）；`archive/20261201/20261130-how-we-work-real-use-problems-reference/agy-records/findings.md`（P5，第二轮第 1 点）；`archive/20261201/20261130-how-we-work-real-use-problems-reference/agy-behaviour/findings.md`（第 4 项，第二轮第 9 点）。
 - **要定的**：这一句怎么写：谁定用哪种 worker、哪一级模型；规则里还要不要出现具体的模型名。
 
 ### 病人数据那一句没涵盖同一台机器上的另一个 harness
@@ -110,7 +112,7 @@
 - **出过的事**：
   - diffusion 2026-11-25：main agent 把经 herdr 在本机跑的 Codex 当成外部服务，不让它碰 UKB 和横乐的数据。用户：「ukb数据可以让codex做，横乐也是，都是在本机的，我的控制范围内，不属于数据限制，可以让codex完成」「所有在本机上或者在服务器上操作的一切数据都没有违反数据条例，都可以让你或者其他的 Agent 或者 Codex 去做。」
   - ceus、hc_deduction 在项目规则里写清了自己的界线，那是通用块要求的，不算问题。
-- **材料在哪**：`20261130-how-we-work-real-use-problems-reference/agy-records/findings.md`（P11，第二轮第 5 点）。
+- **材料在哪**：`archive/20261201/20261130-how-we-work-real-use-problems-reference/agy-records/findings.md`（P11，第二轮第 5 点）。
 - **要定的**：那一句里「你自己的模型或 subagent」要不要包括用户派的别的 harness 的 worker。
 
 ## 实际用法的简报（2026-11-30 夜，main agent 整理，给用户讨论用；没有改任何规则）
@@ -412,5 +414,5 @@ main agent 据此的理解：两个词仍各指各的东西（怎么启动的不
 
 ## 调研材料放在哪（2026-11-30 分好）
 
-这张 issue 的材料都在 `20261130-how-we-work-other-harness-as-subagent-reference/`（不入 git），先看里面的 `sources.md`：它列出每个文件是什么。四份纵向报告整份搬进了各自的 issue；五份横向报告按小节摘了和本张有关的部分（`from-agy-*.md`），原件留在 `20261130-how-we-work-real-use-problems-reference/`。
+这张 issue 的材料都在 `archive/20261201/20261130-how-we-work-other-harness-as-subagent-reference/`（不入 git），先看里面的 `sources.md`：它列出每个文件是什么。四份纵向报告整份搬进了各自的 issue；五份横向报告按小节摘了和本张有关的部分（`from-agy-*.md`），原件留在 `archive/20261201/20261130-how-we-work-real-use-problems-reference/`。
 

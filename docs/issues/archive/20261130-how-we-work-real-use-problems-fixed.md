@@ -1,6 +1,8 @@
+> 已解决（2026-12-01）：这一张是 2026-11-30 那次真实使用调研的记录；问题拆成的十张 issue 都已处理并关闭，`rev 2026-12-01.7` 已发布、六个项目已同步（D20261201-23、-24）。遗留：发布两周后重跑调研的扫描，和这里记的数字比（`docs/todo.md` B7）。 参考资料文件夹移到了 `archive/20261201/20261130-how-we-work-real-use-problems-reference/`（不入 git）。
+
 # how-we-work：大版本之前，把真实使用中遇到的问题查清楚
 
-- **来源 · 日期**：用户，在 skills 仓库的会话里 · 2026-11-30。reference 的材料刚精简完一轮（issue `20261126-how-we-work-references-not-read-at-trigger.md`），用户决定先不发布，做一个大版本。
+- **来源 · 日期**：用户，在 skills 仓库的会话里 · 2026-11-30。reference 的材料刚精简完一轮（issue `20261126-how-we-work-references-not-read-at-trigger-fixed.md`），用户决定先不发布，做一个大版本。
 - **背景**：how-we-work 从 2026-11-10 起陆续接入 diffusion、ceus、hc_deduction、network、us-enhancement-demo 五个项目和本仓库。到现在为止，问题是一张一张零散报上来的；没有人系统地看过各项目的对话记录里，这套规则实际用得怎么样。
 - **用户原话**：
   - 「其他项目暂时还没用，主要我想先优化一个大版本。因为之前hww遇到的问题比较多。你去让agy去调查一下，查对话记录以及真实的使用问题。可以派两三个agy。但你作为主要的Orchestrate.可以和他对话、沟通、交流。他返回一些输出后，你也看一下，然后再不断纠正它、优化它。」
@@ -13,14 +15,14 @@
   - 任务说明是参考资料里的 `brief.md`。agy 只写各自的文件夹，别处只读。network 项目不在范围内：它的配置里有带签名的链接，会话记录里可能带出来。
 - **为什么要紧**：大版本改什么，要以真实使用里的问题为准，而不是以最近报上来的一两件事为准。
 - **方向**：先调研，只定位问题和需求；怎么改在本仓库的会话里与用户定。没拍板。
-- **状态**：调研做完了（2026-11-30），这一张只是调研的记录；问题拆成了各自的 issue，现状看 `docs/todo.md` B5 和各张 issue 的状态行。大版本发布后和它们一起关。
+- **状态**：已解决（2026-12-01），见文件开头。
 
 ## 调度状态（2026-11-30 18:50 北京时的样子；调研已结束，现状看最后一节）
 
 - 三个 agy 都在 herdr 里、与 main agent 同一个 workspace，各一个 tab，18:35 前后派出：
   - `agy-cc`（tab 标签 `agy-cc`）：Claude Code 的会话记录。写 `agy-claude-code/`。
   - `agy-codex`（tab 标签 `agy-codex`）：Codex 的会话记录。写 `agy-codex/`。
-  - `agy-herdr`（tab 标签 `agy-herdr`）：经 herdr 把别的 harness 当 subagent。写另一张 issue 的参考资料 `20261130-how-we-work-other-harness-as-subagent-reference/agy/`，任务说明是那边的 `brief.md`。
+  - `agy-herdr`（tab 标签 `agy-herdr`）：经 herdr 把别的 harness 当 subagent。写另一张 issue 的参考资料 `archive/20261201/20261130-how-we-work-other-harness-as-subagent-reference/agy/`，任务说明是那边的 `brief.md`。
 - 18:40 用户：「你可以再派几个，追查hww问题，最多同时5个」。18:45 加派两个，现在共五个（上限）：
   - `agy-records`：书面记录。四个项目自己记下的问题、决定、规则、记忆，本仓库的 issue（含归档和 11-14 那次检查）、决定、待办，以及 `common.md` 和参考资料的 git 历史（哪几句被改了三次以上）。重点：修过又回来的问题；项目里重复、修补、覆盖通用规则的条目。写 `agy-records/`。
   - `agy-behaviour`：没人抱怨过的违规。从 Claude Code 记录里的工具调用和 agent 的回复去量每条可观察的规则守了多少次（含 subagent 的记录）。写 `agy-behaviour/`。
@@ -89,7 +91,7 @@
 - `agy-v1-wrapup`，19:05 派出，写 `v1-wrap-up/`：收尾漏项。所有项目、两种 harness 里每一次结束（包括做对的那些），当时规则原文是什么、在不在 agent 的上下文里。
 - `agy-v2-reports`，19:15 派出，写 `v2-reports/`：汇报页反复返工。三个研究项目里每一份汇报页是谁做的、做之前读没读全 `reports.md`、用户否掉的每一处当时规则有没有写；重点找用户没让返工的那些页，差别在哪。
 - `agy-v3-discuss`，19:20 派出，写 `v3-discuss-or-do/`：只让看、让讨论、让列方案时被当成开工，或做得比同意的多。要检验第一轮的说法（通用块里「选了选项就做」那一句和还在定方案冲突）；同时数反方向的（说了做却又来问），以及判断对了的那些。
-- agy-herdr 19:20 交回，验收记在另一张 issue（`20261130-how-we-work-other-harness-as-subagent.md`）。
+- agy-herdr 19:20 交回，验收记在另一张 issue（`20261130-how-we-work-other-harness-as-subagent-fixed.md`）。
 - agy-records 19:28 交回（`agy-records/findings.md`，约 100 KB），待验收。
 - `agy-v4-conclusions`，19:30 派出，写 `v4-conclusions/`：实验结论说过头（只报好的、尺子偏向自己、输入不对等、抽查一个说全部）。先弄清拦下这些的旁路复查是什么、规则能不能指望它；再查每一次，以及说之前查对了的那些。
 - 19:28 用户问：「现在都没有改hww吧，就只有找issue」。是：调研开始之后的提交只动了 `docs/issues/` 和 `docs/todo.md`，`how-we-work/` 下没有改动。
@@ -435,7 +437,7 @@ main agent 交清单时用了甲乙丙丁戊分组。用户：「你成功踩到
 | 「The folder is a package」被读成打压缩包 | `reports-folder-is-a-package` | 规则原文容易读歪 | A7 |
 | 病人数据那句没涵盖同机的另一个 harness | `patient-data-other-harness-same-machine` | 规则原文有空当 | A8 |
 | 只让讨论、列方案，却动手了 | `acted-when-asked-to-discuss` | 主要是没照做 | A9、C1 |
-| 到时机不读参考资料 | `20261126-how-we-work-references-not-read-at-trigger`（原有） | 规则放的位置和形式 | B1 |
+| 到时机不读参考资料 | `20261126-how-we-work-references-not-read-at-trigger-fixed.md`（原有） | 规则放的位置和形式 | B1 |
 | 收尾没做完就说收尾完了 | `wrap-up-declared-done` | 位置和形式，加没照做 | B2、C4 |
 | 把活派出去之后主 agent 该做的事掉了 | `duties-stay-when-work-is-delegated` | 位置，加规则没说到 | B3 |
 | Codex 上参考资料读不全 | `codex-reads-references-truncated` | harness 的限制 | B4 |
@@ -461,16 +463,16 @@ main agent 交清单时用了甲乙丙丁戊分组。用户：「你成功踩到
 
 | # | 问题 | issue 文件 | 里面并了什么 |
 |---|---|---|---|
-| 1 | 参考资料什么时候读、读不读得到 | `20261126-how-we-work-references-not-read-at-trigger.md` | 到时机不读（原有）；Codex 上读不全；参考资料收紧通用块的地方多数没明说；通用块指向训练服务器的那处指偏 |
-| 2 | 把活派出去：自己的 subagent，和经 herdr 用别的 harness 当 worker | `20261130-how-we-work-other-harness-as-subagent.md` | 经 herdr 用别的 harness（原有）；派出去之后主 agent 该做的事掉了；「不碰 git」和「跑之前先提交」冲突；模型写死而实际由用户按用量指定；病人数据那句没涵盖同机的另一个 harness |
-| 3 | 收尾没做完就说收尾完了 | `20261130-how-we-work-wrap-up-declared-done.md` | 单独一张 |
-| 4 | 汇报页和汇报参考资料 | `20261130-how-we-work-report-pages-rework.md` | 汇报页反复返工；示例表格样式和正文相反；「The folder is a package」被读成打压缩包 |
-| 5 | 实验结论说过头，发出前没人复查 | `20261130-how-we-work-experiment-conclusions-overstated.md` | 单独一张 |
-| 6 | 谁定什么的两头 | `20261130-how-we-work-acted-when-asked-to-discuss.md` | 只让讨论却动手了；该自己定的也来问，以及来回摆 |
-| 7 | 提问和说话不按规矩 | `20261130-how-we-work-asking-and-speaking.md` | 单独一张（含编号不用汉字） |
-| 8 | 项目里的规则和记忆 | `20261130-how-we-work-lessons-kept-only-in-project-memory.md` | 教训只记在一个项目里拦不住；各项目里过期或自相矛盾的条目 |
-| 9 | 实验 README 的语言写反 | `20261130-how-we-work-experiments-readme-language.md` | 单独一张 |
-| 10 | 共享训练服务器上的规矩 | `20261130-how-we-work-shared-server-etiquette.md` | 单独一张 |
+| 1 | 参考资料什么时候读、读不读得到 | `20261126-how-we-work-references-not-read-at-trigger-fixed.md` | 到时机不读（原有）；Codex 上读不全；参考资料收紧通用块的地方多数没明说；通用块指向训练服务器的那处指偏 |
+| 2 | 把活派出去：自己的 subagent，和经 herdr 用别的 harness 当 worker | `20261130-how-we-work-other-harness-as-subagent-fixed.md` | 经 herdr 用别的 harness（原有）；派出去之后主 agent 该做的事掉了；「不碰 git」和「跑之前先提交」冲突；模型写死而实际由用户按用量指定；病人数据那句没涵盖同机的另一个 harness |
+| 3 | 收尾没做完就说收尾完了 | `20261130-how-we-work-wrap-up-declared-done-fixed.md` | 单独一张 |
+| 4 | 汇报页和汇报参考资料 | `20261130-how-we-work-report-pages-rework-fixed.md` | 汇报页反复返工；示例表格样式和正文相反；「The folder is a package」被读成打压缩包 |
+| 5 | 实验结论说过头，发出前没人复查 | `20261130-how-we-work-experiment-conclusions-overstated-fixed.md` | 单独一张 |
+| 6 | 谁定什么的两头 | `20261130-how-we-work-acted-when-asked-to-discuss-fixed.md` | 只让讨论却动手了；该自己定的也来问，以及来回摆 |
+| 7 | 提问和说话不按规矩 | `20261130-how-we-work-asking-and-speaking-fixed.md` | 单独一张（含编号不用汉字） |
+| 8 | 项目里的规则和记忆 | `20261130-how-we-work-lessons-kept-only-in-project-memory-fixed.md` | 教训只记在一个项目里拦不住；各项目里过期或自相矛盾的条目 |
+| 9 | 实验 README 的语言写反 | `20261130-how-we-work-experiments-readme-language-fixed.md` | 单独一张 |
+| 10 | 共享训练服务器上的规矩 | `20261130-how-we-work-shared-server-etiquette-fixed.md` | 单独一张 |
 
 ## 调研材料分到各张 issue（2026-11-30 20:10 北京前后）
 
@@ -504,7 +506,7 @@ main agent 交清单时用了甲乙丙丁戊分组。用户：「你成功踩到
 
 ## 会话结束时的状态（2026-12-01 01:10 北京；换会话后先读这一节）
 
-> 2026-12-01 傍晚：第 2 张（派活）已经做完并写进 `how-we-work/`，未发布。下面表里第 2 行、「第 2 张做到哪」一小节和「问过用户、还没有答案的」第 1 条都被它取代，现状看 `20261130-how-we-work-other-harness-as-subagent.md` 的「现状（2026-12-01 下午）」一节和 D20261201-3 到 -6。第 2、3、4 条问题仍没有答案；没开始的仍是第 5、6、8 张。
+> 2026-12-01 傍晚：第 2 张（派活）已经做完并写进 `how-we-work/`，未发布。下面表里第 2 行、「第 2 张做到哪」一小节和「问过用户、还没有答案的」第 1 条都被它取代，现状看 `20261130-how-we-work-other-harness-as-subagent-fixed.md` 的「现状（2026-12-01 下午）」一节和 D20261201-3 到 -6。第 2、3、4 条问题仍没有答案；没开始的仍是第 5、6、8 张。
 
 用户：「你目前的进度全部保存一下吧，我后面要新开对话继续跟你聊。收尾，然后保存到文件，包括这次你问我的一些问题，当前进度，下次继续」。
 

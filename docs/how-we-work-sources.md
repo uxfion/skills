@@ -36,28 +36,28 @@ The block quotes the user only where the words are content of a rule (a question
 - **The work is held to the same standard as what it builds … each done by the lightest means that settles it** (D20261130-12; the same sentence in `docs/design-principles.md` §3)
   - 2026-11-30: 「尽量只做必要的检查吧。有一些明显不是必要的，或者直接看 HTML 就能解决的，就没必要全部做。我是担心有些 Agent 会曲解，导致所有的都要渲染一遍，这样的话就很浪费，也没有必要」; 「如果有一些用轻量工具（像 jq、rg 或者 Python 解析器之类的）就能解决的问题，就没必要上重的工具去渲染，能用简单的方法解决的，那肯定用简单的方法解决这应该是一个思路，都是通用的。」
 
-- **Before you hand work over, check it once more** (in *Look, understand, then trust*; D20261201-21; the survey is in the issue `20261130-how-we-work-experiment-conclusions-overstated`)
+- **Before you hand work over, check it once more** (in *Look, understand, then trust*; D20261201-21; the survey is in the issue `docs/issues/archive/20261130-how-we-work-experiment-conclusions-overstated-fixed.md`)
   - Incident: across the projects, nineteen conclusions were reported stronger than their evidence; none had been checked again before it went out, and in one session a single review caught seven such places in seven minutes.
   - 2026-12-01, of a rewrite of *Review before it counts* that opened with its reason: 「其实有一点像修修补补的感觉了」「你说的话不直接，绕弯」; of a second, with the four moments in a row: 「Review before it counts 这个也有问题，我感觉还是在绕。你看一看有没有更直接、能解决更根本问题的方法」
   - *Review before it counts* stood as a principle of its own until 2026-12-01; so did three sentences at the end of *Look, understand, then trust* (the user checking a result themselves, a faulty shared step, a negative from one method), the last two of which the experiments reference has.
 
 ### When to read what
 
-- **Work of a kind listed below is done with that kind's reference read … Before starting on a request** (D20261130-14; the issue `20261126-how-we-work-references-not-read-at-trigger` has the survey and the earlier drafts)
+- **Work of a kind listed below is done with that kind's reference read … Before starting on a request** (D20261130-14; the issue `docs/issues/archive/20261126-how-we-work-references-not-read-at-trigger-fixed.md` has the survey and the earlier drafts)
   - 2026-11-26, in one project: 「我总感觉 reference 里面的东西根本就不会去读一样，不知道是约束不力还是有什么问题，总感觉没上一个版本触发得那么好用。」
   - 2026-11-30, on what may be used: 「因为我不是很想把这个东西做得很重，你懂吧？要符合我们的设计理念。我不想用工具或者用什么去约束它，因为现在约束了，换个模型还不一样的。」
   - 2026-11-30, after three drafts that each added a mechanism: 「你看一下怎样优化触发才是比较高效且优雅的方案」「根据三个原则重新考虑思考一遍」; then, shown the audit of the section's own text: 「你自己判断评估优化吧，交给你了，我相信你的能力和品味，迭代优化吧，记得要用三原则」
 
 ### Git
 
-- **"Wrapped up" is said after it was checked** (D20261130-15; the survey is in the issue `20261130-how-we-work-wrap-up-declared-done`)
+- **"Wrapped up" is said after it was checked** (D20261130-15; the survey is in the issue `docs/issues/archive/20261130-how-we-work-wrap-up-declared-done-fixed.md`)
   - Incident: in one project, 2026-11-27, `git status` piped through a filter hid 46 untracked experiment directories, and the user was twice told the tree was clean. The user: 「我刚才去git status看了一下，为什么工作空间有那么多未提交的？」「我记得我在compact之前问你有没有收尾干净，你说已经收尾完毕了」
   - Incident: in another, 2026-11-26, a session ended with 1,304 paths uncommitted and 89 GB left on a training server. The user: 「训练服务器上的产物都取回了吗」「完全不按照我们的规则和hww来」
   - Until 2026-11-30 the list stood only in one cell of the unattended reference's table.
 
 ### Who decides what
 
-- **The user's words are a direction, not the final plan** (D20261201-18; the survey is in the issue `20261130-how-we-work-acted-when-asked-to-discuss`)
+- **The user's words are a direction, not the final plan** (D20261201-18; the survey is in the issue `docs/issues/archive/20261130-how-we-work-acted-when-asked-to-discuss-fixed.md`)
   - 2026-12-01, after the main agent had changed rule text on a reply that carried a doubt: 「我发表一句话以后，如果有一些疑问什么的，我都是要求你先跟我讨论，然后我确定后再改的。你为什么是先改然后再跟我讨论？顺序错掉了。」
   - 2026-12-01, of a draft that added a case to the rule's lists: 「我感觉有点绕了，你懂吧？你去读一下Writing for agent以及Prompt audit.」; of a draft that defined a go-ahead: 「我感觉本身就好像不是很应该去约束他。你看一下怎么去做才好，就按照刚才说的那样，点中的设计理念」
   - 2026-12-01, of "The user often thinks aloud. A message may be a thought, a doubt or a question and not an instruction": 「前面这句话我还挺满意的。但是后面我感觉又有点绕了，你说你需要说的直白一点，然后为什么是去说代价，而不是直观的说正面的事」
