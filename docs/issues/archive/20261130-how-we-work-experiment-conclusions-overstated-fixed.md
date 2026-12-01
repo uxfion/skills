@@ -1,4 +1,4 @@
-> 已解决（2026-12-01）：*Review before it counts* 并进 *Look, understand, then trust*：把活交出去之前再查一遍（D20261201-21）；转述丢限定不加规则。遗留：这一类还出不出，发布两周后重跑扫描时看（`docs/todo.md` B7）；实验参考 *What a result may claim* 的文字问题归 `docs/issues/20261201-how-we-work-experiments-reference-generality.md`。 参考资料文件夹移到了 `archive/20261201/20261130-how-we-work-experiment-conclusions-overstated-reference/`（不入 git）。
+> 已解决（2026-12-01）：*Review before it counts* 并进 *Look, understand, then trust*：把活交出去之前再查一遍（D20261201-21）；转述丢限定不加规则。遗留：这一类还出不出，发布两周后重跑扫描时看（`docs/todo.md` B7）；实验参考 *What a result may claim* 的文字问题归 `20261201-how-we-work-experiments-reference-generality-fixed.md`。 参考资料文件夹移到了 `archive/20261201/20261130-how-we-work-experiment-conclusions-overstated-reference/`（不入 git）。
 
 # how-we-work：实验结论说过头，发出去之前没人复查
 
@@ -27,7 +27,7 @@
 
 **规则现在怎么写的。** 第 1 件已有两句：`how-we-work/common.md` *Facts are looked up, not asked*（别的 agent 的汇报是线索，决定所依据的要对照文件核对），`references/subagents.md` *Before and after*（汇报没覆盖到的自己读原始材料）。第 2 件是 `how-we-work/common.md` *Review before it counts*，它列了四个时机（设计给用户之前、代价高的运行之前、改规则文字之前、说任务做完之前），「把结果报给用户之前」不在里面。
 
-**main agent 的想法（没拍板）。** 第 1 件是规则在而没照做，不加规则。第 2 件只动 *Review before it counts* 一句：不往四个时机后面加第五个，而是把时机说成一类（用户要据此决定的、要拿给别人看的）。调研报告「需求」里的八条有几条是门槛和强制项，不照搬。`references/experiments.md` *What a result may claim* 的十二条这一张不动，留给 `20261201-how-we-work-experiments-reference-generality.md`。
+**main agent 的想法（没拍板）。** 第 1 件是规则在而没照做，不加规则。第 2 件只动 *Review before it counts* 一句：不往四个时机后面加第五个，而是把时机说成一类（用户要据此决定的、要拿给别人看的）。调研报告「需求」里的八条有几条是门槛和强制项，不照搬。`references/experiments.md` *What a result may claim* 的十二条这一张不动，留给 `20261201-how-we-work-experiments-reference-generality-fixed.md`。
 
 ### 定了（2026-12-01 晚，D20261201-21）
 

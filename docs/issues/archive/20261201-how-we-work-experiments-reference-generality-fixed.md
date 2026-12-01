@@ -1,3 +1,5 @@
+> 已解决（2026-12-01，已发布）：整份参考不是都有问题，约 58 条规则里 30 条有用户的原话或项目里的事故作来源。删了从别处搬来或换个项目读不懂的三处（*Validating a heuristic* 整节、「The data records its own facts too」、「A check is named for what it checks」），两条读不懂的改成直白的话（D20261201-26）。遗留：按三原则过一遍时看到、没有动的几处（`status` 那条写得过细；「先小跑再全量」和通用块重复一半；*What a result may claim* 十一条平铺；目录和记录的固定名字各项目照做的不多），列在文末；要改时另开一张。这张没有参考资料文件夹。
+
 # how-we-work：实验参考里哪些是通用的、有来源的，哪些是 main agent 自己推广的
 
 - **来源 · 日期**：用户，在 skills 仓库的会话里 · 2026-12-01。
@@ -32,7 +34,7 @@
   - *What a result may claim* 一节（2026-12-01 晚按三原则读过，没动）：开头一句「A conclusion says what was checked, and stops there」是好的；下面十二条平铺成一面条目墙，分不出轻重；有几条读不懂要做什么（「One set of data in several roles is checked role by role」「Candidates are chosen by the user's statement of the task」「A check is named for what it checks」），有几条是一次事故一条；调研里真出事的几种（只报检出率不报误报、没训完的排第一、查一个说全部）没有一条直接说，开头那一句已经管住了它们。
 - **为什么要紧**：实验参考是各项目读得最多的一份。里面没有来源、从别处推广来的规定，项目里的 agent 分不出来，会照做，也会让用户读不懂自己的规则。「跑之前提交」就是这样一条：来自一次事故，没人选过，很少有人照做，却引出了一串补丁。
 - **方向**（用户选的 A）：先查清事实，再和用户讨论删哪些、留哪些，现在不动文字。要查的：每一节、每一条在各项目里实际用上过没有（照做的痕迹、被项目约定盖过、从没遇到），以及它的来源是用户的话、项目里的事故，还是 main agent 的推广。和 `docs/issues/archive/20261130-how-we-work-experiment-conclusions-overstated-fixed.md` 一起做：两张都在讲结果凭什么可信。
-- **状态**：已改，未发布（2026-12-01，D20261201-26）：见文末「改了什么，还留着什么」。发布后关。
+- **状态**：已解决（2026-12-01），见文件开头。
 
 ## 查到的事实和提议（2026-12-01 夜，main agent；提议没拍板）
 
