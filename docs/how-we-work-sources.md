@@ -36,6 +36,11 @@ The block quotes the user only where the words are content of a rule (a question
 - **The work is held to the same standard as what it builds … each done by the lightest means that settles it** (D20261130-12; the same sentence in `docs/design-principles.md` §3)
   - 2026-11-30: 「尽量只做必要的检查吧。有一些明显不是必要的，或者直接看 HTML 就能解决的，就没必要全部做。我是担心有些 Agent 会曲解，导致所有的都要渲染一遍，这样的话就很浪费，也没有必要」; 「如果有一些用轻量工具（像 jq、rg 或者 Python 解析器之类的）就能解决的问题，就没必要上重的工具去渲染，能用简单的方法解决的，那肯定用简单的方法解决这应该是一个思路，都是通用的。」
 
+- **Waiting on a long job is one such step** (in *Scripts for the certain*; D20261208-2)
+  - 2026-12-02, in a project where subagents had stayed alive around training runs: 「等待不该让subagent去等，要转换为脚本去查，不然太浪费token了，脚本不是可以检查，然后结束后给你通知这个工作流吗」「把对应的subagent如果处理完了收尾关掉，留脚本监控」
+  - 2026-12-03, same project: 「Sub agent不应该是执行一些长时间等待的任务，特别像训练那种。只要耗时变长，就一定要变成脚本监控，然后事件触发。」; the rest of that day's and the next day's words are under training-servers, *Watching*.
+  - 2026-12-08, in this repository, on the brief for this change: 「我记得这个我当时讲得很清楚，当时给的指令很清楚，具体怎么做也很清楚。你这个应该能自己和advisor去判断优化，然后做好。去做吧」
+
 - **Before you hand work over, check it once more** (in *Look, understand, then trust*; D20261201-21; the survey is in the issue `docs/issues/archive/20261130-how-we-work-experiment-conclusions-overstated-fixed.md`)
   - Incident: across the projects, nineteen conclusions were reported stronger than their evidence; none had been checked again before it went out, and in one session a single review caught seven such places in seven minutes.
   - 2026-12-01, of a rewrite of *Review before it counts* that opened with its reason: 「其实有一点像修修补补的感觉了」「你说的话不直接，绕弯」; of a second, with the four moments in a row: 「Review before it counts 这个也有问题，我感觉还是在绕。你看一看有没有更直接、能解决更根本问题的方法」
@@ -235,6 +240,8 @@ The block quotes the user only where the words are content of a rule (a question
 - **Watching**
   - 「监控不要放在前台，放在后台好了，前台我们有主线的研究开发任务。」
   - 「你后台每个小时检查一次好了。如果有问题的话，向我汇报。」
+  - Later, in two projects, replacing the hourly look (D20261208-2): 2026-12-03, diffusion: 「不要做空轮询，这样不符合我们的监控理念，空轮询也很耗token，虽然我们这边花不完没有token限制，但是也不能空轮询定时唤醒等这种低效率的监控方式」「40分钟兜底不是还好吗，是40分钟无任何进度，才会兜底，就是有实验反馈就一直触发不到40分钟吧……如果有进度，40分钟兜底永远不会触发，而不是死板的40分钟定时，不是每40分钟必须唤醒你」; 2026-12-03, hc_deduction, at an unattended switch: 「无人值守，但你要注意监控的事情，参考<diffusion 项目>中关于脚本监控事件触发」; 2026-12-04, hc_deduction: 「事件触发，我没让你一直去循环读日志啊」「这种机械的无意义的查询工作不应该交给脚本去做吗？」
+  - Incident: 2026-12-02, in one project, subagents launched training runs and stayed alive around them for hours, looking in every few minutes and evaluating early snapshots; the main agent kept several timed looks of its own (issue `docs/issues/20261202-how-we-work-agents-kept-alive-around-long-runs.md`). A look tied to an output of the run, not to a clock, was added in the discussion with the advisor: a run that drifts while it advances fires no end, failure or stall.
 - **Fetch**
   - 「所有在外部服务器上训练的，训练完毕后都要及时取回本机，代码、权重等包括所有内容，因为训练服务器不是我一个人在用，而且硬盘上的文件会被定期清除」
   - 「因为我们主项目都是在这边，就不要有太多的衍生物或者分叉版本，这样的话管起来非常糟糕。训练完毕后，全部内容就取回我们这个项目目录，然后整理归档记录好」
@@ -696,6 +703,8 @@ The block quotes the user only where the words are content of a rule (a question
   - 2026-12-01 (D20261201-9), of the reason the main agent had written after the cap ("since they share the usage quota and the machine") and of the higher cap for small checks: 「因为他们共用用量，和这台机器是什么东西啊？你觉得放进去合适吗？还有小模型也都限制掉吧，都限制默认8个，不然又有一堆条件。」 (「提词器」 as dictated, read as 机器); of the one sentence that was left: 「对啊，这样不就清爽很多了吗？」
   - 2026-12-01 (D20261201-10), of "The main line comes first on quota: parallel work is split into what must be produced now and what runs if quota is left": 「我觉得你后面主线优先用量，然后并行，这种有必要吗？如果有特殊的需求，我会跟你说。如果没有跟你说，那就是默认的。」 It went. Of the sentence before it, which the main agent had proposed to cut in half: 「浏览器操作和小检查用便宜模型；看效果、评估效果的活保持默认。这个我没让你去掉呀，这样不是还行吗？我只是觉得后面那几句……很不舒服」
   - Of looking at a result or judging how well something works: 「那种看效果或者评估效果就不能用 Sonnet 了」
+- **Around a long job, a subagent's work ends at the launch** (D20261208-2)
+  - 2026-12-03, in a project where a subagent had waited for its training run to end: 「之前就很蠢地派了一个subagent 去死等，在subagent中等训练跑完，这样效率更低，我们一定要避免。就是Sub agent 写完代码并部署训练以后，它反而在 subagent 中等待，这种情况我们也要避免，一定要转到mainagent……像这种长时间耗时的等待，你就写成监控脚本，然后反馈到 main agent 中就行了。」
 - **What it is for** (removed from the reference and the block on 2026-12-01, D20261201-6; the words are kept)
   - 「这些占用你大量上下文的就派给个subagent」
   - Of a check the main agent would only wait for: 「其实你可以不用给agent，你自己过一遍都行」
