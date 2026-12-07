@@ -1,7 +1,10 @@
-"""What tests/check_conventions.py needs from how-we-work: its help environment and the runtime cases (the check's
-docstring says what each must show). The skill has no service: its one outside input is the skill's own common.md,
-which every case names through HOW_WE_WORK_COMMON, so the check does not depend on the real one."""
+"""What tests/check_conventions.py needs from how-we-work: its help environment and the runtime cases of its two
+entries (the check's docstring says what each must show). hww.py has no service: its one outside input is the
+skill's own common.md, which every case names through HOW_WE_WORK_COMMON, so the check does not depend on the real
+one. watch.py has none either: its outside input is a spec file, and its cases watch local files only."""
 import contextlib
+import json
+import types
 
 # Every -h runs here: no common.md, so a -h that read it would fail.
 HELP_ENV = {"HOW_WE_WORK_COMMON": "/nonexistent/common.md", "HOW_WE_WORK_CONFIG": "/nonexistent/config.json"}
@@ -42,3 +45,29 @@ writer = "sync writes one block of one file, before it prints its first line: th
 
 def no_service(tmp):
     return {"run": f"HOW_WE_WORK_COMMON={tmp}/no-common.md hww.py sync {tmp}/small/AGENTS.md", "code": "no_common"}
+
+
+@contextlib.contextmanager
+def watch_env(tmp):
+    """A spec of 3 items that all answer, and one of 1500 items for a listing past the pipe buffer."""
+    (tmp / "DONE").write_text("")
+    (tmp / "train.log").write_text("step 1\n")
+    small = [{"name": "done", "appears": "DONE"}, {"name": "log", "stalls": "train.log", "quiet": 600},
+             {"name": "disk", "free": ".", "below": 0.001}]
+    (tmp / "small.json").write_text(json.dumps({"watch": small}))
+    big = [{"name": f"unit {i:04d} of a long campaign, done marker", "appears": f"units/{i:04d}/DONE"}
+           for i in range(1500)]
+    (tmp / "big.json").write_text(json.dumps({"watch": big}))
+    yield {}
+
+
+WATCH = types.SimpleNamespace(
+    env=watch_env,
+    quiet=lambda tmp: {"run": f"watch.py items {tmp}/small.json", "lines": 3},
+    reader=lambda tmp: {"run": f"watch.py items {tmp}/big.json"},
+    writer=("wait records its events and state before it prints its first line, and it exits 1 whenever it prints: "
+            "there is nothing for head to cut"),
+    no_service=lambda tmp: {"run": f"watch.py items {tmp}/no-spec.json", "code": "file_not_found"},
+)
+HWW = types.SimpleNamespace(env=env, quiet=quiet, reader=reader, writer=writer, no_service=no_service)
+CASES = [HWW, WATCH]

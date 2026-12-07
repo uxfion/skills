@@ -8,9 +8,9 @@
 
 One copy for the repo, every skill at once. A skill not yet brought over to the conventions is in NOT_YET and
 skipped: take it off the list when it is. The letters come from the principles' table, not from here.
-  static   each script opens with the uv shebang and is executable in git; the entry's word table names existing
-           scripts and every script has a word; no string in the code names a script file, `uv run` or a removed
-           option
+  static   each script opens with the uv shebang and is executable in git; each entry's word table names existing
+           scripts and every script has a word or is an entry; no string in the code names a script file, `uv run`
+           or a removed option
   help     every word's -h (each subcommand's too), run with no service and no config: exit 0, the usage line under
            the typed name, exit codes and an example; only the table's letters; no option taking several values;
            --collection only where it selects
@@ -24,6 +24,8 @@ What differs from skill to skill comes from the skill's own tests/conventions_fi
   REMOVED, SELECTS  long names dropped in the conversion {name: words still allowed it}; words where --collection
                     selects (both optional)
   env(tmp)          a context manager: starts the fake service, yields the environment the cases run in
+  CASES             a skill with a second entry (how-we-work's watch.py): one object per entry, each holding the
+                    env, quiet, reader, writer and no_service below (optional; without it the fixture is the one)
   quiet(tmp), reader(tmp), writer(tmp), no_service(tmp)
                     each a {"run": a shell line as an agent types it, after the PATH statement}; quiet may add
                     "lines", the stdout line count; writer adds "written", a function true once every item is written,
@@ -86,11 +88,12 @@ def scripts(skill):
     return sorted(p for p in (ROOT / skill / "scripts").glob("*.py"))
 
 
-def entry_of(skill):
-    """The entry: the one script holding the word table (WORDS)."""
+def entries(skill):
+    """The entries: the scripts holding a word table (WORDS). One named for the skill; a tool the skill carries for
+    others to call on their own stands beside it with its own table."""
     found = [p for p in scripts(skill) if re.search(r"^WORDS = \{", p.read_text(encoding="utf-8"), re.M)]
-    assert len(found) == 1, f"{skill}: one entry with a WORDS table, found {[p.name for p in found]}"
-    return found[0]
+    assert found, f"{skill}: no entry with a WORDS table"
+    return found
 
 
 def words_of(entry):
@@ -117,15 +120,19 @@ def shell(skill, line, env):
 
 
 def helps(skill):
-    """{(word, sub or None): the CompletedProcess of `<entry> <word> [sub] -h`}, every subcommand included."""
-    entry, bare = entry_of(skill), fixture(skill).HELP_ENV
-    words = list(words_of(entry))
-    with concurrent.futures.ThreadPoolExecutor(8) as pool:
-        top = dict(zip(words, pool.map(lambda w: run(entry, w, "-h", env=bare), words)))
-        subs = [(w, line.split()[0]) for w, done in top.items() if "\ncommands:\n" in done.stdout
-                for line in done.stdout.split("\ncommands:\n", 1)[1].split("\n\n", 1)[0].splitlines()]
-        deeper = dict(zip(subs, pool.map(lambda ws: run(entry, *ws, "-h", env=bare), subs)))
-    return entry, {**{(w, None): d for w, d in top.items() if (w, None) not in {(s[0], None) for s in subs}}, **deeper}
+    """[(entry, {(word, sub or None): the CompletedProcess of `<entry> <word> [sub] -h`})], every subcommand
+    included, one pair per entry."""
+    bare, out = fixture(skill).HELP_ENV, []
+    for entry in entries(skill):
+        words = list(words_of(entry))
+        with concurrent.futures.ThreadPoolExecutor(8) as pool:
+            top = dict(zip(words, pool.map(lambda w: run(entry, w, "-h", env=bare), words)))
+            subs = [(w, line.split()[0]) for w, done in top.items() if "\ncommands:\n" in done.stdout
+                    for line in done.stdout.split("\ncommands:\n", 1)[1].split("\n\n", 1)[0].splitlines()]
+            deeper = dict(zip(subs, pool.map(lambda ws: run(entry, *ws, "-h", env=bare), subs)))
+        out.append((entry, {**{(w, None): d for w, d in top.items() if (w, None) not in {(s[0], None) for s in subs}},
+                            **deeper}))
+    return out
 
 
 def options(help_text):
@@ -159,20 +166,20 @@ class Static(unittest.TestCase):
 
     def test_word_table_and_scripts_match(self):
         for skill in SKILLS:
-            entry = entry_of(skill)
-            named = {s for s in words_of(entry).values() if s}
-            stems = {p.stem for p in scripts(skill) if p != entry}
+            heads = entries(skill)
+            named = {s for entry in heads for s in words_of(entry).values() if s}
+            stems = {p.stem for p in scripts(skill) if p not in heads}
             self.assertEqual(named - stems, set(), f"{skill}: words naming no script")
             self.assertEqual(stems - named, set(), f"{skill}: scripts without a word")
 
     def test_strings_name_no_script_file_runner_or_removed_option(self):
         import ast
         for skill in SKILLS:
-            names = {p.stem for p in scripts(skill)} - {entry_of(skill).stem}
+            names = {p.stem for p in scripts(skill)} - {p.stem for p in entries(skill)}
             # no other script: nothing to name (an empty alternation would match any x.py)
             files = re.compile(r"\b(" + "|".join(map(re.escape, sorted(names))) + r")\.py\b") if names else None
             removed = getattr(fixture(skill), "REMOVED", {})
-            words = {s: w for w, s in words_of(entry_of(skill)).items() if s}
+            words = {s: w for entry in entries(skill) for w, s in words_of(entry).items() if s}
             for path in scripts(skill) + sorted((ROOT / skill / "scripts").glob("*/*.py")):
                 word = words.get(path.stem)
                 for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
@@ -193,18 +200,19 @@ class Help(unittest.TestCase):
         cls.pages = {skill: helps(skill) for skill in SKILLS}
 
     def test_every_word_has_a_man_page(self):
-        for skill, (entry, pages) in self.pages.items():
-            for (word, sub), done in pages.items():
-                typed = " ".join(x for x in (entry.name, word, sub) if x)
-                with self.subTest(command=typed):
-                    self.assertEqual((done.returncode, done.stderr), (0, ""), "-h needs no service and no config")
-                    self.assertTrue(done.stdout.startswith(f"usage: {typed}"), done.stdout[:80])
-                    self.assertRegex(done.stdout, r"\bExit\b|\bexit\b", "its exit codes")
-                    self.assertRegex(done.stdout, r"Examples?:", "an example or two")
+        for skill, pairs in self.pages.items():
+            for entry, pages in pairs:
+                for (word, sub), done in pages.items():
+                    typed = " ".join(x for x in (entry.name, word, sub) if x)
+                    with self.subTest(command=typed):
+                        self.assertEqual((done.returncode, done.stderr), (0, ""), "-h needs no service and no config")
+                        self.assertTrue(done.stdout.startswith(f"usage: {typed}"), done.stdout[:80])
+                        self.assertRegex(done.stdout, r"\bExit\b|\bexit\b", "its exit codes")
+                        self.assertRegex(done.stdout, r"Examples?:", "an example or two")
 
     def test_options_by_convention(self):
-        for skill, (entry, pages) in self.pages.items():
-            for (word, sub), done in pages.items():
+        for skill, pairs in self.pages.items():
+            for (word, sub), done in ((key, done) for _, pages in pairs for key, done in pages.items()):
                 command = " ".join(x for x in (word, sub) if x)
                 for short, long, several in options(done.stdout):
                     with self.subTest(command=command, option=short or long):
@@ -222,9 +230,9 @@ class Runtime(unittest.TestCase):
     def test_against_the_fake_service(self):
         for skill in SKILLS:
             with self.subTest(skill=skill):   # one skill's broken fixture does not stop the next
-                cases = fixture(skill)
-                with tempfile.TemporaryDirectory() as tmp, cases.env(Path(tmp)) as env:
-                    self.check(skill, cases, Path(tmp), env)
+                for cases in getattr(fixture(skill), "CASES", [fixture(skill)]):
+                    with tempfile.TemporaryDirectory() as tmp, cases.env(Path(tmp)) as env:
+                        self.check(skill, cases, Path(tmp), env)
 
     def check(self, skill, cases, tmp, env):
         with self.subTest(skill=skill, case="every thing done: stderr empty"):

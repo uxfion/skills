@@ -1,0 +1,353 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = []
+# ///
+"""End-to-end tests of watch.py: each case writes a spec, runs the command as an agent would, and reads what it
+printed and recorded. A host is reached through a stand-in `ssh` first on PATH, which runs the remote program in a
+local shell; a host named in the file $FAKE_SSH_DOWN fails as an unreachable one does. Times are short and real.
+
+  uv run how-we-work/tests/test_watch.py
+"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+from pathlib import Path
+
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "watch.py"
+FAKE_SSH = """#!/bin/sh
+# a stand-in ssh: skips its options, fails for a host listed in $FAKE_SSH_DOWN, runs the rest here
+while [ $# -gt 0 ]; do case "$1" in -o) shift 2;; -*) shift;; *) break;; esac; done
+host=$1; shift
+if [ -n "$FAKE_SSH_DOWN" ] && grep -qx "$host" "$FAKE_SSH_DOWN" 2>/dev/null; then
+  echo "ssh: connect to host $host port 22: No route to host" >&2; exit 255
+fi
+case "$*" in tail*) [ -e "$FAKE_SSH_SLOW_TAIL" ] && sleep 5;; esac
+if [ -e "$FAKE_SSH_CUT" ]; then sh -c "$*" | head -n 1; exit 0; fi
+exec sh -c "$*"
+"""
+
+
+class Case(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        bin_ = self.tmp / "bin"
+        bin_.mkdir()
+        (bin_ / "ssh").write_text(FAKE_SSH)
+        (bin_ / "ssh").chmod(0o755)
+        self.down = self.tmp / "down"
+        self.slow, self.cut = self.tmp / "slow-tail", self.tmp / "cut"
+        self.env = {**os.environ, "PATH": f"{bin_}:{os.environ['PATH']}", "FAKE_SSH_DOWN": str(self.down),
+                    "FAKE_SSH_SLOW_TAIL": str(self.slow), "FAKE_SSH_CUT": str(self.cut)}
+        self.procs = []
+
+    def tearDown(self):
+        for p in self.procs:
+            if p.poll() is None:
+                p.kill()
+                p.wait()
+            for pipe in (p.stdout, p.stderr):
+                if pipe:
+                    pipe.close()
+
+    def spec(self, items, name="watch.json", **top):
+        path = self.tmp / name
+        path.write_text(json.dumps({"interval": 0.1, **top, "watch": items}))
+        return path
+
+    def run_watch(self, *args, timeout=10):
+        return subprocess.run([sys.executable, str(SCRIPT), *map(str, args)], capture_output=True, text=True,
+                              env=self.env, timeout=timeout)
+
+    def wait(self, *specs, timeout=10):
+        """watch.py wait: (exit status, events printed), or (None, []) when it was still waiting at the timeout."""
+        try:
+            done = self.run_watch("wait", *specs, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            return None, []
+        return done.returncode, [json.loads(line) for line in done.stdout.splitlines()]
+
+    def background(self, *specs):
+        p = subprocess.Popen([sys.executable, str(SCRIPT), "wait", *map(str, specs)], stdout=subprocess.PIPE,
+                             stderr=subprocess.PIPE, text=True, env=self.env)
+        self.procs.append(p)
+        return p
+
+    def sleeper(self):
+        p = subprocess.Popen(["sleep", "60"])
+        self.procs.append(p)
+        return p
+
+
+class Appears(Case):
+    def test_a_marker_there_before_the_first_wait_is_reported(self):
+        (self.tmp / "DONE").write_text("all 3 units\n")
+        status, events = self.wait(self.spec([{"name": "done", "appears": "DONE"}]))
+        self.assertEqual(status, 1)
+        self.assertEqual([(e["code"], e["name"], e["count"]) for e in events], [("appeared", "done", 1)])
+        self.assertEqual(events[0]["tail"], ["all 3 units"])
+
+    def test_reported_once_and_again_when_written_anew(self):
+        spec = self.spec([{"name": "failed", "appears": "FAILED"}])
+        (self.tmp / "FAILED").write_text("step 2\n")
+        self.assertEqual(self.wait(spec)[0], 1)
+        self.assertEqual(self.wait(spec, timeout=1.5), (None, []), "the same file is not reported twice")
+        os.utime(self.tmp / "FAILED", (time.time() + 5, time.time() + 5))
+        status, events = self.wait(spec)
+        self.assertEqual((status, events[0]["code"]), (1, "appeared"), "written again after a repair")
+
+    def test_many_files_make_one_record_with_a_count(self):
+        (self.tmp / "errors").mkdir()
+        for i in range(40):
+            (self.tmp / "errors" / f"e{i}.txt").write_text("x\n")
+        status, events = self.wait(self.spec([{"name": "errors", "appears": "errors/*"}]))
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["count"], 40)
+        self.assertLessEqual(len(events[0]["paths"]), 5)
+        self.assertNotIn("tail", events[0])
+
+
+class Stalls(Case):
+    def test_silent_while_the_files_change_then_reported_with_the_newest_tail(self):
+        log = self.tmp / "train.log"
+        log.write_text("step 0\n")
+        p = self.background(self.spec([{"name": "train", "stalls": ["*.log"], "quiet": 0.8}]))
+        for i in range(1, 12):   # 2.2 s of progress, well past the quiet time
+            time.sleep(0.2)
+            with log.open("a") as fh:
+                fh.write(f"step {i}\n")
+        self.assertIsNone(p.poll(), "a job that advances is never a stall")
+        out, _ = p.communicate(timeout=5)
+        event = json.loads(out.splitlines()[0])
+        self.assertEqual((p.returncode, event["code"]), (1, "stalled"))
+        self.assertEqual(event["tail"][-1], "step 11")
+
+    def test_a_new_wait_keeps_the_stall_clock(self):
+        (self.tmp / "train.log").write_text("step 0\n")
+        spec = self.spec([{"name": "train", "stalls": "train.log", "quiet": 2.0}])
+        self.assertEqual(self.wait(spec, timeout=1.4), (None, []))
+        start = time.time()
+        status, events = self.wait(spec, timeout=5)
+        self.assertEqual((status, events[0]["code"]), (1, "stalled"))
+        self.assertLess(time.time() - start, 1.5, "the clock went on from the first wait, not from zero")
+
+
+class Exits(Case):
+    def test_a_dead_process_is_reported(self):
+        p = self.sleeper()
+        pidfile = self.tmp / "job.pid"
+        pidfile.write_text(f"{p.pid}\n")
+        w = self.background(self.spec([{"name": "job", "exits": "job.pid"}]))
+        time.sleep(0.5)
+        self.assertIsNone(w.poll())
+        p.kill()
+        p.wait()
+        out, _ = w.communicate(timeout=5)
+        self.assertEqual(json.loads(out.splitlines()[0])["code"], "exited")
+
+    def test_one_failure_wakes_once(self):
+        """A unit writes FAILED and its process ends: only the marker is reported, not the exit nor a stall."""
+        p = self.sleeper()
+        (self.tmp / "unit.log").write_text("step 1\n")
+        until = ["DONE", "FAILED"]
+        spec = self.spec([{"name": "failed", "appears": "FAILED"},
+                          {"name": "driver", "exits": p.pid, "until": until},
+                          {"name": "progress", "stalls": "unit.log", "quiet": 0.3, "until": until}])
+        (self.tmp / "FAILED").write_text("step 2: CUDA out of memory\n")
+        p.kill()
+        p.wait()
+        status, events = self.wait(spec)
+        self.assertEqual([e["code"] for e in events], ["appeared"])
+        self.assertEqual(self.wait(spec, timeout=1.5), (None, []))
+
+    def test_a_clean_finish_is_not_an_exit(self):
+        p = self.sleeper()
+        spec = self.spec([{"name": "driver", "exits": p.pid, "until": "DONE"}])
+        (self.tmp / "DONE").write_text("")
+        p.kill()
+        p.wait()
+        self.assertEqual(self.wait(spec, timeout=1.5), (None, []))
+
+
+class Grows(Case):
+    def test_only_lines_added_after_the_first_look(self):
+        ledger = self.tmp / "stops.jsonl"
+        ledger.write_text('{"card": 1}\n{"card": 2}\n')
+        p = self.background(self.spec([{"name": "stops", "grows": "stops.jsonl"}]))
+        time.sleep(0.6)
+        self.assertIsNone(p.poll(), "the lines it found are not news")
+        with ledger.open("a") as fh:
+            fh.write('{"card": 3}\n')
+        out, _ = p.communicate(timeout=5)
+        event = json.loads(out.splitlines()[0])
+        self.assertEqual((event["code"], event["count"], event["tail"]), ("grew", 1, ['{"card": 3}']))
+
+
+class Check(Case):
+    def test_exit_0_fires_1_is_quiet_other_is_broken_every_time(self):
+        spec = self.spec([{"name": "enough", "check": "[ -e flag ]"}])
+        self.assertEqual(self.wait(spec, timeout=1.2), (None, []))
+        (self.tmp / "flag").write_text("")
+        self.assertEqual(self.wait(spec)[1][0]["code"], "fired")
+        self.assertEqual(self.wait(spec, timeout=1.2), (None, []), "still true: not news")
+        broken = self.spec([{"name": "typo", "check": "echo oops >&2; exit 3"}], name="broken.json")
+        for _ in range(2):   # what the watcher cannot see is said on every wait
+            status, events = self.wait(broken)
+            self.assertEqual((events[0]["code"], events[0]["tail"]), ("broken", ["oops"]))
+
+    def test_a_hung_check_is_broken_not_a_hung_round(self):
+        status, events = self.wait(self.spec([{"name": "hang", "check": "sleep 30"}], timeout=0.5), timeout=10)
+        self.assertEqual(events[0]["code"], "broken")
+
+
+class Free(Case):
+    def test_under_the_floor_and_a_missing_path(self):
+        status, events = self.wait(self.spec([{"name": "disk", "free": ".", "below": 10**9},
+                                              {"name": "gone", "free": "/no/such/path", "below": 1}]))
+        self.assertEqual(sorted(e["code"] for e in events), ["broken", "low_space"])
+
+
+class Remote(Case):
+    def test_items_on_a_host_one_ssh_globs_expanded_there(self):
+        root = self.tmp / "remote root"   # a space: the literal parts are quoted, the globs expand
+        (root / "logs").mkdir(parents=True)
+        (root / "logs" / "a.log").write_text("epoch 1\n")
+        p = self.sleeper()
+        (root / "run.pid").write_text(f"{p.pid} extra\n")
+        spec = self.spec([{"name": "done", "host": "h1", "appears": f"{root}/DONE*"},
+                          {"name": "driver", "host": "h1", "exits": f"{root}/run.pid", "until": f"{root}/DONE*"},
+                          {"name": "logs", "host": "h1", "stalls": f"{root}/logs/*.log", "quiet": 30},
+                          {"name": "disk", "host": "h1", "free": str(root), "below": 0.001}])
+        done = self.run_watch("items", spec)
+        lines = {x["name"]: x for x in map(json.loads, done.stdout.splitlines())}
+        self.assertEqual(done.returncode, 0, done.stdout)
+        self.assertEqual((lines["driver"]["pid"], lines["driver"]["alive"]), (p.pid, True))
+        self.assertEqual(lines["logs"]["sig"][0], 1)
+        (root / "DONE_ALL").write_text("3 of 3\n")
+        p.kill()
+        p.wait()
+        status, events = self.wait(spec)
+        self.assertEqual([(e["code"], e["host"]) for e in events], [("appeared", "h1")])
+        self.assertEqual(events[0]["tail"], ["3 of 3"])
+
+    def test_a_check_that_reads_stdin_leaves_the_probe_whole_and_grows_on_a_host(self):
+        root = self.tmp / "r"
+        root.mkdir()
+        (root / "stops.jsonl").write_text('{"card": 1}\n')
+        spec = self.spec([{"name": "card taken", "host": "h1", "check": f"cat >/dev/null; [ -e {root}/taken ]"},
+                          {"name": "stops", "host": "h1", "grows": f"{root}/stops.jsonl"},
+                          {"name": "done", "host": "h1", "appears": f"{root}/DONE"}]
+                         # a probe longer than a shell's read buffer: what follows the check is still unread
+                         + [{"name": f"unit {i}", "host": "h1", "appears": f"{root}/units/{i}/DONE"} for i in range(150)])
+        p = self.background(spec)
+        time.sleep(0.6)
+        self.assertIsNone(p.poll(), p.stderr.read() if p.poll() is not None else "")
+        (root / "taken").write_text("")
+        with (root / "stops.jsonl").open("a") as fh:
+            fh.write('{"card": 2}\n')
+        (root / "DONE").write_text("")
+        out, _ = p.communicate(timeout=5)
+        codes = sorted(json.loads(x)["code"] for x in out.splitlines())
+        self.assertEqual(codes, ["appeared", "fired", "grew"], "every item after the check was still probed")
+
+    def test_a_reply_cut_short_is_a_failed_round_not_nothing_yet(self):
+        root = self.tmp / "r"
+        root.mkdir()
+        (root / "DONE").write_text("")
+        spec = self.spec([{"name": "a", "host": "h3", "free": str(root), "below": 0.001},
+                          {"name": "done", "host": "h3", "appears": f"{root}/DONE"}], interval=0.2)
+        self.cut.write_text("")
+        status, events = self.wait(spec)
+        self.assertEqual([e["code"] for e in events], ["unreachable"])
+        self.cut.unlink()
+        status, events = self.wait(spec)
+        self.assertEqual([e["code"] for e in events], ["appeared"], "the marker was not lost to the cut rounds")
+
+    def test_a_wait_killed_while_reading_a_tail_loses_no_event(self):
+        root = self.tmp / "r"
+        root.mkdir()
+        spec = self.spec([{"name": "failed", "host": "h1", "appears": f"{root}/FAILED"}])
+        self.slow.write_text("")
+        p = self.background(spec)
+        time.sleep(0.4)
+        (root / "FAILED").write_text("step 2\n")
+        time.sleep(1.0)   # the event is found; its tail is being read
+        p.kill()
+        p.wait()
+        self.slow.unlink()
+        status, events = self.wait(spec)
+        self.assertEqual([(e["code"], e["tail"]) for e in events], [("appeared", ["step 2"])])
+
+    def test_one_blip_is_quiet_three_rounds_down_is_unreachable(self):
+        spec = self.spec([{"name": "done", "host": "h2", "appears": "/nonexistent/DONE"}], interval=0.3)
+        p = self.background(spec)
+        self.down.write_text("h2\n")
+        time.sleep(0.35)
+        self.down.write_text("")
+        time.sleep(1.2)
+        self.assertIsNone(p.poll(), "one failed round is not a host down")
+        self.down.write_text("h2\n")
+        out, _ = p.communicate(timeout=5)
+        event = json.loads(out.splitlines()[0])
+        self.assertEqual((event["code"], event["name"]), ("unreachable", "h2"))
+        done = self.run_watch("items", spec)
+        self.assertEqual((done.returncode, json.loads(done.stdout)["code"]), (1, "not_answering"))
+
+
+class Records(Case):
+    def test_every_event_is_in_the_events_file_and_a_second_wait_is_refused(self):
+        spec = self.spec([{"name": "done", "appears": "DONE"}])
+        p = self.background(spec)
+        time.sleep(0.4)
+        held = self.run_watch("wait", spec)
+        self.assertEqual((held.returncode, json.loads(held.stderr.splitlines()[-1])["code"]), (2, "held"))
+        (self.tmp / "DONE").write_text("")
+        out, err = p.communicate(timeout=5)
+        printed = [json.loads(x) for x in out.splitlines()]
+        recorded = [json.loads(x) for x in (self.tmp / "watch.events.jsonl").read_text().splitlines()]
+        self.assertEqual(printed, recorded)
+        self.assertEqual(json.loads(err.splitlines()[-1]), {"summary": {"appeared": 1}})
+
+    def test_several_specs_one_wait(self):
+        a = self.spec([{"name": "a", "appears": "A"}], name="a.json")
+        b = self.spec([{"name": "b", "appears": "B"}], name="b.json", interval=5)
+        (self.tmp / "B").write_text("")
+        status, events = self.wait(a, b)
+        self.assertEqual([(e["spec"].endswith("b.json"), e["name"]) for e in events], [(True, "b")])
+        self.assertTrue((self.tmp / "b.events.jsonl").read_text())
+        self.assertFalse((self.tmp / "a.events.jsonl").read_text())
+
+
+class Items(Case):
+    def test_what_would_never_report_does_not_answer(self):
+        p = self.sleeper()
+        spec = self.spec([{"name": "alive", "exits": p.pid},
+                          {"name": "nopid", "exits": "missing.pid"},
+                          {"name": "nologs", "stalls": "logs/*.log", "quiet": 60},
+                          {"name": "notyet", "appears": "DONE"},
+                          {"name": "finished", "exits": "missing.pid", "until": "here"}])
+        (self.tmp / "here").write_text("")
+        done = self.run_watch("items", spec)
+        codes = {x["name"]: x["code"] for x in map(json.loads, done.stdout.splitlines())}
+        self.assertEqual(codes, {"alive": "ok", "nopid": "not_answering", "nologs": "not_answering",
+                                 "notyet": "ok", "finished": "ok"})
+        self.assertEqual(done.returncode, 1)
+        self.assertEqual(json.loads(done.stderr.splitlines()[-1]), {"summary": {"not_answering": 2}})
+
+    def test_a_spec_out_of_form_is_exit_2(self):
+        for items, word in (([{"name": "x", "stalls": "a.log"}], "quiet"),
+                            ([{"name": "x", "appears": "A", "stall_seconds": 3}], "unknown"),
+                            ([{"name": "x", "appears": "A"}, {"name": "x", "grows": "B"}], "two items")):
+            done = self.run_watch("items", self.spec(items))
+            last = json.loads(done.stderr.splitlines()[-1])
+            self.assertEqual((done.returncode, last["code"]), (2, "bad_spec"))
+            self.assertIn(word, last["detail"])
+        done = self.run_watch("wait", self.tmp / "nothing.json")
+        self.assertEqual(json.loads(done.stderr.splitlines()[-1])["code"], "file_not_found")
+
+
+if __name__ == "__main__":
+    unittest.main()
