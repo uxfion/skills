@@ -125,6 +125,14 @@ class Stalls(Case):
         self.assertEqual((p.returncode, event["code"]), (1, "stalled"))
         self.assertEqual(event["tail"][-1], "step 11")
 
+    def test_still_stalled_is_reported_again_after_each_quiet_time(self):
+        (self.tmp / "train.log").write_text("step 0\n")
+        spec = self.spec([{"name": "train", "stalls": "train.log", "quiet": 0.6}])
+        self.assertEqual(self.wait(spec)[1][0]["code"], "stalled")
+        start = time.time()
+        self.assertEqual(self.wait(spec)[1][0]["code"], "stalled")
+        self.assertGreater(time.time() - start, 0.4, "a whole quiet time again, not at once")
+
     def test_a_new_wait_keeps_the_stall_clock(self):
         (self.tmp / "train.log").write_text("step 0\n")
         spec = self.spec([{"name": "train", "stalls": "train.log", "quiet": 2.0}])
@@ -173,10 +181,16 @@ class Exits(Case):
 
 
 class Grows(Case):
-    def test_only_lines_added_after_the_first_look(self):
+    def test_lines_written_before_the_first_wait_count(self):
+        """A subagent launches, the main agent arms minutes later: what the ledger got meanwhile is not lost."""
+        (self.tmp / "stops.jsonl").write_text('{"card": 1}\n')
+        status, events = self.wait(self.spec([{"name": "stops", "grows": "stops.jsonl"}]))
+        self.assertEqual([(e["code"], e["count"]) for e in events], [("grew", 1)])
+
+    def test_after_skips_old_history(self):
         ledger = self.tmp / "stops.jsonl"
         ledger.write_text('{"card": 1}\n{"card": 2}\n')
-        p = self.background(self.spec([{"name": "stops", "grows": "stops.jsonl"}]))
+        p = self.background(self.spec([{"name": "stops", "grows": "stops.jsonl", "after": 2}]))
         time.sleep(0.6)
         self.assertIsNone(p.poll(), "the lines it found are not news")
         with ledger.open("a") as fh:
@@ -197,6 +211,27 @@ class Check(Case):
         for _ in range(2):   # what the watcher cannot see is said on every wait
             status, events = self.wait(broken)
             self.assertEqual((events[0]["code"], events[0]["tail"]), ("broken", ["oops"]))
+
+    def test_a_counter_reports_each_new_step_through_a_program_beside_the_spec(self):
+        """Every 3 receipts, as an adapter the agent writes: it looks once, prints what it found, keeps no state."""
+        (self.tmp / "receipts").mkdir()
+        (self.tmp / "every3.sh").write_text('n=$(ls receipts | wc -l); s=$((n / 3 * 3)); [ "$s" -gt 0 ] && echo "$s receipts"\n')
+        spec = self.spec([{"name": "every 3", "check": "sh every3.sh"}])
+        for i in range(3):
+            (self.tmp / "receipts" / f"{i}.json").write_text("{}")
+        self.assertEqual(self.wait(spec)[1][0]["tail"], ["3 receipts"])
+        (self.tmp / "receipts" / "3.json").write_text("{}")
+        self.assertEqual(self.wait(spec, timeout=1.2), (None, []), "4 is the same step as 3")
+        for i in (4, 5):
+            (self.tmp / "receipts" / f"{i}.json").write_text("{}")
+        self.assertEqual(self.wait(spec)[1][0]["tail"], ["6 receipts"])
+
+    def test_a_deadline(self):
+        spec = self.spec([{"name": "deadline", "check": f'[ $(date +%s) -ge {int(time.time()) + 2} ] && echo "past the deadline"'}])
+        start = time.time()
+        status, events = self.wait(spec)
+        self.assertEqual(events[0]["tail"], ["past the deadline"])
+        self.assertGreater(time.time() - start, 0.5)
 
     def test_a_hung_check_is_broken_not_a_hung_round(self):
         status, events = self.wait(self.spec([{"name": "hang", "check": "sleep 30"}], timeout=0.5), timeout=10)
@@ -238,7 +273,7 @@ class Remote(Case):
         root.mkdir()
         (root / "stops.jsonl").write_text('{"card": 1}\n')
         spec = self.spec([{"name": "card taken", "host": "h1", "check": f"cat >/dev/null; [ -e {root}/taken ]"},
-                          {"name": "stops", "host": "h1", "grows": f"{root}/stops.jsonl"},
+                          {"name": "stops", "host": "h1", "grows": f"{root}/stops.jsonl", "after": 1},
                           {"name": "done", "host": "h1", "appears": f"{root}/DONE"}]
                          # a probe longer than a shell's read buffer: what follows the check is still unread
                          + [{"name": f"unit {i}", "host": "h1", "appears": f"{root}/units/{i}/DONE"} for i in range(150)])
@@ -252,6 +287,25 @@ class Remote(Case):
         out, _ = p.communicate(timeout=5)
         codes = sorted(json.loads(x)["code"] for x in out.splitlines())
         self.assertEqual(codes, ["appeared", "fired", "grew"], "every item after the check was still probed")
+
+    def test_a_card_taken_names_whose_pids_and_a_check_says_the_same_here_and_there(self):
+        root = self.tmp / "r"
+        root.mkdir()
+        (root / "mine.pids").write_text("100\n")
+        (root / "card0.pids").write_text("100\n")
+        taken = f"cd {root} && p=$(grep -v -x -f mine.pids card0.pids) && echo \"$p\"; echo checked >&2; [ -n \"$p\" ]"
+        spec = self.spec([{"name": "card 0 taken", "host": "h1", "check": taken}])
+        p = self.background(spec)
+        time.sleep(0.5)
+        self.assertIsNone(p.poll())
+        (root / "card0.pids").write_text("100\n4711\n4712\n")
+        out, _ = p.communicate(timeout=5)
+        event = json.loads(out.splitlines()[0])
+        self.assertEqual((event["code"], event["tail"]), ("fired", ["4711", "4712"]))
+        here = self.spec([{"name": "card 0 taken", "check": taken}], name="here.json")
+        self.assertEqual(self.wait(here)[1][0]["tail"], event["tail"], "the same lines on both sides")
+        (root / "card0.pids").write_text("100\n4711\n4712\n4800\n")
+        self.assertEqual(self.wait(spec)[1][0]["tail"], ["4711", "4712", "4800"], "a new pid is a new finding")
 
     def test_a_reply_cut_short_is_a_failed_round_not_nothing_yet(self):
         root = self.tmp / "r"

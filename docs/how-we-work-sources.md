@@ -41,6 +41,7 @@ The block quotes the user only where the words are content of a rule (a question
   - 2026-12-03, same project: 「Sub agent不应该是执行一些长时间等待的任务，特别像训练那种。只要耗时变长，就一定要变成脚本监控，然后事件触发。」; the rest of that day's and the next day's words are under training-servers, *Watching*.
   - 2026-12-08, in this repository, on the brief for this change: 「我记得这个我当时讲得很清楚，当时给的指令很清楚，具体怎么做也很清楚。你这个应该能自己和advisor去判断优化，然后做好。去做吧」
   - The script named in the sentence (D20261208-3), 2026-12-08: 「另外，我有一个问题啊，就是脚本要不要写一个通用的」「按照我们的设计原则，这个东西应该是要存一个脚本的，因为很多场景会用到。但是要注意一点，就是要足够通用。」「另外一点仅作通用的部分，不通用的部分让agent自己来」; where it lives: 「我是让你放在 HWW 下的，但是是放在 HWW 的 script 下面，不是用 HWW.py」.
+  - How custom monitoring connects (D20261208-4), 2026-12-08: 「如果Agent客制化的话，是否对接得比较完善优雅？有很多时候还是挺客制化的一些东西」; then 「一开始我在其他项目中也经常说的脚本监控、事件触发。确定的事情就用脚本做，不确定的事情让 Agent 或者让 Agent 自己写对接的程序。」
 
 - **Before you hand work over, check it once more** (in *Look, understand, then trust*; D20261201-21; the survey is in the issue `docs/issues/archive/20261130-how-we-work-experiment-conclusions-overstated-fixed.md`)
   - Incident: across the projects, nineteen conclusions were reported stronger than their evidence; none had been checked again before it went out, and in one session a single review caught seven such places in seven minutes.

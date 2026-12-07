@@ -24,31 +24,44 @@ on return (exit 1, which a harness may label as failed), read each record, in wh
 act, and wait again over the specs of the jobs still running (a finished job's spec is
 left out: nothing else ends a wait). After a restart or a compaction, read each X.events.jsonl first.
 
-A spec is a JSON file beside the job it watches: {"interval": 60, "timeout": 60, "watch": [ITEM, ...]}. Each item has
-a "name" (unique in its spec), an optional "host" (an SSH alias; none means this machine) and one of the keys below.
-A local path that is not absolute is relative to the spec's directory; a path on a host is as that host's shell sees
-it. Paths may hold the globs *, ? and [...].
+A spec is a JSON file in the project, in the directory of the job it watches (also when the job runs on a host):
+{"interval": 60, "timeout": 60, "watch": [ITEM, ...]}. Each item has a "name" (unique in its spec), an optional
+"host" (an SSH alias; none means this machine) and one of the keys below; its paths, its until and its check are on
+that host. A local path that is not absolute is relative to the spec's directory; on a host, write paths absolute.
+Paths may hold the globs *, ? and [...].
 
   "appears": PATH          each new file that matches (a DONE or FAILED marker, an errors/ folder, an output the
-                           plan names for a look, a worker's result file); a file written again counts as new
-  "grows": PATH            new lines in an append-only file; the lines it had when first watched do not count
+                           plan names for a look, a worker's result file); a file already there at the first wait,
+                           and a file written again, count as new
+  "grows": PATH, "after": N
+                           new lines in an append-only file, past its first N (default 0: every line counts, those
+                           written before the first wait included; give N for a ledger with old history)
   "stalls": PATH | [PATH, ...], "quiet": SECONDS
-                           the matching files' sizes and times unchanged for SECONDS; any change starts the count
-                           again
-  "exits": PID | PIDFILE   the process is gone
+                           the matching files unchanged for SECONDS (a file added, grown or touched is a change,
+                           read over all of them each round); a change starts the count again, and so does a
+                           report: a job that stays still is reported after each SECONDS
+  "exits": PID | PIDFILE   the process is gone (a pid file is read again each round)
   "free": PATH, "below": GIB
                            free space on PATH's disk under GIB
-  "check": COMMAND         a shell command (run on "host", or locally in the spec's directory): exit 0 is an event,
-                           1 is quiet, any other status or a timeout means the check itself is broken
+  "check": COMMAND         a shell command (run by sh on "host" in the login's home directory, or here in the
+                           spec's directory): exit 0 with stdout other than the stdout last reported is an event,
+                           its last 20 lines the event's tail (stderr is shown only when the check is broken), so a
+                           check that prints what it found (the hundreds of a count, the pid on a card) reports
+                           each new finding; 1 is quiet; any other status or a timeout means the check is broken
+
+A condition longer than a line, or one only this job has, goes into a small program beside the spec that "check"
+calls: it looks once, prints what it found, exits 0 or 1, and keeps no state of its own (the watcher remembers what it
+reported). On a host the program has to be there; one that needs both sides runs here and calls ssh itself. A
+program that must run all the time is a driver of the job: detached, with a pid file, and watched by an "exits" item.
 
 Any item may carry "until": PATH | [PATH, ...]: once one of them exists the item is silent (a finished job's log
 stops and its process exits). "interval" (seconds, default 60) is the time between rounds; with several specs one
 round covers them all at the smallest interval. "timeout" (seconds, default 60) bounds each check and each ssh round
 (a round is given it once more for each check it runs); a timeout counts as a failure.
 
-An event about the job is reported once: a new file (by path and time), new lines, a stall (again only after a
-change and a new stall), a pid gone (again for another pid), space falling under the floor (again after it rose),
-a check turning to 0 (again after it was 1). What the watcher cannot see is reported on every wait until it can:
+An event about the job is reported once: a new file (by path and time), new lines, a stall (again after each further
+quiet time), a pid gone (again for another pid), space falling under the floor (again after it rose), a check that
+exits 0 with new output (again, with the same output, after it was 1). What the watcher cannot see is reported on every wait until it can:
 a host that failed three rounds in a row (unreachable), a check that is broken, a path that does not exist (broken).
 Beside each spec X.json: X.events.jsonl, every event appended before it is printed, and X.state.json, what was
 reported and when each stalls item last changed, so that a new wait goes on where the last one stopped.
@@ -84,7 +97,8 @@ WORDS = {
 }
 OK, ACT, CANNOT = 0, 1, 2
 KINDS = ("appears", "grows", "stalls", "exits", "free", "check")
-KEYS = {"name", "host", "until", "quiet", "below", *KINDS}
+KEYS = {"name", "host", "until", "quiet", "below", "after", *KINDS}
+CHECK_LINES = 20   # the output of a check kept: what identifies its finding, and the event's tail
 FAILS_BEFORE_UNREACHABLE = 3
 END = "END-OF-PROBE"   # the probe's last line: a reply without it was cut short, and counts as a failed round
 TAIL_LINES, TAIL_BYTES, PATHS_SHOWN = 20, 4096, 5
@@ -221,8 +235,10 @@ class Spec:
                 self.bad(f"{name}: exits takes a pid or a pid file")
         elif not isinstance(value, str) or not value:
             self.bad(f"{name}: {kind} takes one {'command' if kind == 'check' else 'path'}")
-        if "quiet" in item and kind != "stalls" or "below" in item and kind != "free":
-            self.bad(f"{name}: quiet goes with stalls, below with free")
+        if "quiet" in item and kind != "stalls" or "below" in item and kind != "free" or "after" in item and kind != "grows":
+            self.bad(f"{name}: quiet goes with stalls, below with free, after with grows")
+        if "after" in item and (isinstance(item["after"], bool) or not isinstance(item["after"], int) or item["after"] < 0):
+            self.bad(f"{name}: after is a number of lines")
         if "until" in item and not texts(item["until"]):
             self.bad(f"{name}: until takes a path or a list of paths")
         if "host" in item and (not isinstance(item["host"], str) or not item["host"]):
@@ -268,9 +284,10 @@ def facts_local(spec, item):
         try:
             done = subprocess.run(["sh", "-c", value], cwd=spec.dir, stdin=subprocess.DEVNULL, capture_output=True,
                                   text=True, timeout=spec.timeout)
-            out["status"], out["err"] = done.returncode, done.stderr.strip().splitlines()[-3:]
+            out["status"] = done.returncode
+            out["out"], out["err"] = done.stdout.splitlines()[-CHECK_LINES:], done.stderr.splitlines()[-3:]
         except subprocess.TimeoutExpired:
-            out["status"], out["err"] = "timeout", []
+            out["status"], out["out"], out["err"] = "timeout", [], []
     out["until"] = any(glob.glob(spec.local(u)) for u in listed(item.get("until", [])))
     return out
 
@@ -334,8 +351,13 @@ def probe_script(items):
             lines.append(f'k=$(df -Pk {q} 2>/dev/null | awk "NR==2 {{print \\$4}}"); printf "F\\t{i}\\t%s\\n" "${{k:--}}"')
         elif kind == "check":
             seconds = max(1, math.ceil(item.get("_timeout", 60)))
-            lines.append(f'e=$(timeout {seconds} sh -c {shlex.quote(value)} </dev/null 2>&1 >/dev/null); r=$?; '
-                         f'printf "C\\t{i}\\t%s\\t%s\\n" "$r" "$(printf %s "$e" | tail -n 3 | tr "\\t\\n" "  ")"')
+            # stdout into o, stderr into e, without a file on the host: fd 3 is the probe's output, fd 4 e's pipe
+            run = f"timeout {seconds} sh -c {shlex.quote(value)} </dev/null 2>&4 4>&-"
+            each = "while IFS= read -r l; do printf '%s\\t" + str(i) + "\\t%s\\n' {k} \"$l\"; done"
+            lines.append("{ e=$( { o=$(" + run + "); r=$?; "
+                         f"[ -n \"$o\" ] && printf '%s\\n' \"$o\" | tail -n {CHECK_LINES} | " + each.format(k="O") + "; "
+                         f"printf 'C\\t{i}\\t%s\\n' \"$r\"; }} 4>&1 >&3 3>&- ); "
+                         "[ -n \"$e\" ] && printf '%s\\n' \"$e\" | tail -n 3 | " + each.format(k="E") + "; } 3>&1")
         if item.get("until"):
             globs = " ".join(remote_glob(u) for u in listed(item["until"]))
             lines.append(f'u=0; for f in {globs}; do [ -e "$f" ] && u=1; done; printf "U\\t{i}\\t%s\\n" "$u"')
@@ -360,8 +382,10 @@ def facts_remote(host, items, timeout):
     for i, (_, item) in enumerate(items):
         if item["kind"] == "appears":
             out[i]["files"] = []
+        elif item["kind"] == "check":
+            out[i].update(out=[], err=[])
     for line in done.stdout.splitlines():
-        f = line.split("\t")
+        f = line.split("\t", 2) if line[:2] in ("O\t", "E\t") else line.split("\t")
         if len(f) < 3 or not f[1].isdigit() or int(f[1]) >= len(items):
             continue
         i, d = int(f[1]), out[int(f[1])]
@@ -380,7 +404,8 @@ def facts_remote(host, items, timeout):
         elif f[0] == "C":
             status = int(f[2]) if f[2].isdigit() else -1
             d["status"] = "timeout" if status == 124 else status
-            d["err"] = [f[3]] if len(f) >= 4 and f[3].strip() else []
+        elif f[0] in ("O", "E"):
+            d.setdefault("out" if f[0] == "O" else "err", []).append(f[2])
         elif f[0] == "U":
             d["until"] = f[2] == "1"
     return out, None
@@ -460,8 +485,8 @@ def judge(spec, item, f, st, t):
     if kind == "grows":
         if f["lines"] is None:
             return {"code": "broken", **base, "detail": f"no file {item['value']}"} if not f["until"] else None
-        before, st["lines"] = st.get("lines"), f["lines"]
-        if f["until"] or before is None or f["lines"] <= before:
+        before, st["lines"] = st.get("lines", item.get("after", 0)), f["lines"]
+        if f["until"] or f["lines"] <= before:
             return None
         return {"code": "grew", **base, "count": f["lines"] - before, "path": item["value"],
                 "_tail": item["value"], "_last": min(f["lines"] - before, TAIL_LINES)}
@@ -470,12 +495,12 @@ def judge(spec, item, f, st, t):
             st.clear()
             return None
         if st.get("sig") != f["sig"]:
-            st.update(sig=f["sig"], since=t, fired=False)
+            st.update(sig=f["sig"], since=t)
             return None
         quiet = t - st.get("since", t)
-        if quiet < item["quiet"] or st.get("fired"):
+        if quiet < item["quiet"]:
             return None
-        st["fired"] = True
+        st["since"] = t   # the count starts again at the report
         detail = f"no change for {quiet / 60:.0f} min" + ("" if f["sig"][0] else "; no file matches")
         return {"code": "stalled", **base, "detail": detail, "path": f["newest"], "_tail": f["newest"]}
     if kind == "exits":
@@ -501,9 +526,13 @@ def judge(spec, item, f, st, t):
             return None
         if f["status"] not in (0, 1):
             return {"code": "broken", **base, "detail": f"the check exits {f['status']}", "tail": f.get("err", [])}
-        last, st["last"] = st.get("last"), f["status"]
-        if f["status"] == 0 and last != 0:
-            return {"code": "fired", **base}
+        if f["status"] == 1:
+            st.pop("reported", None)
+            return None
+        if st.get("reported") == f["out"]:
+            return None
+        st["reported"] = f["out"]
+        return {"code": "fired", **base, "tail": f["out"]}
     return None
 
 
