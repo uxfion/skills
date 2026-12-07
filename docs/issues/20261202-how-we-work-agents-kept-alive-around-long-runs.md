@@ -15,7 +15,7 @@
 - **为什么要紧**：在默认模型用量紧的账号上，这是一天里最大的一笔浪费，而且效率更低；规则没有拦住，main agent 照着参考写出的任务书就会走到这一步。
 - **该项目里的写法（供参考，不是提议的定稿）**：一组训练分六段——设计（main agent）、关键代码和小试（main agent 或一个默认模型 subagent）、搬运并脱离会话起训后**交回并结束**、等待 / 取回 / 采样 / 打分全部由脚本做（需要 agent 盯时派 worker）、读结果下结论（main agent）、取回校验和记录整理（worker）。等待的规矩：脚本一律脱离任何 agent 的会话；每条实验线一个驱动脚本，完成和失败都写标记，先在早期快照上预演一次；等卡用服务器上的启动脚本；main agent 只为需要它处理的事件各挂一个等待。
 - **待 skills 仓库的会话判断**：这些要不要进通用参考（`subagents`、`training-servers` 或 `experiments`），其中「帮手默认派 worker」取决于各账号有没有不限量的 worker，可能只宜留在项目里。
-- **状态**：通用规则已改（D20261208-2、-3，`rev 2026-12-08.1`），通用的监视器 `watch.py` 已建成（见文末），都未发布。发布后对账 diffusion 和 hc_deduction：两边的「等待」约定里通用规则已经说了的删掉，各自的 `event_watchdog.py` 换成 `watch.py`（清单按 `rewrites/` 改），diffusion 的 *To promote* 一节随之了结。
+- **状态**：通用规则已改（D20261208-2、-3，`rev 2026-12-08.1`），通用的监视器 `watch.py` 已建成并接得上定制的监视（见文末；D20261208-4），都未发布。发布后对账 diffusion 和 hc_deduction：两边的「等待」约定里通用规则已经说了的删掉，各自的 `event_watchdog.py` 换成 `watch.py`（清单按 `rewrites/` 改），diffusion 的 *To promote* 一节随之了结。
 
 ## 2026-12-08 处理（skills 仓库的会话）
 
@@ -28,4 +28,4 @@
 ## 通用的监视器脚本（2026-12-08 起）
 
 - **用户原话**：「另外，我有一个问题啊，就是脚本要不要写一个通用的」「你跟advisor探讨一下，怎么写这个监视器脚本比较好吧？」
-- **状态**：已建成，`how-we-work/scripts/watch.py`（D20261208-3，spec `docs/specs/20261208-how-we-work-watch-spec.md`），未发布。两个项目真实清单的改写和 `items` 的结果在本 issue 的参考目录 `rewrites/`。
+- **状态**：已建成，`how-we-work/scripts/watch.py`（D20261208-3、-4，spec `docs/specs/20261208-how-we-work-watch-spec.md`），未发布。两个项目真实清单的改写和改写脚本在本 issue 的参考目录 `rewrites/`，盲读检验在 `blind-read/`。在真实主机上跑过 `items` 和 `wait`（远程 `check` 的两行输出、读 stdin 的检查不吞掉后面的探查）。

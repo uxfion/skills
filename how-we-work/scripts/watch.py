@@ -15,7 +15,7 @@ The script makes only the observations that need no judgement. The rest is the a
 to be seen (its driver writes a done marker, a failure marker with the failing step and its log's last lines, a pid
 file, a log that grows while it advances; a judgement such as a diverging loss becomes a marker the job writes, or an
 output the plan names for a look); which items, a quiet time longer than the job's longest normal silence, and an
-until on every item that a finished or failed unit silences, so that one failure wakes the agent once; anything only
+until on each item that a finished or failed unit makes meaningless, so that one failure wakes the agent once; anything only
 this job needs, as a check command; and what to do with an event.
 
 The flow: write the spec beside the job and name its path in the job's README; run `items` until every item answers;
@@ -54,10 +54,13 @@ calls: it looks once, prints what it found, exits 0 or 1, and keeps no state of 
 reported). On a host the program has to be there; one that needs both sides runs here and calls ssh itself. A
 program that must run all the time is a driver of the job: detached, with a pid file, and watched by an "exits" item.
 
-Any item may carry "until": PATH | [PATH, ...]: once one of them exists the item is silent (a finished job's log
-stops and its process exits). "interval" (seconds, default 60) is the time between rounds; with several specs one
-round covers them all at the smallest interval. "timeout" (seconds, default 60) bounds each check and each ssh round
-(a round is given it once more for each check it runs); a timeout counts as a failure.
+Any item may carry "until": PATH | [PATH, ...]: once one of them exists the item is silent, from that round on. It
+belongs on items a finished job makes meaningless (its log stops, its process exits, its card and disk are let go),
+not on the items that report the end or a failure: those would miss a last failure written with the end marker.
+
+"interval" (seconds, default 60) is the time between rounds; with several specs one round covers them all at the
+smallest interval. "timeout" (seconds, default 60) bounds each check and each ssh round (a round is given it once
+more for each check it runs); a timeout counts as a failure.
 
 An event about the job is reported once: a new file (by path and time), new lines, a stall (again after each further
 quiet time), a pid gone (again for another pid), space falling under the floor (again after it rose), a check that
