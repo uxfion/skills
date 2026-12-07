@@ -73,6 +73,16 @@ The block quotes the user only where the words are content of a rule (a question
   - 2026-12-01, of the two closing sentences the rule had carried ("A scope granted for a task covers its later steps. Tidying touches what the latest instruction named; what else looks wrong is listed."): 「这句我没太理解，你想表达什么？」 The first went; the second was said plainly.
   - "The user decides" (nine items) and "You decide the rest, and say so afterwards" stood as two rules until 2026-12-01.
 
+- **Before an important decision, talk it through with the advisor** (D20261207-1, -2; the issue `docs/issues/20261205-how-we-work-advisor-before-not-only-at-hand-over.md` has every quote found in the projects, by date)
+  - 2026-09-25, in another project, the rule's first form: 「终审有点事后补救的感觉，应该是在一开始设计方案的时候给出一个方案，然后让 advisor 去审」
+  - 2026-11-17, network: 「关键节点记得问advisor，不要先动手了后问」; 2026-11-25, diffusion: 「不要一件事情决定了做完了再去问 advisor事后补救」
+  - 2026-12-05, network: 「你和 advisor 一起商讨出最好最优雅的一个方案」; 「具体实现细节……是你自己去和 advisor 一起商讨出来的。重大决策，重要的决定或者方向什么的，是让我来决定的呀」; 「你和 advisor 一起商讨交流或者反复沟通的过程，应该要写到 agents.md 里面」
+  - 2026-12-07, here, after a side agent noted that every call hands the advisor the whole conversation: 「也不是无限制地全部让他整段对话从头读一遍。是真正的你的困惑点，或者你觉得可能做得不好的地方，advisor 会给你更好的意见；以及那些关键的技术点，你可以跟他讨论一下，看一下他的 opinion」
+  - 2026-12-07, of a draft that listed three kinds of point: 「我怕你这三点会限制得太死。实际上我们的原则是，在做重要关键的决策之前去商讨交流一下，完成后验收。交流是否需要体现？因为交流可能是多轮的，多轮协商下来，确定一个相对较好、较优雅的方案」; of a sentence on briefing the user: 「有点啰嗦啊？有没有必要？」
+  - 2026-12-07, after the main agent had brought the advisor finished drafts and asked whether they were right (D20261207-2): 「我觉得，实际上它并不是一个审稿的任务，它是一个探讨的任务，就像我和你一起沟通的这种感觉.你一定要避免陷入根据你问的问题去审.这其实并不是我们想要的，我们其实是想要另一种思路，或者说模拟我和你探讨的一个过程.探讨是相互的，可能是你反驳我，我反驳你，我觉得这里哪里不对。这并不是一个顺从或者顺着问的逻辑.」; then: 「我说探讨这个思想以及我补充的，不仅仅是这次要做，也对于advisor 的内容」
+  - Incident: in network, 2026-12-05, a rule on masking secrets was rewritten before any consultation and reached another machine; the advisor, asked afterwards, had it redone.
+  - From 2026-11-10 to 2026-12-01 *Review before it counts* named the moments before which work was reviewed (a design going to the user, a costly run, a change to rule text, calling a task done); it was folded into *Look, understand, then trust* (D20261201-21), which kept only the check before hand-over.
+
 ### Subagents
 
 - **Work you hand off goes to a subagent, and to a worker when the user names one** (D20261201-3)
@@ -741,3 +751,12 @@ The block quotes the user only where the words are content of a rule (a question
   - 2026-11-23, of the third measure: 「现在最后的检查，包括你所有的设计原则思路都是整体对着设计原则和 writing-for-agents 再加上 doctor prompt-audit」
 - **The public repository is scanned before a push**
   - The user's bar for what a quoted sentence may show: 「只要不是那种直接能定位到学校的，或者说一些凭证信息，应该是无所谓的吧」
+
+## project-rules
+
+### The rules file
+
+- **A change to what a rule there says is shown to the user first; an edit that leaves every rule saying what it said is yours** (D20261207-1)
+  - 2026-12-04, network, of a stale fact in the rules file put to the user: 「你这种问我干啥？这种不是很确定的吗？」
+  - 2026-12-05, network, of the removal of a line on how things stand: 「这么细节的东西，你要问我吗？你不应该去和advisor商讨吗？」
+  - This repository settled the same split for its own rule text on 2026-11-30 (D20261130-3). Until 2026-12-07 the sentence read "It is the user's file: a rewording, a merge or a removal there is shown to them first", from the role table of `docs/specs/20261123-how-we-work-project-rules-spec.md`.

@@ -65,9 +65,9 @@ The file is read to check where a rule came from or how far it was meant to reac
 
 A project that already keeps its rules in a file of another name keeps the file and the name: the same marker pair, placed there once on the user's yes, makes it the project's rules file for the sync.
 
-It is the user's file: a rewording, a merge or a removal there is shown to them first (the one exception: an entry that a common rule now states is removed at a reconciliation, as the maintaining reference says). When a better way is found, the rule changes first, on their yes, and then the thing is brought in line. Where the rules file and a convention file speak of the same matter, one of the two entries is misplaced or out of date: the rules file holds until that one is removed.
+A change to what a rule there says (a rule reworded to mean something else, two merged, one removed) is shown to the user first (the one exception: an entry that a common rule now states is removed at a reconciliation, as the maintaining reference says); an edit that leaves every rule saying what it said (a link, a line on how things stand, a detail moved to its home, plainer wording) is yours, reported in a line. When you cannot tell which it is, show it first. When a better way is found, the rule changes first, on their yes, and then the thing is brought in line. Where the rules file and a convention file speak of the same matter, one of the two entries is misplaced or out of date: the rules file holds until that one is removed.
 
-A new rules file is in English, as the other files agents read are; a change is shown to the user with its Chinese. An existing one keeps its language.
+A new rules file is in English, as the other files agents read are; a change shown to the user comes with its Chinese. An existing one keeps its language.
 
 ## Moving a rule
 
