@@ -1,5 +1,7 @@
 # how-we-work：通用块写了「在里程碑提交」，一个会话里仍然提交了几十次
 
+> 2026-12-08 关闭（D20261208-15）：通用块 *Git*「between milestones, changes wait staged (`git add`), and small edits ride with the next milestone」（D20261208-12、-14），已发布、六处同步。
+
 - **来源 · 日期**：一个维护网络配置的项目，用户在会话里提醒；用户说其他项目也一样 · 2026-12-05。
 - **背景**：这一天 main agent 在这个项目里提交了 37 次：一份待办改了几行、一次实验的结果、一个文件挪动，各算一次。其中好几次只是同一件事（一个代理模块的测试）往前走了一步，事后看应该合成一次。
 - **用户原话**（2026-12-05）：「还有一点我需要提醒，不知道有没有做好：在 AI 开发的过程中，commit 次数要稍微减少一点。因为我感觉你时不时就会提交一下，导致 commit 数直接爆炸。有些内容也不应该作为一个独立的提交，你懂我意思吧？建议在达到里程碑（commit at milestone）时再提交。如果在开发过程中（比如在一个 session 内），不要频繁去 commit，要善用 git add 把一些东西先存起来，而不是直接提交。」
@@ -9,4 +11,4 @@
 - **通用规则现在怎么写的**：`common.md`「Git」：「Commit at milestones on your own (a settled spec, finished and checked work); small edits ride with the next milestone.」没写里程碑之间改动放在哪里，也没写怎样算一个里程碑。
 - **为什么要紧**：agent 把每一步「改完并检查过」都当成里程碑，提交历史被拆碎，一件事散在十几个提交里，回头查不方便。
 - **方向**（main agent 的推测，没拍板）：在「Git」那条里写明：里程碑之间的改动用 `git add` 暂存，不提交；一件事（一个功能、一次排查、一份文档）做完、检查过才算里程碑，一次提交收一件事。另外可以提一句：会话结束前的「wrapped up」检查，把暂存的改动按事归成提交。
-- **状态**：处理中（2026-12-08）。已改、未发布（D20261208-12）：通用块 *Git* 第一句的单位改成「a piece of work finished and checked」，里程碑之间改动用 `git add` 暂存、小改动跟着下一个里程碑（D20261208-14 去掉了同日加的「一次提交只收一件事」两个分句，它们和待办的新做法冲突）；`rev 2026-12-08.2`；`maintaining.md` 发布时按路径提交各项目的 `AGENTS.md`。还剩：等用户一句话发布（`docs/todo.md` B12）；发布后删掉 network 规则文件里被盖过的「Git 提交」一节；12-15 前后的复查从会话记录里数每天的 `git commit` 次数（基线：本仓库 11-30 62 次，network 12-05 37 次；两天的 git 日志都已合并过，数不出来）；然后关闭。
+- **状态**：已解决（2026-12-08）。已发布（D20261208-15）；network 规则文件的「Git 提交」一节删掉（它的 `e42bbd2`）。留下的：hc_deduction 记忆 `commit-at-milestones`（「experiment steps are always commits」）等那边空闲时对账；规则管不管用，看 12-15 前后的复查从会话记录里数的每天 `git commit` 次数（`docs/todo.md` B7）。
