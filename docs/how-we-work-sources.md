@@ -772,6 +772,7 @@ The block quotes the user only where the words are content of a rule (a question
 
 - **Changes in a project are made from here**
   - 2026-11-14, of what git cannot bring back: 「如果有一些要删的或者比较大的改动的，没有git跟踪的，你进项目那边的archive」
+  - 2026-12-08, of projects with a session running (until then they waited for the next pass): 「你现在可以同步的吧？因为我感觉你同步过去，包括通用快同步过去，好像不太影响现在正在工作的项目，应该不会同时去写同一份文件的吧」; then 「我觉得有一些你这边同步的操作，不仅仅是通用快，还有一些 conventions，以及记忆的整理，所有的内容都可以做，所有同步任务也都可以做把。正在进行的项目为啥不能做？只要不是同时修改同一个文件就行吧。」 The same day diffusion's session swept an uncommitted edit made from here into its own commit: hence commit at once (D20261208-16).
 
 ### Committing and releasing a change
 
