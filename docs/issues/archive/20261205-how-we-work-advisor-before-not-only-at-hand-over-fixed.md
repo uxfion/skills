@@ -1,5 +1,7 @@
 # how-we-work：通用块只在交付前提到 advisor，没写「要先定的事先问 advisor、再动手」，也没写怎么区分先问和后验收
 
+> 2026-12-08 关闭（D20261208-10）：规则发布在 how-we-work `rev 2026-12-07.2`（D20261207-1、-2，D20261208-1）；设计原则 §5 第一条随之改了（D20261208-10）。
+
 - **来源 · 日期**：一个维护网络配置的项目，用户在会话里指出，main agent 当场改了项目内的做法并记下 · 2026-12-05。
 - **背景**：用户让 main agent 全面检查整个项目。检查中途用户说配置里没什么需要遮挡的，main agent 没先和 advisor 商量，就把项目规则里「读配置时遮住密钥」改写成「不遮挡」。随后一个旁路 agent 指出，这样 MITM CA 私钥和 SSH 私钥会被抄进会话记录。main agent 这才去问 advisor，把那条规则重写成「路由部分直接读，其余经过滤器读」，并补写了一个过滤脚本；那版「不遮挡」在改回之前已经同步到别的机器上，目前没有发现别的 harness 读过它。同一天还有几处是先做了再请 advisor 看，advisor 验收时指出要返工。
 - **用户原话**（2026-12-05）：
@@ -78,5 +80,5 @@
   - 草稿：「**Before an important decision, talk it through with the advisor, where the session has one:** yours or the user's. Lay out the problem and your view of it, ask for the advisor's own view and where yours fails, and answer back with your reasons where you still disagree, over as many rounds as it takes to reach a sound and elegant plan. When the work is done, have the advisor check the result.」
   - 中文：重要的决定，定之前先和 advisor 探讨（会话里有 advisor 时），不管归 agent 定还是归用户定：把问题和你的看法摆出来，请它说它自己的看法、你的看法哪里不对；你仍不同意的地方，讲出理由反驳它；这样来回几轮都行，直到得出一个稳妥、优雅的方案。做完让 advisor 验收。
   - 局限：没实测；可能变成为了反驳而反驳，靠「直到得出方案」来约束。
-- **案例测试（2026-12-07，用户：「然后你再测试几个案例」）**：两个 subagent 只读 `rev 2026-12-07.2` 的通用块，不知道测的是哪一条，各写 4 个情境下一步怎么做；预期先写好（参考文件夹 `case-test-20261207/`）。8 个里 7 个和预期一致：小事（函数名和位置、规则文件里一条过时的事实）不问 advisor；先跑哪组训练、汇报幻灯片的设计和主图，先和 advisor 探讨（摆出问题和看法、请它先给自己的判断、不同意就反驳），做完让它验收；advisor 的建议和日志对不上时，查证据、讲理由反驳、再问一次，不照搬也不默默推翻；途中被问「为什么比上次差」先回答；没有 advisor 的会话自己想，不找替身。不一样的一个：用户说「配置里没什么需要遮挡的」时，它没改规则，照样遮挡着读、读完核对，结果安全；但它说若用户坚持就给方案时，没提先和 advisor 商量，这一步靠的是密钥护栏和「用户的话是方向」。局限：这是读规则后说的打算，不是真实行为；每个情境只有一个读者，也只给了通用块。
-- **状态**：处理中。D20261207-1、-2 已发布、六个项目都已同步（D20261208-1）；diffusion、hc_deduction、network 里被盖过的旧写法都已清（network：用户 12-08 说「Network那边，你可以顺带提交了，我清楚的，然后整理」，它暂存的更新间隔改动照原样提交为 `31a57e2`，*The advisor* 一节约定和出处删掉为 `dac6683`，记忆 `advisor-before-acting` 存进 `archive/20261208/` 后移出，`direction-over-detail` 删了指向 advisor 的一句半）。还剩：设计原则 §5 第一条单独提给用户；之后关这张 issue。
+- **案例测试（2026-12-07，用户：「然后你再测试几个案例」）**：两个 subagent 只读 `rev 2026-12-07.2` 的通用块，不知道测的是哪一条，各写 4 个情境下一步怎么做；预期先写好（`archive/20261208/20261205-how-we-work-advisor-before-not-only-at-hand-over-reference/case-test-20261207/`）。8 个里 7 个和预期一致：小事（函数名和位置、规则文件里一条过时的事实）不问 advisor；先跑哪组训练、汇报幻灯片的设计和主图，先和 advisor 探讨（摆出问题和看法、请它先给自己的判断、不同意就反驳），做完让它验收；advisor 的建议和日志对不上时，查证据、讲理由反驳、再问一次，不照搬也不默默推翻；途中被问「为什么比上次差」先回答；没有 advisor 的会话自己想，不找替身。不一样的一个：用户说「配置里没什么需要遮挡的」时，它没改规则，照样遮挡着读、读完核对，结果安全；但它说若用户坚持就给方案时，没提先和 advisor 商量，这一步靠的是密钥护栏和「用户的话是方向」。局限：这是读规则后说的打算，不是真实行为；每个情境只有一个读者，也只给了通用块。
+- **状态**：已解决（2026-12-08）。D20261207-1、-2 已发布、六处同步（D20261208-1）；diffusion、hc_deduction、network 里被盖过的旧写法已清；设计原则 §5 第一条改成只有方向和关键决定交给用户（D20261208-10）。留下的：设计原则 §2.3、§4 还把 advisor 写成审稿的，§5 第二条可能把该 agent 定的选择推给用户，记在 `docs/todo.md` B11，一处一处给用户看；这条规则真用起来怎样，看 12-15 前后的复查（B7）：按发布日期前后数用户「先问 advisor」的提醒，脚本在 `archive/20261208/20261205-how-we-work-advisor-before-not-only-at-hand-over-reference/advisor_words.py`。

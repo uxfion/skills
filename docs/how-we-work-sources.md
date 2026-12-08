@@ -80,7 +80,7 @@ The block quotes the user only where the words are content of a rule (a question
   - 2026-12-01, of the two closing sentences the rule had carried ("A scope granted for a task covers its later steps. Tidying touches what the latest instruction named; what else looks wrong is listed."): 「这句我没太理解，你想表达什么？」 The first went; the second was said plainly.
   - "The user decides" (nine items) and "You decide the rest, and say so afterwards" stood as two rules until 2026-12-01.
 
-- **Before an important decision, talk it through with the advisor** (D20261207-1, -2; the issue `docs/issues/20261205-how-we-work-advisor-before-not-only-at-hand-over.md` has every quote found in the projects, by date)
+- **Before an important decision, talk it through with the advisor** (D20261207-1, -2; the issue `docs/issues/archive/20261205-how-we-work-advisor-before-not-only-at-hand-over-fixed.md` has every quote found in the projects, by date)
   - 2026-09-25, in another project, the rule's first form: 「终审有点事后补救的感觉，应该是在一开始设计方案的时候给出一个方案，然后让 advisor 去审」
   - 2026-11-17, network: 「关键节点记得问advisor，不要先动手了后问」; 2026-11-25, diffusion: 「不要一件事情决定了做完了再去问 advisor事后补救」
   - 2026-12-05, network: 「你和 advisor 一起商讨出最好最优雅的一个方案」; 「具体实现细节……是你自己去和 advisor 一起商讨出来的。重大决策，重要的决定或者方向什么的，是让我来决定的呀」; 「你和 advisor 一起商讨交流或者反复沟通的过程，应该要写到 agents.md 里面」
