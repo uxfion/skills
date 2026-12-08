@@ -2,7 +2,7 @@
 
 留给以后的会话的事和它在等什么。格式见 how-we-work 的 records 参考 *To-do*：每项一行，写还剩什么要做、这件事的记录在哪；编号 `B<n>` 递增、不重用；状态 ☐ 未开始 · ⏳ 进行中 · ⏸ 暂缓 · ❓ 等人；做完的先把结果写进它的记录，再删这一行。用户的事项带原话，main agent 加的写明来源。这个仓库是公开的：项目只写名字，不写本机路径。
 
-下一个编号：B17
+下一个编号：B18
 
 2026-12-08 按新规则删掉了做完的行（结果都已在各自的记录里），原文见 `git show 46349b0:docs/todo.md`。
 
@@ -15,3 +15,4 @@
 | B14 | 2026-09-26 | 用户：「这些暂时都不用」（Hermes 那边的检查，原在记忆 `hermes-agent-instructions-status`） | Hermes 的三项检查：Telegram 里 `/new` 之后看最新会话的系统提示有两个 `auto-loaded via config` 块；`docs/specs/20260926-hermes-agent-instructions-spec.md` §6 的测试；spec 和指南里的 Hermes 版本说明（v0.21.4 → v0.21.5） | ⏸ | Hermes 这块工作重新开始时提；记录在那份 spec |
 | B15 | 2026-10-20 | 用户：「你记一下记好了，之后提醒我」；当天提醒时：「先不用管」（原在记忆 `git-sync-conflict-files`） | `.git/` 里五个同步盘冲突副本 | ⏸ | git 出问题或用户问起时提；别的时候不动 |
 | B16 | 2026-12-08 | main agent：整体对账带出来的（D20261208-16） | 对账要带给用户的几件，一次一件：七条候选通用规则（D20261208-16、-17）；diffusion `docs/conventions/experiments.md` 第 9、10 条相反；diffusion 规则文件的 Codex workers 一节要不要挪进约定文件 | ❓ | 下一步：按 maintaining 参考 *How a rule is proposed* 逐条给用户看；记录在 D20261208-16、-17 |
+| B17 | 2026-12-08 | main agent：D20261208-18 留下的 | 各项目决定文件的开头跟上 D20261208-18：「旧条目只在后来改过里指过去」后面加上「交给以后去做的活做完时，在它的落在哪里补一行」，模板里「落在哪里」一行照改。diffusion、hc_deduction（`docs/decisions.md` 已封存，只改月份文件）、ceus、network、us-enhancement-demo；在跑的项目照 D20261208-16 的写法 | ⏸ | 等用户说推送、重装之后做；做完在 D20261208-18 的「落在哪里」补一行 |
