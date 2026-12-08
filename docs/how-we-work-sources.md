@@ -763,6 +763,14 @@ The block quotes the user only where the words are content of a rule (a question
 - **The public repository is scanned before a push**
   - The user's bar for what a quoted sentence may show: 「只要不是那种直接能定位到学校的，或者说一些凭证信息，应该是无所谓的吧」
 
+### How a rule is proposed
+
+- **A change the user has not asked for is shown to them** (D20261208-5, -6, -7; before, every change was)
+  - 2026-12-08, on a brief of five places for the agents-kept-alive issue, whose rule the user had stated in two projects: 「我记得这个我当时讲得很清楚，当时给的指令很清楚，具体怎么做也很清楚。你这个应该能自己和advisor去判断优化，然后做好。去做吧」
+  - Shown the conflict with "lands only on their yes" and the proposal (what they said is carried out and reported, what they have not said is shown first): 「可以改」
+  - The guard (D20261208-6), the same day: 「只由我讲的话，现在是不是已经变成我讲的话再加你和 advisor 商讨出来的那个方案？」; shown that the report would mark their words and the additions apart, and an added requirement go to them first: 「可以」
+  - The wording (D20261208-7): shown a version with three branches, 「你看一下，这样是不是有点绕，还是说这样是比较最优的方案？和Advisor讨论过了吗？」; shown a fourth, 「我还是不满意，你按照我们的设计原则过一遍」. The pass found that who decides what already stands in the block (*Who decides what*), and that the paragraph had given it a second home; the change came down to the scope words.
+
 ## project-rules
 
 ### The rules file
