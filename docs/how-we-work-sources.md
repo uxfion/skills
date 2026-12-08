@@ -651,18 +651,22 @@ The block quotes the user only where the words are content of a rule (a question
 - **The entry keeps the options and the thinking, not only the outcome**
   - 「我们尽量能记录之前的选项来源内容，还有我们的想法」
   - Of an option that was turned down: 「B 只写“没采用”是不够的，拒绝的原因一样需要写清楚，以便下次复盘的时候，也能清楚当初为什么没有采用。也能查清当初拒绝的原因，如果发现不对的话，也能更好地纠正」
+- **Work a decision hands on lands in its 落在哪里** (D20261208-18)
+  - 2026-12-08, after the to-do cleanup of six projects (D20261208-16): network rows whose work a decision had handed on (one entry ends 「→ 待办 B19」) could not be deleted, since the history rule let an old entry gain only a pointer, and the to-do rule had named a decision as a work's own record. The user, asked to settle the three gaps the cleanup found: 「这三处你能自己和 advisor 确定下来吗？因为我们有 3 原则」.
+  - Until 2026-12-08 the 落在哪里 line read 「写进了哪个文件、哪一节。」 only.
 - **Id: `D<YYYYMMDD>-<n>`**
   - Incident: the first decision record used one running number: 「如果你用同一个编号，后面会增长得很快。你觉得是不是应该按照日期或者其他方式去编号？」
 
 ### To-do: `docs/todo.md`
 
-- **A row says what is left to do and where the work lives** (D20261208-13; the issue `docs/issues/20261208-how-we-work-todo-fills-with-done-and-trivial.md` has the measurements and the walk-through)
+- **A row says what is left to do and where the work lives** (D20261208-13; the issue `docs/issues/archive/20261208-how-we-work-todo-fills-with-done-and-trivial-fixed.md` has the measurements and the walk-through)
   - 2026-12-08, of this repository's list: 「我们现在如果把已经完成的、一些无关紧要的小事都记在 to do 里面，是不是会非常爆炸？我感觉现在所有事情都会记到 to do 里面，有点问题。」
   - The measure: 「我是在乎整个上下文的效率，也就是整个 harness 的效率。」
   - Of what is done: 「你一定要注意，一个 todo 做完后还要删掉，并明确具体去哪里、应该归档到哪里，也就是这件事自己的记录里面。这个过程一定要做好一点，以及包括验收或者这个 TODO 的去向，一定要讲清楚，确定清楚去向以后，记录妥当以后，你再删。」
   - Of work half done: 「我觉得做了一半的也应该是要到todo的，但是，这是我的一个感觉，不一定正确」; shown one row per item holding only the step in hand: 「可以」. Shown the whole after a simulated walk: 「todo基本上确定了，就是按照你推荐的那个方案来。」
   - Incident: rows of every status had become the work's running log (hc_deduction's longest row 3.5 KB of later words and dated progress); diffusion's list was 71 KB, read at every session start.
   - Until 2026-12-08 the section said "A finished row keeps one line on how it ended and where the result is", with a ✅ example, and "An item of the user's carries their words".
+  - 2026-12-08, the three gaps the cleanup found (D20261208-18): pointers elsewhere to a deleted row (diffusion's README cited rows by id), the words a row started with, and acceptance with no place to go (network). The user: 「这三处你能自己和 advisor 确定下来吗？因为我们有 3 原则」. The second gap needed no rule (rows written under the rule hold only the step in hand; a preference is recorded when said); the first and third got the sentences on a decision's 落在哪里, the commit of a small change, and a file that still names the row.
 
 - **It is the agent's to keep**
   - 「觉得 todo 应该不是我去维护的，应该是你去维护的，因为做事情的是你」

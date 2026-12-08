@@ -20,7 +20,7 @@ A later session starts with no memory of this one, and the user comes back to a 
 
 - **The user's words stand in 「」, with their date and their scene**: what was being asked, shown or done when they said it. The common block has the rule itself (whole, beside what they led to, voice-input errors corrected, the meaning kept, nothing added). Dictation that came out scattered is put in order, within the same two limits. The session transcript remains the letter-for-letter original, which is why the record can be the readable one.
 - **What is not the user's says whose it is.** An option names its source (a file, another project, "main agent 提的"); a cause you inferred is marked 推测; a proposal stays marked 没拍板 until the user agrees. Words that reached you second-hand (another project's memory, a subagent's report) are marked as relayed and stay outside 「」.
-- **History is appended; current state is rewritten.** In a record that is the history (decisions, what others said, the experiment log), entries are added at the end and an old entry gains only a pointer to what later changed it. A record that shows how things stand (the to-do list, the exploration tree, an issue's status, an alignment table) is rewritten to the present. The one other change an old entry ever sees is the removal of a statement that never held (*Keeping records true*, below).
+- **History is appended; current state is rewritten.** In a record that is the history (decisions, what others said, the experiment log), entries are added at the end and an old entry gains only a pointer to what later changed it, and, in a decision, where the work it handed on landed (*Decisions*). A record that shows how things stand (the to-do list, the exploration tree, an issue's status, an alignment table) is rewritten to the present. The one other change an old entry ever sees is the removal of a statement that never held (*Keeping records true*, below).
 - **An id is never reused.** Read the file's last entries (the to-do list: its header) before taking a number: two sessions may be writing the same file.
 - **A decision is written in the turn it settles**, before the work that follows from it. A problem or a passing idea is written the moment it comes up, quickly, and the main line goes on.
 - **Each record file opens with what it takes and its entry format**, and an entry follows the header of its own file. The formats below are where a new header comes from; they are shown in Chinese, and a record kept in English takes the same fields in English. A project may add fields; where it changes a format, its own records file (`docs/conventions/records.md`) says why.
@@ -55,7 +55,7 @@ The entry keeps the options and the thinking, not only the outcome: where each o
 
 Id: `D<YYYYMMDD>-<n>`, the day it settled and its number on that day, from 1. One running number for every decision grows too fast.
 
-A decision that is overturned or refined gets a new entry, and the old one's 后来改过 names it; the old entry's text stays as it was written (a statement in it that never held is the one exception: *Keeping records true*).
+A decision that is overturned or refined gets a new entry, and the old one's 后来改过 names it; the old entry's text stays as it was written (a statement in it that never held is the one exception: *Keeping records true*). When work a decision handed on (to a to-do row, to a later session) is done, its 落在哪里 gains a dated line: where the result now is, and how it was checked or accepted.
 
 ```markdown
 ## D<YYYYMMDD>-<n> · <要决定的问题>
@@ -64,7 +64,7 @@ A decision that is overturned or refined gets a new entry, and the old one's 后
 - **选项**：每个选项一行，写明出处（哪个仓库、哪个文件，或“main agent 自己提的”）；没说出处的写“对话里没写出处”，不猜。
 - **讨论**：用户怎么想（原话，放在「」里）；main agent 的建议和理由；没选的选项各自为什么没选。
 - **结果**：选了什么。谁定的：用户定的 / 用户采纳了 main agent 的建议 / main agent 自己定的。
-- **落在哪里**：写进了哪个文件、哪一节。
+- **落在哪里**：写进了哪个文件、哪一节；交给以后去做的，做完时补上结果在哪、怎么验收的、哪天。
 - **后来改过**：被哪一条推翻或细化；没有就写“无”。
 ```
 
@@ -110,7 +110,7 @@ The last column is what keeps the list alive: the step in hand and where the wor
 | B7 | 2026-03-20 | main agent：`docs/goal.md` 的完成条件还没写，用户说第一轮结果出来再定 | 请用户定完成条件 | ⏸ | 第一轮对比的报告交给用户时提 |
 ```
 
-**When the work is done, its row leaves.** Done means accepted: work whose result the user is to see waits for them (❓); work you can check yourself is accepted by your check. First its outcome goes into the work's own record: what came of it, how it was checked or accepted, where the result now lives; for a small change, the changed file is that record. Once that is written, the row is deleted. A row whose work moves elsewhere (into another row, into an issue), or that the user drops, leaves the same way, once its content is carried over or the reason is written with the decisions.
+**When the work is done, its row leaves.** Done means accepted: work whose result the user is to see waits for them (❓); work you can check yourself is accepted by your check. First its outcome goes into the work's own record: what came of it, how it was checked or accepted, where the result now lives. For work a decision handed on with no record of its own, that record is the decision's 落在哪里; for a small change, it is the changed file, and the commit that lands it says how it was checked or accepted. A file that still names the row as open (a README's next step, a convention's "until B7") is brought up to date. Once that is written, the row is deleted. A row whose work moves elsewhere (into another row, into an issue), or that the user drops, leaves the same way, once its content is carried over or the reason is written with the decisions.
 
 An open technical problem is a node of the exploration tree; the to-do row is the action that would unblock it, and each names the other.
 
