@@ -27,4 +27,16 @@
   - 和 `docs/goals/` 的关系要定：无人值守的运行是一种会话，可以由这里的一节指过去，或者并进来。
   - 通用块的「wrapped up」检查加一条：事没做完就关的会话，先在这里写好自己那一节。
   - subagents 参考写明：派 worker 时在这里加一节，验收后删掉。
-- **状态**：未处理。
+- **状态**：处理中（2026-12-08 调研，和 `20261208-how-we-work-todo-fills-with-done-and-trivial.md` 一起做）。
+
+## 调研（2026-12-08）
+
+- **两个项目各自发明了同一个东西。** diffusion 有 `docs/session-state.md`（18 KB，「the main agent's working board」：在做什么、等什么、还没写进记录的判断、和用户没定的事；写明「kept current, not appended … delete it when its content has moved to its record」），另有 `docs/codex-sessions.md`（17 KB，每个 Codex worker 一行）；它的接手清单停在 12-03，没人维护。hc_deduction 今天把 `codex-sessions.md` 和一个 `HANDOFF.md` 并成 `docs/sessions.md`（11 KB，四节：两个 main agent 会话、两个 worker）。按 `references/maintaining.md`，同一条规矩出现在两个项目里，是它该进通用规则的最好证据。
+- **goals 文件。** 各项目的 `docs/goals/` 每份 7–96 KB，既是一次无人值守的现状（第一行、等用户的），又是它的流水记录，结束后留作那次运行的记录。有人值守的会话没有对应的地方。
+- **和待办的分工没写。** diffusion 的 session-state 把「做完就移到它的记录、然后删掉」写得很清楚，但没有通用规则撑着，过几天就没人维护了；hc 的待办行里也混着会话进展（见待办那张的第 2 种）。
+
+## 方案（草稿，没拍板；用户要求和待办那张分开谈，等待办那张定了再谈）
+
+**会话状态**：一个没做完的会话一个文件，`docs/sessions/<YYYYMMDD>-<名称>.md`，做完验收就删。两个会话并行时各写各的（hc 现在两个会话写同一个文件）；会话开头 sync 只列文件名，接手哪个读哪个，别的不进上下文。三条：在做什么、没做完的和下一步、怎么接着做。hc 的「做完了什么」一条去掉：做完的在它的记录里，这一节指过去就行（hc 一天就 11 KB）。这改了用户说过「是的」的形状，要给用户看。写的时机：用户说关、转手、compact，派 worker 时。分法：做完以后还有用的进待办或那件事的记录，只对接着做这个会话有用的进会话文件；会话文件按编号指待办，待办不写会话。
+
+另外和 advisor 讨论时去掉的：通用块里加的两句（两个项目没有规则也自己建了会话文件，缺的是家，不是指令；会话开头的读改由 sync 打印文件名）；subagents 参考里另写一条；会话文件「会话开头整份读」。要改的地方：`records.md` 加会话状态一小节；`layout.md` 地图加 `docs/sessions/` 一行；`hww.py sync` 打印会话文件名。

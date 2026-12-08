@@ -21,7 +21,7 @@ A later session starts with no memory of this one, and the user comes back to a 
 - **The user's words stand in 「」, with their date and their scene**: what was being asked, shown or done when they said it. The common block has the rule itself (whole, beside what they led to, voice-input errors corrected, the meaning kept, nothing added). Dictation that came out scattered is put in order, within the same two limits. The session transcript remains the letter-for-letter original, which is why the record can be the readable one.
 - **What is not the user's says whose it is.** An option names its source (a file, another project, "main agent 提的"); a cause you inferred is marked 推测; a proposal stays marked 没拍板 until the user agrees. Words that reached you second-hand (another project's memory, a subagent's report) are marked as relayed and stay outside 「」.
 - **History is appended; current state is rewritten.** In a record that is the history (decisions, what others said, the experiment log), entries are added at the end and an old entry gains only a pointer to what later changed it. A record that shows how things stand (the to-do list, the exploration tree, an issue's status, an alignment table) is rewritten to the present. The one other change an old entry ever sees is the removal of a statement that never held (*Keeping records true*, below).
-- **An id is never reused.** Read the file's last entries before taking a number: two sessions may be writing the same file.
+- **An id is never reused.** Read the file's last entries (the to-do list: its header) before taking a number: two sessions may be writing the same file.
 - **A decision is written in the turn it settles**, before the work that follows from it. A problem or a passing idea is written the moment it comes up, quickly, and the main line goes on.
 - **Each record file opens with what it takes and its entry format**, and an entry follows the header of its own file. The formats below are where a new header comes from; they are shown in Chinese, and a record kept in English takes the same fields in English. A project may add fields; where it changes a format, its own records file (`docs/conventions/records.md`) says why.
 
@@ -88,23 +88,29 @@ A spec lists the decisions it settled by id and one sentence each; their content
 
 ### To-do: `docs/todo.md`
 
-Takes: what is to be done and what it waits on (a person, data, a condition), and what the user mentions in passing as something for later. It is the agent's to keep, since the agent does the work. The common block has it read at the start of a session; look it over again at a milestone, when finished rows are closed and shelved ones may have come due. The user hears of an item when they need to: judge which items those are, without listing every one to them.
+Takes what is left to do and what it waits on (a person, data, a condition), and what the user mentions in passing as something for later: work a later session has to find. What is done within the session it comes up in needs no row. It is the agent's to keep, since the agent does the work. The common block has it read at the start of a session; look it over again at a milestone, when shelved items may have come due. The user hears of an item when they need to: judge which items those are, without listing every one to them.
 
-One row per item, id `B<n>`, a running number:
+**A row says what is left to do and where the work lives.** One row per item. Its steps, its progress, its results and the user's later words live in the work's own record where it has one (an experiment's README and runs, a survey's progress file, an issue, a spec, a decision), which the row names; the row holds only the step in hand, rewritten as the work moves. Work stopped half done has a row, one added then if it had none, so that a session starting cold finds it.
+
+Id `B<n>`, a running number; the file's header keeps the next one, since rows leave:
 
 ```markdown
+下一个编号：B8
+
 | # | 日期 | 用户原话 / 来源 | 事项 | 状态 | 何时提醒 / 下一步 |
 ```
 
-状态: ☐ 未开始 · ⏳ 进行中 · ✅ 完成 · ⏸ 暂缓 · ❓ 等人 · ↗ 移到别处（写明去向）. An item of the user's carries their words; one you added says where it came from.
+状态: ☐ 未开始 · ⏳ 进行中 · ⏸ 暂缓 · ❓ 等人. A row carries the words that started it: the user's, or where you got it.
 
-The last column is what keeps the list alive. An item the user shelved (「先不用」, 「回头再说」, 「提醒我」) says when it comes back, and when that moment arrives you raise it; the user does not ask again. A finished row keeps one line on how it ended and where the result is. Rows:
+The last column is what keeps the list alive: the step in hand and where the work's record is, or, for an item the user shelved (「先不用」, 「回头再说」, 「提醒我」), when it comes back; when that moment arrives you raise it, and the user does not ask again. Rows:
 
 ```markdown
-| B2 | 2026-03-12 | main agent：调研时发现公开数据集 FieldLeaf 可以直接用 | 下载 FieldLeaf 并登记 | ✅ 2026-03-13 已下载，登记在 `docs/datasets.md` | — |
+| B2 | 2026-03-12 | main agent：调研时发现公开数据集 FieldLeaf 可以直接用 | 下载 FieldLeaf 并登记 | ⏳ | 下一步：校验；登记在 `docs/datasets.md` |
 | B4 | 2026-03-14 | 用户，问到雨天拍的那一批要不要标时：「回头再说」 | 雨天拍的 60 张照片暂不标注 | ⏸ | 晴天那批的第一轮结果出来时提：要不要补标 |
 | B7 | 2026-03-20 | main agent：`docs/goal.md` 的完成条件还没写，用户说第一轮结果出来再定 | 请用户定完成条件 | ⏸ | 第一轮对比的报告交给用户时提 |
 ```
+
+**When the work is done, its row leaves.** Done means accepted: work whose result the user is to see waits for them (❓); work you can check yourself is accepted by your check. First its outcome goes into the work's own record: what came of it, how it was checked or accepted, where the result now lives; for a small change, the changed file is that record. Once that is written, the row is deleted. A row whose work moves elsewhere (into another row, into an issue), or that the user drops, leaves the same way, once its content is carried over or the reason is written with the decisions.
 
 An open technical problem is a node of the exploration tree; the to-do row is the action that would unblock it, and each names the other.
 
