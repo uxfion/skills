@@ -243,7 +243,7 @@ The block quotes the user only where the words are content of a rule (a question
   - 「监控不要放在前台，放在后台好了，前台我们有主线的研究开发任务。」
   - 「你后台每个小时检查一次好了。如果有问题的话，向我汇报。」
   - Later, in two projects, replacing the hourly look (D20261208-2): 2026-12-03, diffusion: 「不要做空轮询，这样不符合我们的监控理念，空轮询也很耗token，虽然我们这边花不完没有token限制，但是也不能空轮询定时唤醒等这种低效率的监控方式」「40分钟兜底不是还好吗，是40分钟无任何进度，才会兜底，就是有实验反馈就一直触发不到40分钟吧……如果有进度，40分钟兜底永远不会触发，而不是死板的40分钟定时，不是每40分钟必须唤醒你」; 2026-12-03, hc_deduction, at an unattended switch: 「无人值守，但你要注意监控的事情，参考<diffusion 项目>中关于脚本监控事件触发」; 2026-12-04, hc_deduction: 「事件触发，我没让你一直去循环读日志啊」「这种机械的无意义的查询工作不应该交给脚本去做吗？」
-  - Incident: 2026-12-02, in one project, subagents launched training runs and stayed alive around them for hours, looking in every few minutes and evaluating early snapshots; the main agent kept several timed looks of its own (issue `docs/issues/20261202-how-we-work-agents-kept-alive-around-long-runs.md`). A look tied to an output of the run, not to a clock, was added in the discussion with the advisor: a run that drifts while it advances fires no end, failure or stall.
+  - Incident: 2026-12-02, in one project, subagents launched training runs and stayed alive around them for hours, looking in every few minutes and evaluating early snapshots; the main agent kept several timed looks of its own (issue `docs/issues/archive/20261202-how-we-work-agents-kept-alive-around-long-runs-fixed.md`). A look tied to an output of the run, not to a clock, was added in the discussion with the advisor: a run that drifts while it advances fires no end, failure or stall.
 - **Fetch**
   - 「所有在外部服务器上训练的，训练完毕后都要及时取回本机，代码、权重等包括所有内容，因为训练服务器不是我一个人在用，而且硬盘上的文件会被定期清除」
   - 「因为我们主项目都是在这边，就不要有太多的衍生物或者分叉版本，这样的话管起来非常糟糕。训练完毕后，全部内容就取回我们这个项目目录，然后整理归档记录好」

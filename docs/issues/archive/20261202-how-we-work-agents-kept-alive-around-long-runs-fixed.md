@@ -1,5 +1,7 @@
 # how-we-work：参考没有写「agent 不该围着长任务活着等」，默认模型的 subagent 等训练耗掉大量用量
 
+> 2026-12-08 关闭（D20261208-9）：规则发布在 how-we-work `rev 2026-12-08.1`（D20261208-2、-3），通用监视器 `how-we-work/scripts/watch.py`（D20261208-3、-4，spec `docs/specs/20261208-how-we-work-watch-spec.md`）；diffusion 和 hc_deduction 都已换用。
+
 - **来源 · 日期**：一个做扩散模型图像增强的研究项目，用户在会话里指出，main agent 当场改了项目内的做法并记下 · 2026-12-02。
 - **背景**：组会当天上午，main agent（会话默认模型，订阅用量紧）要在几小时内起几组训练并出评估。它按 `references/subagents.md` 派了三个默认模型的 subagent，每个负责一条实验线：写代码、搬到训练服务器、起训，然后**等训练结束、评估、到约定时间才交回**。任务书这样写并不违反任何一条通用规则。
 - **用户原话**（2026-12-02）：「另外我看到你很多subagent在等待，是什么情况？」「等待不该让subagent去等，要转换为脚本去查，不然太浪费token了，脚本不是可以检查，然后结束后给你通知这个工作流吗」「把对应的subagent如果处理完了收尾关掉，留脚本监控」「浪费fable token还效率低下，关键是等待的时候，超出一个小时的缓存，你又返回了，token价格会非常高」「这种如果你要自己去监控，那你就派一个沃克去啊，沃克量大管饱……完全用不完的 token，不受限制的 token，你却不去用woker」「对啊，之前的工作流完全不对」。问到通用参考有没有写时，同意记这条 issue：「可以，把当前会话，上下文简单介绍一下，你不用过多介入」。
@@ -15,7 +17,7 @@
 - **为什么要紧**：在默认模型用量紧的账号上，这是一天里最大的一笔浪费，而且效率更低；规则没有拦住，main agent 照着参考写出的任务书就会走到这一步。
 - **该项目里的写法（供参考，不是提议的定稿）**：一组训练分六段——设计（main agent）、关键代码和小试（main agent 或一个默认模型 subagent）、搬运并脱离会话起训后**交回并结束**、等待 / 取回 / 采样 / 打分全部由脚本做（需要 agent 盯时派 worker）、读结果下结论（main agent）、取回校验和记录整理（worker）。等待的规矩：脚本一律脱离任何 agent 的会话；每条实验线一个驱动脚本，完成和失败都写标记，先在早期快照上预演一次；等卡用服务器上的启动脚本；main agent 只为需要它处理的事件各挂一个等待。
 - **待 skills 仓库的会话判断**：这些要不要进通用参考（`subagents`、`training-servers` 或 `experiments`），其中「帮手默认派 worker」取决于各账号有没有不限量的 worker，可能只宜留在项目里。
-- **状态**：通用规则已改（D20261208-2、-3，`rev 2026-12-08.1`），通用的监视器 `watch.py` 已建成并接得上定制的监视（见文末；D20261208-4），已发布（D20261208-8）。发布后对账 diffusion 和 hc_deduction，由用户转告两边的会话去做：两边的「等待」约定里通用规则已经说了的删掉，各自的 `event_watchdog.py` 换成 `watch.py`（清单按 `rewrites/` 改），diffusion 的 *To promote* 一节随之了结。
+- **状态**：已解决（2026-12-08）。规则和 `watch.py` 已发布、六处同步；diffusion 从 skills 仓库换完（它的 `5a74677`、`56c5c9b`），hc_deduction 由它自己的会话换完（它的 `bace194`：旧看门狗删掉，约定改写，实验里写了一个只看一次、不存状态的检查程序 `code/watch_check.py` 接在清单上，这是定制接法第一次真用）。留下的：diffusion `docs/session-state.md` 的接手队列停在 12-03，归它自己的会话整理；`watch.py` 在长期真实任务上的表现，以 hc 正在跑的这次为第一个检验。
 
 ## 2026-12-08 处理（skills 仓库的会话）
 
@@ -28,7 +30,7 @@
 ## 通用的监视器脚本（2026-12-08 起）
 
 - **用户原话**：「另外，我有一个问题啊，就是脚本要不要写一个通用的」「你跟advisor探讨一下，怎么写这个监视器脚本比较好吧？」
-- **状态**：已建成，`how-we-work/scripts/watch.py`（D20261208-3、-4，spec `docs/specs/20261208-how-we-work-watch-spec.md`），未发布。两个项目真实清单的改写和改写脚本在本 issue 的参考目录 `rewrites/`，盲读检验在 `blind-read/`。在真实主机上跑过 `items` 和 `wait`（远程 `check` 的两行输出、读 stdin 的检查不吞掉后面的探查）。
+- **状态**：已建成，`how-we-work/scripts/watch.py`（D20261208-3、-4，spec `docs/specs/20261208-how-we-work-watch-spec.md`），未发布。两个项目真实清单的改写和改写脚本在`archive/20261208/20261202-how-we-work-agents-kept-alive-around-long-runs-reference/rewrites/`，盲读检验在 `blind-read/`。在真实主机上跑过 `items` 和 `wait`（远程 `check` 的两行输出、读 stdin 的检查不吞掉后面的探查）。
 
 ## 2026-12-08 发布后的对账
 
