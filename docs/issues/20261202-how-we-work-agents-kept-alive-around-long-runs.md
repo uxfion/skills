@@ -29,3 +29,9 @@
 
 - **用户原话**：「另外，我有一个问题啊，就是脚本要不要写一个通用的」「你跟advisor探讨一下，怎么写这个监视器脚本比较好吧？」
 - **状态**：已建成，`how-we-work/scripts/watch.py`（D20261208-3、-4，spec `docs/specs/20261208-how-we-work-watch-spec.md`），未发布。两个项目真实清单的改写和改写脚本在本 issue 的参考目录 `rewrites/`，盲读检验在 `blind-read/`。在真实主机上跑过 `items` 和 `wait`（远程 `check` 的两行输出、读 stdin 的检查不吞掉后面的探查）。
+
+## 2026-12-08 发布后的对账
+
+- **diffusion**：用户：「Diffusion，我现在没有在跑，你看你这边可以操作吗？」。从这里做了（它的提交 `5a74677`）：12-03 起一直空盯着已完成任务的看门狗和 Codex 转发停掉（停之前用 `watch.py items` 确认清单里每个驱动和进度都已过完成标记、要叫醒的完成标记都在）；`docs/conventions/experiments.md` 去掉通用规则已经说了的（等待由脚本做、驱动脱离会话、事件怎么处理）和 *To promote*，旧看门狗那条换成 `watch.py` 的清单（`stalls` 静默 2400 秒，用户的四十分钟）和 Codex 上的转发；`docs/conventions/subagents.md` 去掉两条（起跑即交回、跑完是另一件活）；`docs/rules-sources.md` 相应改了，12-03 讲 subagent 的那条原话已在本仓库的出处文件里；`docs/tools/event_watchdog.py`、它的测试、旧转发脚本在 git 里删掉；README 的目录表和 `docs/session-state.md` 的指针改了。留着没动的：已结束实验 `20261203-ablation-prior-and-efficiency` 的续跑脚本和测试还提到旧工具，两个 11-25 实验目录里的旧轮询脚本（实验结束后不动）；`docs/session-state.md` 的「立即接手」队列是 12-03 的，任务 12-05 都已完成，过时了，留给它自己的会话整理。
+- **hc_deduction**：用户已转告正在跑的会话换用 `watch.py`、删掉旧的（用户：「HC我已经传达给正在跑的任务了」）。等它换完再看一眼。
+
