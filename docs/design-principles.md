@@ -121,7 +121,7 @@ The standard is the writing-for-agents skill *(mattpocock)*: every document foll
 
 **Language by reader.** What agents read (SKILL.md and its references, AGENTS.md, briefs, memory) is English, quoting the user verbatim in Chinese; what the user reads (README, specs, issues, reports) is Chinese.
 
-**Changing instruction text** — AGENTS.md and `agent-instructions/` — goes through a review loop, however small the change: read it sentence by sentence with a Chinese rendering and name the defect exactly; hunt double readings in every copy the text lands in; write from the user's points in their own words, not from the last draft; fix at the point of use, not with a patch sentence; have the advisor review the draft where the session has one, otherwise check it yourself; show the user one change at a time, **原文** and **修改建议** verbatim with their Chinese, then the reason, and wait. The global instructions change only with the user's consent.
+**Changing instruction text** — AGENTS.md and `agent-instructions/` — goes through a review loop, however small the change: read it sentence by sentence with a Chinese rendering and name the defect exactly; hunt double readings in every copy the text lands in; write from the user's points in their own words, not from the last draft; fix at the point of use, not with a patch sentence; have the advisor review the draft where the session has one, otherwise check it yourself; a change the user has not asked for is shown to them one change at a time, **原文** and **修改建议** verbatim with their Chinese, then the reason, and waits for their word. The global instructions change only with the user's consent.
 
 ## 5. Deciding with the user
 
