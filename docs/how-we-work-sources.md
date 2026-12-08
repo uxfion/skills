@@ -629,6 +629,9 @@ The block quotes the user only where the words are content of a rule (a question
 
 - **A decision is written in the turn it settles**
   - 「注意，不要忘记你的主线程任务。我提到的这些点，你要快速记录」
+- **The formats below are where a new header comes from; they are shown in Chinese** (D20261208-11; the table of the records no longer gives a language)
+  - 2026-12-05, in another project, where the user reads only the chat and the README and had asked for the files they do not read to be in English: 「所以我感觉有一些东西我基本上不看的或者完全不会看的，你就写成你方便的英文，就是根据 language by audience」; then, of a plan that kept decisions and rule sources in Chinese because the references fixed it: 「出处固定用中文这个是不是有点问题啊？为什么是固定用中文而不是 language by audience 呢？这个你要在 skills 那个仓库记个 issue。」
+  - Until 2026-12-08 the table fixed Chinese for eight records and English for the rules files, and the project-rules reference kept the sources file in Chinese. No word of the user's set this: the 2026-11-10 spec (§7) set only the skill's own files by reader.
 
 ### Direction: `docs/goal.md`
 
@@ -772,6 +775,10 @@ The block quotes the user only where the words are content of a rule (a question
   - The wording (D20261208-7): shown a version with three branches, 「你看一下，这样是不是有点绕，还是说这样是比较最优的方案？和Advisor讨论过了吗？」; shown a fourth, 「我还是不满意，你按照我们的设计原则过一遍」. The pass found that who decides what already stands in the block (*Who decides what*), and that the paragraph had given it a second home; the change came down to the scope words.
 
 ## project-rules
+
+### Sources: `docs/rules-sources.md`
+
+- **The one home of where the project's rules came from** (D20261208-11): until 2026-12-08 it went on "kept in Chinese"; the user's words are under records, *What holds for every record*.
 
 ### The rules file
 

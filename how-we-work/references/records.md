@@ -23,23 +23,23 @@ A later session starts with no memory of this one, and the user comes back to a 
 - **History is appended; current state is rewritten.** In a record that is the history (decisions, what others said, the experiment log), entries are added at the end and an old entry gains only a pointer to what later changed it. A record that shows how things stand (the to-do list, the exploration tree, an issue's status, an alignment table) is rewritten to the present. The one other change an old entry ever sees is the removal of a statement that never held (*Keeping records true*, below).
 - **An id is never reused.** Read the file's last entries before taking a number: two sessions may be writing the same file.
 - **A decision is written in the turn it settles**, before the work that follows from it. A problem or a passing idea is written the moment it comes up, quickly, and the main line goes on.
-- **Each record file opens with what it takes and its entry format**, and an entry follows the header of its own file. The formats below are where a new header comes from. A project may add fields; where it changes a format, its own records file (`docs/conventions/records.md`) says why.
+- **Each record file opens with what it takes and its entry format**, and an entry follows the header of its own file. The formats below are where a new header comes from; they are shown in Chinese, and a record kept in English takes the same fields in English. A project may add fields; where it changes a format, its own records file (`docs/conventions/records.md`) says why.
 
 ## The records
 
-| Record | File | Language | Changes by |
-|---|---|---|---|
-| Direction | `docs/goal.md` | Chinese | rewriting, only with the user |
-| Decisions | `docs/decisions/<YYYYMM>.md` | Chinese | appending |
-| To-do | `docs/todo.md` | Chinese | rewriting |
-| What others said | `docs/meetings.md` | Chinese | appending (what was said); rewriting (the alignment table) |
-| Issues | `docs/issues/<YYYYMMDD>-<topic>.md` | Chinese | rewriting, one file per problem |
-| Specs | `docs/specs/<YYYYMMDD>-<topic>-spec.md` | Chinese | rewriting until built, then frozen |
-| An unattended run | `docs/goals/<YYYYMMDD>-<topic>.md` | Chinese | as the unattended reference of this skill says; its parts are there |
-| The project's own rules | `docs/rules.md`; `docs/conventions/<name>.md` | English: agents read them | rewriting; the project-rules reference of this skill has the entry and where each rule goes |
-| Where the project's rules came from | `docs/rules-sources.md` | Chinese | appending; a bullet moves with its rule (the project-rules reference) |
-| Exploration tree | `docs/exploration-tree.md` | Chinese | rewriting |
-| Experiment log | `docs/experiment-log.md` | by the common block's rule: Chinese where the user reads it, English where only agents do; an existing log keeps its language | appending |
+| Record | File | Changes by |
+|---|---|---|
+| Direction | `docs/goal.md` | rewriting, only with the user |
+| Decisions | `docs/decisions/<YYYYMM>.md` | appending |
+| To-do | `docs/todo.md` | rewriting |
+| What others said | `docs/meetings.md` | appending (what was said); rewriting (the alignment table) |
+| Issues | `docs/issues/<YYYYMMDD>-<topic>.md` | rewriting, one file per problem |
+| Specs | `docs/specs/<YYYYMMDD>-<topic>-spec.md` | rewriting until built, then frozen |
+| An unattended run | `docs/goals/<YYYYMMDD>-<topic>.md` | as the unattended reference of this skill says; its parts are there |
+| The project's own rules | `docs/rules.md`; `docs/conventions/<name>.md` | rewriting; the project-rules reference of this skill has the entry and where each rule goes |
+| Where the project's rules came from | `docs/rules-sources.md` | appending; a bullet moves with its rule (the project-rules reference) |
+| Exploration tree | `docs/exploration-tree.md` | rewriting |
+| Experiment log | `docs/experiment-log.md` | appending |
 
 ### Direction: `docs/goal.md`
 
