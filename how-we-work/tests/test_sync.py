@@ -453,7 +453,7 @@ class Rev(unittest.TestCase):
     """The begin marker of common.md carries the day the block last changed, and the sync trusts it to tell an older
     install from a newer block. This pair is the block's text as it stood at that rev: a change to the text that
     leaves the rev alone fails here."""
-    REV, SHA256 = "2026-12-08.1", "3b470a592c5af8106294498b2e92ab1c29b0d5209fd32a6cc93aab4829be4943"
+    REV, SHA256 = "2026-12-08.2", "c635f5a1fc1b1b9e314f58ebcbc028e49471904895b78f0766ad3af0d4a39f6d"
 
     def test_the_rev_moves_whenever_the_block_changes(self):
         data = (ENTRY.parent.parent / "common.md").read_bytes()

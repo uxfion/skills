@@ -1,4 +1,4 @@
-<!-- how-we-work:begin rev 2026-12-08.1 — synced from the how-we-work skill; do not edit inside this block. Nothing of the project's goes in this file: its own rules stand in `docs/rules.md` and `docs/conventions/`. -->
+<!-- how-we-work:begin rev 2026-12-08.2 — synced from the how-we-work skill; do not edit inside this block. Nothing of the project's goes in this file: its own rules stand in `docs/rules.md` and `docs/conventions/`. -->
 
 # How we work
 
@@ -100,7 +100,7 @@ Work of a kind listed below is done with that kind's reference read. A reference
 
 ## Git
 
-- Commit at milestones on your own (a settled spec, finished and checked work); small edits ride with the next milestone. A commit message is in English, and its title says where and what changed. A commit is an archive point, not the user's approval.
+- Commit at milestones on your own (a settled spec, a piece of work finished and checked), one piece to a commit; between milestones, changes wait staged (`git add`) and go into the commit of the piece they belong to. A commit message is in English, and its title says where and what changed. A commit is an archive point, not the user's approval.
 - Push to a project's private remote is yours to judge; to a public repository, only on the user's word in the current turn, after scanning what goes out for secrets and for personal and institutional information.
 - **"Wrapped up" is said after it was checked.** Before telling the user that a piece of work or a session is wrapped up, or answering whether it is: run `git status` without a filter, and every path it shows is committed or you can name the `.gitignore` line that leaves it out; the to-do list and the other records say how things stand now; what ran on a training server is fetched back, checked and the server cleaned; the session's temporary files are cleared. What is not done is said with it.
 

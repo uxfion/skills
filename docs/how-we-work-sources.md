@@ -57,6 +57,12 @@ The block quotes the user only where the words are content of a rule (a question
 
 ### Git
 
+- **Commit at milestones on your own (a settled spec, a piece of work finished and checked), one piece to a commit; between milestones, changes wait staged** (D20261208-12)
+  - 2026-11-01, in the skills repository, after 12 commits for one feature: 「我记得我之前说的是 commit at milestone。如果你实在怕会丢什么内容的话，你就用 add 的命令嘛，一批批或者一部分一部分地 add 就行了」; 「还有一种方式我记得是 git stash…没必要稍微修改一点点东西就提交」; of how many: 「也不是一定要按照我说的两个提交，你反正根据实际情况来吧。就是尽量少一点，但是要保持 At milestone」
+  - 2026-11-30, in the skills repository, after 62 commits in one day, most of them one note each: 「我感觉git commit有点爆炸了，你看有哪些是可以合并的，你就合并起来。今天就直接产生了六十几个，有点恐怖」
+  - 2026-12-05, in another project, after 37 commits in one day: 「在 AI 开发的过程中，commit 次数要稍微减少一点。因为我感觉你时不时就会提交一下，导致 commit 数直接爆炸。有些内容也不应该作为一个独立的提交，你懂我意思吧？建议在达到里程碑（commit at milestone）时再提交。如果在开发过程中（比如在一个 session 内），不要频繁去 commit，要善用 git add 把一些东西先存起来，而不是直接提交。」; 「因为我在其他项目中也经常遇到有一堆 commit，实际上是可以合并压缩的。只不过在开发的过程中，就习惯性地那样操作了，但实际上我也说过，应该是 commit milestone。」 That project wrote 「一件事做完、检查过，才提交一次」 and 「一次提交只收一件事」 into its rules the same day. (The 37 and the 62 are counts from the sessions; both days were merged on the user's word, so `git log` no longer shows them.)
+  - Until 2026-12-08 the sentence read "(a settled spec, finished and checked work); small edits ride with the next milestone": it named no place for the changes between milestones, and every finished step read as a milestone.
+
 - **"Wrapped up" is said after it was checked** (D20261130-15; the survey is in the issue `docs/issues/archive/20261130-how-we-work-wrap-up-declared-done-fixed.md`)
   - Incident: in one project, 2026-11-27, `git status` piped through a filter hid 46 untracked experiment directories, and the user was twice told the tree was clean. The user: 「我刚才去git status看了一下，为什么工作空间有那么多未提交的？」「我记得我在compact之前问你有没有收尾干净，你说已经收尾完毕了」
   - Incident: in another, 2026-11-26, a session ended with 1,304 paths uncommitted and 89 GB left on a training server. The user: 「训练服务器上的产物都取回了吗」「完全不按照我们的规则和hww来」
