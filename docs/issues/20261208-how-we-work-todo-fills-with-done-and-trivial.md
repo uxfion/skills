@@ -96,8 +96,8 @@
 六个项目按新规则清理时，碰到 `records.md` 待办一节没说到的三处：
 
 1. **别处引用着要删的行。** diffusion 的 README（当前的一页速览和留档的几版）、一份约定文件用编号指向待办行，比如「结论见 `docs/todo.md` B29」。行删了，指针就落空。这次的处理：每个文件头加一句「删掉的行，原文用 `git show <提交>:docs/todo.md` 查」，照的是 layout 参考 *Replacing and deleting* 的「name the commit」。规则可以考虑写一句：别的文件指向这件事的记录，不指向待办行。
-2. **行里的「用户原话」删行时去哪。** 新规则说一行带着开启它的话，又说用户后来的话进这件事的记录；开启它的那句话删行时去哪，没有说。这次靠 git 历史留着。hc_deduction 有一行（B61），用户的原话只在行里。
-3. **有的项目没有地方放验收。** network 的工作是改配置，它的记录是只能往后追加的决定条目，「用户测过能用」「各设备换好了」这样的验收没有地方写。这次没删这几行（network 6 行），改成 ⏳，写明缺什么。规则说「for a small change, the changed file is that record」，但验收写不进配置文件。
+2. **行里的「用户原话」删行时去哪。** 新规则说一行带着开启它的话，又说用户后来的话进这件事的记录；开启它的那句话删行时去哪，没有说。这次靠 git 历史留着；用户原话只在行里的两行（hc_deduction B61、network B6）没删，改成 ⏳。
+3. **有的项目没有地方放验收。** network 的工作是改配置，它的记录是只能往后追加的决定条目，「用户测过能用」「各设备换好了」这样的验收没有地方写。这次没删这几行（network 7 行），改成 ⏳，写明缺什么。规则说「for a small change, the changed file is that record」，但验收写不进配置文件。
 
 逐行核对的明细在 `20261208-how-we-work-todo-fills-with-done-and-trivial-reference/reconcile-20261208/`。
 
