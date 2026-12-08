@@ -57,11 +57,12 @@ The block quotes the user only where the words are content of a rule (a question
 
 ### Git
 
-- **Commit at milestones on your own (a settled spec, a piece of work finished and checked), one piece to a commit; between milestones, changes wait staged** (D20261208-12)
+- **Commit at milestones on your own (a settled spec, a piece of work finished and checked); between milestones, changes wait staged** (D20261208-12, -14)
   - 2026-11-01, in the skills repository, after 12 commits for one feature: 「我记得我之前说的是 commit at milestone。如果你实在怕会丢什么内容的话，你就用 add 的命令嘛，一批批或者一部分一部分地 add 就行了」; 「还有一种方式我记得是 git stash…没必要稍微修改一点点东西就提交」; of how many: 「也不是一定要按照我说的两个提交，你反正根据实际情况来吧。就是尽量少一点，但是要保持 At milestone」
   - 2026-11-30, in the skills repository, after 62 commits in one day, most of them one note each: 「我感觉git commit有点爆炸了，你看有哪些是可以合并的，你就合并起来。今天就直接产生了六十几个，有点恐怖」
   - 2026-12-05, in another project, after 37 commits in one day: 「在 AI 开发的过程中，commit 次数要稍微减少一点。因为我感觉你时不时就会提交一下，导致 commit 数直接爆炸。有些内容也不应该作为一个独立的提交，你懂我意思吧？建议在达到里程碑（commit at milestone）时再提交。如果在开发过程中（比如在一个 session 内），不要频繁去 commit，要善用 git add 把一些东西先存起来，而不是直接提交。」; 「因为我在其他项目中也经常遇到有一堆 commit，实际上是可以合并压缩的。只不过在开发的过程中，就习惯性地那样操作了，但实际上我也说过，应该是 commit milestone。」 That project wrote 「一件事做完、检查过，才提交一次」 and 「一次提交只收一件事」 into its rules the same day. (The 37 and the 62 are counts from the sessions; both days were merged on the user's word, so `git log` no longer shows them.)
   - Until 2026-12-08 the sentence read "(a settled spec, finished and checked work); small edits ride with the next milestone": it named no place for the changes between milestones, and every finished step read as a milestone.
+  - The same day, before release, the sentence also said "one piece to a commit … go into the commit of the piece they belong to" (added by the main agent, not the user's). Walked through with the new to-do rule it made shared record files and each small item want a commit of their own; shown the walk-through, the user: 「可以的」, and the clause went (D20261208-14).
 
 - **"Wrapped up" is said after it was checked** (D20261130-15; the survey is in the issue `docs/issues/archive/20261130-how-we-work-wrap-up-declared-done-fixed.md`)
   - Incident: in one project, 2026-11-27, `git status` piped through a filter hid 46 untracked experiment directories, and the user was twice told the tree was clean. The user: 「我刚才去git status看了一下，为什么工作空间有那么多未提交的？」「我记得我在compact之前问你有没有收尾干净，你说已经收尾完毕了」
@@ -654,6 +655,14 @@ The block quotes the user only where the words are content of a rule (a question
   - Incident: the first decision record used one running number: 「如果你用同一个编号，后面会增长得很快。你觉得是不是应该按照日期或者其他方式去编号？」
 
 ### To-do: `docs/todo.md`
+
+- **A row says what is left to do and where the work lives** (D20261208-13; the issue `docs/issues/20261208-how-we-work-todo-fills-with-done-and-trivial.md` has the measurements and the walk-through)
+  - 2026-12-08, of this repository's list: 「我们现在如果把已经完成的、一些无关紧要的小事都记在 to do 里面，是不是会非常爆炸？我感觉现在所有事情都会记到 to do 里面，有点问题。」
+  - The measure: 「我是在乎整个上下文的效率，也就是整个 harness 的效率。」
+  - Of what is done: 「你一定要注意，一个 todo 做完后还要删掉，并明确具体去哪里、应该归档到哪里，也就是这件事自己的记录里面。这个过程一定要做好一点，以及包括验收或者这个 TODO 的去向，一定要讲清楚，确定清楚去向以后，记录妥当以后，你再删。」
+  - Of work half done: 「我觉得做了一半的也应该是要到todo的，但是，这是我的一个感觉，不一定正确」; shown one row per item holding only the step in hand: 「可以」. Shown the whole after a simulated walk: 「todo基本上确定了，就是按照你推荐的那个方案来。」
+  - Incident: rows of every status had become the work's running log (hc_deduction's longest row 3.5 KB of later words and dated progress); diffusion's list was 71 KB, read at every session start.
+  - Until 2026-12-08 the section said "A finished row keeps one line on how it ended and where the result is", with a ✅ example, and "An item of the user's carries their words".
 
 - **It is the agent's to keep**
   - 「觉得 todo 应该不是我去维护的，应该是你去维护的，因为做事情的是你」
