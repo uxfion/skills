@@ -331,6 +331,24 @@ class Outside(Base):
     """A project's AGENTS.md holds its title and the block. sync says which lines stand outside the block, at every
     run, and moves none."""
 
+    def test_a_claude_md_that_hides_agents_md_is_reported(self):
+        """Claude Code reads a CLAUDE.md in place of AGENTS.md, so the block would not be in context, and nothing would say so."""
+        self.put(b"# Project\n\n" + BLOCK + b"\n")
+        ok = {"code": "ok", "file": "AGENTS.md", "block": "current"}
+        (self.project / ".claude").mkdir(exist_ok=True)
+        for name in ("CLAUDE.md", "CLAUDE.local.md", ".claude/CLAUDE.md"):
+            with self.subTest(name=name):
+                beside = self.project / name
+                beside.write_text("Our rules.\nSee AGENTS.md.\n", encoding="utf-8")
+                code, out, err = self.run_entry("sync", cwd=self.project)
+                self.assertEqual((code, [{k: v for k, v in line.items() if k != "hint"} for line in out], err),
+                                 (0, [ok, {"code": "hidden", "file": "AGENTS.md", "by": [name]}], ""))
+                beside.write_text("Our rules.\n@AGENTS.md\n" if "/" not in name else "@../AGENTS.md\n", encoding="utf-8")
+                self.assertEqual(self.run_entry("sync", cwd=self.project), (0, [ok], ""))
+                beside.unlink()
+        (self.project / "CLAUDE.md").symlink_to("AGENTS.md")
+        self.assertEqual(self.run_entry("sync", cwd=self.project), (0, [ok], ""))
+
     def test_lines_outside_the_block_are_reported_and_left_alone(self):
         clean = b"# Project\n\n" + EMPTY_PAIR + b"\n"
         self.put(clean)

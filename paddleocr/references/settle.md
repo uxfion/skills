@@ -6,6 +6,8 @@ Your prompt names the document's folder and its source: a PDF, or the page image
 
 In the folder, `<stem>.md` is the text you edit, with `<!-- page N -->` before each page; the record, `<stem>.json`, and the figures in `imgs/` are `ocr.py`'s to write. You are the only one writing to this folder. Do the work yourself, with no subagents and no git.
 
+Contents: tools · recording · 1 text findings · 2 figures · 3 beyond the findings · 4 report.
+
 ## Tools
 
 Start every shell call with `set -o pipefail; export PATH="<skill>/scripts:$PATH";`, where `<skill>` is the folder above the one holding this brief; `ocr.py <word> -h` is each word's reference.

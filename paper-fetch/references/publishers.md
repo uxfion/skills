@@ -2,6 +2,8 @@
 
 Context for the chain in [`paper-fetch`](../SKILL.md) (*Get the file*), learned from real runs: what to do when a `page` handoff is yours to work. Commands belong to the `opencli-browser` skill; this file holds only what is specific to fetching paper PDFs. Add a publisher once a run has verified it, and mark guesses as unverified; when a site behaves differently from what is written here, follow the page and say so in the report's skill notes. Every file, from any source, is the paper only once `claim` has checked it: a correction notice, another paper and a proxy's error page all arrived looking right (2026-10).
 
+Contents: Chrome's PDF setting · reach of browser automation · getting the bytes · the Connector's proxy redirect · gates that do not look like login pages · pages nobody can pass · open copies and metadata services · conference proceedings · discovery systems · verified publishers (IEEE, ScienceDirect, others) · versions on the page and on the file · unverified expectations · symptoms.
+
 ## Chrome's PDF setting decides everything
 
 The flow needs Chrome set to **download** PDFs: `chrome://settings/content/pdfDocuments` → "Download PDFs" (隐私和安全 → 网站设置 → 更多内容设置 → PDF 文档 → 下载 PDF 文件). Only the user can change it: browser automation cannot open `chrome://` pages, so this is a gate.

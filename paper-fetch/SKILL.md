@@ -25,6 +25,16 @@ From "a paper" to a file of it you can trust: which paper it is, what is known a
 
 **The user helps; the work is yours.** The run is the same whether or not the user is watching: you and your agents fetch every paper. The user may log in, pass a CAPTCHA or click a download at any moment, and that only speeds things up — the watcher files their downloads. Say early what you can foresee needing them for ("3 of these need the institutional login — if you can, log in now: Ctrl+N, a normal window"). Only the last pass is planned around them; before it, a gate waits for them about ten minutes and sees for itself when they are through, without reloading the page (references/gate.md).
 
+## Reaching a page
+
+Fall back instead of stopping: a blocked request, a verification page or an empty result is a reason to take the next rung.
+
+1. Direct access — metadata APIs (doi.org, Crossref, OpenAlex, arXiv), web fetch.
+2. OpenCLI adapters, discovered at run time. An API-type adapter (`Browser: no` in its command's `--help`) is still a direct request and fails the same way when blocked; when it does, `opencli web read --url …` reads the page inside the user's Chrome with their cookies, and `opencli browser` lets you work the page yourself.
+3. A browser-type adapter (`Browser: yes`) that fails was already in the real browser, so it was most likely blocked: open the same page in a session and look — a verification or login page is a gate; a normal page means the adapter broke, so read it yourself. Keep the adapter's raw output in `<dir>/scratch/` for the skill notes.
+
+Retry a transient error once; a 403 or a verification page goes straight to the next rung. Publisher hosts and Google Scholar start at rung 2; Google Scholar at most once a minute. A host that answers 429 is left alone until its Retry-After, else an hour (the scripts keep that in the machine's pace file, `~/.cache/paper-fetch/pace.json` or `$PAPER_FETCH_PACE`). Files a tool writes on the way, and one-off code, go into `<dir>/scratch/` and leave with it.
+
 ## Skills and tools it relies on
 
 Each skill is installed on its own, beside this one (`../<name>/`); paper-to-zotero calls this skill when it imports, and nothing here needs it.
@@ -98,7 +108,7 @@ A handoff record, `<dir>/handoffs/<id>.json`, holds the paper, the evidence and 
 
 ### The paper agent
 
-One background subagent per paper with an open `page` or `file` handoff (Claude Code `model: "sonnet"`, Codex `luna`), keeping its paper for the whole run. Paper agents and browser agents work the web as the user: at most five of them at once, the rest queued. Their brief is [references/web-agent.md](references/web-agent.md); the dispatch gives the rest:
+With one or two papers open, be the paper agent yourself, by its brief. In a batch, one background subagent per paper with an open `page` or `file` handoff, on a cheap model that is good at working a browser, keeping its paper for the whole run. Paper agents and browser agents work the web as the user: at most eight of them at once, the rest queued. Their brief is [references/web-agent.md](references/web-agent.md); the dispatch gives the rest:
 
 ```text
 You are the paper agent for "<title>", for the whole run. Your brief: <paper-fetch's directory>/references/web-agent.md.
@@ -111,7 +121,7 @@ What comes back is each of the paper's handoffs closed, which `pf.py todo <dir> 
 - the user said 跳过 for its paper: it answers the page handoff `skipped_by_user`;
 - a `claimed` event for its paper (the watcher's log you follow, *Ready*): the file the watcher filed, which closed its page handoff.
 
-An agent that cannot be resumed is replaced by a fresh one with the same dispatch; its brief has it read what was tried before it acts. Without subagents, be the paper agent yourself by that brief, one paper at a time.
+An agent that cannot be resumed is replaced by a fresh one with the same dispatch; its brief has it read what was tried before it acts. Without subagents, take the papers yourself, one at a time.
 
 ### The browser agent
 
@@ -127,7 +137,7 @@ What comes back is the file its section names and a report of the exceptions; re
 
 ### The judge
 
-Judges are background subagents on a cheap model (Claude Code `model: "sonnet"`, Codex `luna`), about twenty items each, up to ten at once, since they touch no site. Their brief is [references/judge.md](references/judge.md), a section per task; the dispatch gives the rest:
+A few items you judge yourself, by the judges' brief. More go to judges: background subagents on a cheap model, about twenty items each, at most eight at once. Their brief is [references/judge.md](references/judge.md), a section per task; the dispatch gives the rest:
 
 ```text
 You are a paper-fetch judge. Your brief: <paper-fetch's directory>/references/judge.md, *<Handoff records | Pinning a
@@ -195,18 +205,6 @@ pf.py downloads <dir>
 
 Done when Downloads holds no file of this run, every session's close has answered "tab lease released", and every file left anywhere is named with its location.
 
-## Rules
-
-### Reaching a page
-
-Fall back instead of stopping: a blocked request, a verification page or an empty result is a reason to take the next rung.
-
-1. Direct access — metadata APIs (doi.org, Crossref, OpenAlex, arXiv), web fetch.
-2. OpenCLI adapters, discovered at run time. An API-type adapter (`Browser: no` in its command's `--help`) is still a direct request and fails the same way when blocked; when it does, `opencli web read --url …` reads the page inside the user's Chrome with their cookies, and `opencli browser` lets you work the page yourself.
-3. A browser-type adapter (`Browser: yes`) that fails was already in the real browser, so it was most likely blocked: open the same page in a session and look — a verification or login page is a gate; a normal page means the adapter broke, so read it yourself. Keep the adapter's raw output in `<dir>/scratch/` for the skill notes.
-
-Retry a transient error once; a 403 or a verification page goes straight to the next rung. Publisher hosts and Google Scholar start at rung 2; Google Scholar at most once a minute. A host that answers 429 is left alone until its Retry-After, else an hour (the scripts keep that in the machine's pace file, `~/.cache/paper-fetch/pace.json` or `$PAPER_FETCH_PACE`). Files a tool writes on the way, and one-off code, go into `<dir>/scratch/` and leave with it.
-
-### Report
+## Report
 
 Say per paper what was got and how (route, label, check), what was not and why (each pass's tries, the outcome's `last`), the gates hit, the blocks (site, paper), the sources a 429 stopped — and **skill notes**: anything this skill lacked, got wrong or made you work around (a site that behaved unlike publishers.md says), for the user to decide whether to change it. Inside an import, these go into paper-to-zotero's report.

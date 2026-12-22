@@ -24,7 +24,7 @@ What to do beyond each line's `hint`:
 
 - `differs`: use the server as it runs; to start it as you asked, `down` it once `status` shows it idle, then `up`.
 - `foreign_cuda`: report it to the user and fix it per install.md; then `down` and `up`, until `up` shows none.
-- `server_failed`: read the log named in `detail`. A long log goes to a background subagent on a cheap model (Claude Code `model: "sonnet"`, Codex `luna`), sent with:
+- `server_failed`: read the log named in `detail`. A long log goes to a background subagent on a cheap model, sent with:
 
   ```text
   You are reading a vLLM server's log for the vllm-serve skill. The log: <its path; on a server, the ssh command that prints it>. Read all of it, then <vllm-serve's directory>/references/install.md, section "A server that does not start, or loads foreign CUDA". Reply with the log lines that give the cause, verbatim, and the entry of that section they match, or "no entry"; when no line gives a cause, "no cause" and the log's last 30 lines. Done when every traceback in the log is accounted for in your reply. Write no files, send no subagents, no git. If you cannot read the log, say what you tried.

@@ -65,7 +65,7 @@ If a needed source is missing, you obtain it by paper-to-zotero's references/imp
 **Whether to read a paper through is yours to judge.** Read through a paper that matters to the project: one its decisions will lean on, or one close to its problem. A paper from a strong journal or conference weighs more. For the rest, look up what you need. Papers are read when a task needs them, never in bulk at import. A note `pr.py check --full` already finds `complete` is not read again: look up what it lacks. Nor is a note whose only gaps in `check --full` are Q9, Q3 **核心机制** and Q6 **更好的验证**, a note from before Q9: a lookup fills the lines its question needs (*Look it up*, step 3), a read-through all of them.
 
 1. **Take** (*Every change to a note*, step 1). With `better_pdf`, *Move a note to a better version* comes first.
-2. **Send the reader** (*Handoffs*). A subagent running this flow is its own reader: it reads by references/reading.md, then goes on from step 3 with its own findings, and keeps what would be `report.md` in its reply.
+2. **Send the reader** (*Handoffs*); a paper whose detail your own task goes on with, you read yourself, by references/reading.md, since a report carries less than the reading. A subagent running this flow is its own reader: it reads by references/reading.md, then goes on from step 3 with its own findings, and keeps what would be `report.md` in its reply.
 3. **Check what comes back**, against the files:
    - the checks of *Every change to a note*, step 3, with `--full`;
    - a package that had open findings: `ocr.py findings <package>` exits 0;
@@ -99,7 +99,7 @@ Done when `pr.py check` prints the new PDF as `version` and `pr.py put` answers 
 
 The scripts settle what is certain and stop where judgement starts; the table lists those stops and who takes them.
 
-**The reader** is a background subagent on the session's own model (Claude Code: no `model`; Codex: its default), one per paper, up to 5 at once. Send it with every `<…>` filled in: each skill's directory as an absolute path, the rest from `pr.py take`'s line:
+**The reader** is a background subagent on the default model, one per paper, at most 8 at once. Send it with every `<…>` filled in: each skill's directory as an absolute path, the rest from `pr.py take`'s line:
 
 ```text
 You are paper-read's reader. <paper-read> is <this skill's directory>. Start every shell call with: `set -o pipefail; export PATH="<paper-read>/scripts:<paper-to-zotero>/scripts:<paddleocr>/scripts:$PATH";` Your brief: <paper-read>/references/reading.md; the note format: <paper-read>/references/note-format.md. The paper: <title> · <first author> · <year> · <venue> · <DOI> · aka: <its aka/ names, or none>. Scratch: <scratch>. Note: <note>. PDF: <input>. Package: <package or none>. Older notes: <old_notes or none>.

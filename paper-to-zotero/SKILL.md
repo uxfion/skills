@@ -11,11 +11,13 @@ Everything in Zotero: items with their PDFs, filed and tagged; the library tidie
 
 | operation | where |
 |---|---|
-| Import papers: a title, DOI, arXiv id, link, list, .bib or search results; one more file (a supplement, another version) for a paper the library has | [references/import.md](references/import.md) |
+| Import papers: a title, DOI, arXiv id, link, list, .bib or search results; one more file (a supplement, another version) for a paper the library has | [references/import.md](references/import.md); two or more papers: [references/batch.md](references/batch.md) as well |
 | A library paper's structured package and PDF, to read or parse | *Reading a library paper* below |
 | Tidy or fix the library: tags, collections, fields, duplicates, attachment titles, the trash | [references/organize.md](references/organize.md) |
 | A note: take it out as Markdown, put it back | references/organize.md, *Notes* |
 | Export a collection as BibTeX | references/organize.md, *Exporting BibTeX* |
+| What an attachment's title says, and which files an item keeps | [references/attachment-titles.md](references/attachment-titles.md) |
+| `p2z.py ready` reports something missing | [references/install.md](references/install.md) |
 
 **Sibling skills.** Each is installed on its own, beside this one; an operation that needs one checks for its `SKILL.md` when the operation starts:
 
@@ -38,7 +40,7 @@ Everything in Zotero: items with their PDFs, filed and tagged; the library tidie
 
 A script settles only what is certain — an identifier that matches, the same md5, Zotero's own reply — and stops at everything else with its evidence. The table indexes those stops and the work beside them; the step it points to sends each, and the brief is what the taker reads.
 
-**Judges and tagging subagents** are background subagents on a cheap model (Claude Code `model: "sonnet"`, Codex `luna`), about 20 cases each, up to 10 at once, judges and tagging subagents together, since they touch no site. What a judge cannot settle it answers `unknown`, and the step says who takes that. Each is sent with its brief and what the step fills in, the directory as an absolute path; a role that writes files gets `<n>`, a number of yours unique in the run, so no two write the same file:
+A few cases you judge or tag yourself, by the same brief. More go to **judges and tagging subagents**: background subagents on a cheap model, about 20 cases each, at most 8 at once, both kinds together. What a judge cannot settle it answers `unknown`, and the step says who takes that. Each is sent with its brief and what the step fills in, the directory as an absolute path; a role that writes files gets `<n>`, a number of yours unique in the run, so no two write the same file:
 
 ```text
 You are a paper-to-zotero <role>. Your brief: <paper-to-zotero's directory>/references/<brief>. Start every shell call

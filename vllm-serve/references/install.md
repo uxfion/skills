@@ -6,6 +6,8 @@ Run `serve.py` as SKILL.md's *Calling* says. It runs the `vllm` of one uv tool e
 uv tool list | grep -A1 '^vllm'
 ```
 
+Contents: install · verify · weights · what serve.py sets · timings · a start that goes quiet · a server that does not start, or loads foreign CUDA.
+
 ## Install
 
 vLLM gets a uv tool environment of its own, with its own CUDA: its binaries are compiled against one PyTorch build, and that PyTorch's `nvidia-*` CUDA packages collide with those of other GPU frameworks such as PaddlePaddle. Build it where it will run: the tool environment holds absolute paths and cannot be moved or copied. Installing downloads several GB: tell the user, and go ahead (it is a uv package).

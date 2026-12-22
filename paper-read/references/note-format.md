@@ -6,6 +6,8 @@ A paper has one **paper note**: a child note of its item in Zotero whose first l
 
 The note records results (what the paper says, what you judged, what you found) and keeps what the search turned up, whatever its length: ideas not taken further and why, leads ruled out and why, the sources searched and when.
 
+Contents: the skeleton · the nine questions · the tree · evidence · clickable figures and tables · changing a note · language · domain checklist.
+
 ## The skeleton
 
 A note started for a read-through, as `pr.py take` writes it:

@@ -8,6 +8,8 @@ trigger: "Making anything that shows results to someone: a report, a page, slide
 
 A page is there to make the matter clear to its reader. One standard holds for all of them: a report the user reads, the page they present at a group meeting, a technical report for a hospital, a talk, a Word file. Where the page's use changes something (spoken over at a meeting, or read alone), the rule says so. A manuscript follows the papers reference, with *What the page claims* and *One voice* from this one. For a figure or a table asked for on its own, *Results are seen at a glance* and *Figures and tables* hold; it stays with what it shows, in the experiment's `preview/` or the report's `figures/`.
 
+Contents: the reader's questions · what stands where · what the page claims · one voice · words · results at a glance · figures and tables · making the page · the folder · handing over, and after.
+
 ## The page answers its reader's questions
 
 - **Structure and argument are designed from the reader's questions before anything is written.** For a group meeting they are what the last meetings asked, each answered. For a hospital: why the work is needed, what it does and how, its key techniques, its effect, what follows. Where nobody asked, the sections follow the topics of the work. When the request does not say whom the page is for and how it is used, ask in one line.

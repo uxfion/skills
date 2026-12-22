@@ -4,6 +4,8 @@ From what the user gives to Zotero items with their PDFs, filed and tagged, and 
 
 **The directory**, `<imp>` (SKILL.md, *The scratch directory*), holds `<imp>/fetch/`, paper-fetch's directory for this import — a result file per paper, `fetch/results/<slug>.json`, with its files beside it — and `<imp>/records/`, this skill's record per paper under the same slug. A record points at its result (`fetched`) and holds the item to create and what you decided about it (`scripts/p2zlib/run.py` documents both); you change the record, never the result. The slug is the citation key the user brought — the item will carry it — else `<surname><year><first title word>`.
 
+Contents: 0 ready · 1 identify · 2 choose the version · 3 draft the record · 4 get the files · 5 save and attach · 6 read back and report · 7 clear residue · one more file for a paper the library has.
+
 ## 0. Ready
 
 Read `../paper-fetch/SKILL.md` now (no such file → stop, as SKILL.md's *Sibling skills* says): this file names its sections, and its `pf.py` runs on this skill's PATH (SKILL.md, *Calling*).

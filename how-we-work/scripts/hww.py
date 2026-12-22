@@ -108,14 +108,17 @@ A project's AGENTS.md holds its title and the block, nothing else: what only the
 rules file, its convention files and its documents. sync reports the lines it finds outside the block and moves
 none.
 
-stdout: one JSON line for the block, one for what stands outside it, then one for each convention file sync wrote
-to or could not place, in name order, then the lines of each rules file, then one for the sessions.
+stdout: one JSON line for the block, one for a CLAUDE.md that hides it, one for what stands outside it, then one for
+each convention file sync wrote to or could not place, in name order, then the lines of each rules file, then one for
+the sessions.
   {code: "ok", file, block}                block: "updated" or "current". An "updated" line carries a hint, and
                                            with -n it adds dry_run: true and FILE is as it was. registered: true
                                            when the project was added to the list just now
   {code: "not_registered", file, detail, hint}
                                            the project could not be added to the list of projects in the
                                            config (file): a release would skip it. Never printed with -n
+  {code: "hidden", file, by, hint}         a CLAUDE.md of the project that does not import AGENTS.md: Claude Code
+                                           reads it in place of AGENTS.md, the block then not in its context
   {code: "outside", file, lines, hint}     FILE holds more outside its block than a title: the numbers of
                                            those lines, printed at every sync while there are any
   {code: "convention", file, wrote}        wrote: "reference_line"; with -n, dry_run: true and nothing was written
@@ -360,6 +363,21 @@ def with_list_lines(data):
     return None if new == text else new.encode("utf-8", errors="surrogateescape")
 
 
+def hiding(path):
+    """The files beside AGENTS.md that Claude Code reads in its place, as it does with any CLAUDE.md of the project
+    that does not import it: an empty one, a link to it and one that holds the import are none."""
+    found = []
+    for name in ("CLAUDE.md", ".claude/CLAUDE.md", "CLAUDE.local.md"):
+        f = path.parent / name
+        try:
+            text = "" if f.resolve() == path.resolve() else f.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        if text.strip() and not re.search(r"(?m)(?:^|\s)@\S*AGENTS\.md\b", text):
+            found.append(name)
+    return found
+
+
 def headings(data, level=2):
     """A file's headings of one level, a fenced example left out: what a rules file's rules are about (`## `), which
     sessions stopped half way (`### `)."""
@@ -468,6 +486,11 @@ def sync(argv):
               "hint": "This project could not be added to the list of projects in that file, which the skills "
                       "repository's session reads to sync and reconcile the projects: until it is on the list, a "
                       "release skips it. Tell the user; the block itself is as the line above says."})
+    if path.name == "AGENTS.md" and (by := hiding(path)):
+        emit({"code": "hidden", "file": args.file, "by": by,
+              "hint": "Claude Code reads these files in place of AGENTS.md, so the block is not in its context. Add the "
+                      "line `@AGENTS.md` to one that stays (from .claude/, `@../AGENTS.md`); whether it stays is the "
+                      "user's to say."})
     if done["block"] == "updated" and not args.dry_run:       # the numbers are those of the file as it now stands
         data, span = data[:span[0]] + block + data[span[1]:], (span[0], span[0] + len(block))
     if own := outside(data, span):

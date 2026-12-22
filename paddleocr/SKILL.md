@@ -34,7 +34,7 @@ Done when every input has its line with `code` `ok` or `skipped`. Parsing a docu
 
 The parse line's `open` lists its open findings: places where the checks against the source suspect the parse lost, garbled or invented something, or cut a figure wrong (`findings -h`). Settling checks each against the source, fixes the Markdown or gives a verdict, and records that with `ocr.py commit`.
 
-That is routine work, so hand each document to a background subagent on a cheap model that can view images (Claude Code `model: "sonnet"`, Codex `luna`). Give it:
+That is routine work, so hand each document to a background subagent on a cheap model that can view images. Give it:
 
 - the absolute path of [references/settle.md](references/settle.md), its brief;
 - the document's folder, `<outdir>/<stem>`;
@@ -42,7 +42,7 @@ That is routine work, so hand each document to a background subagent on a cheap 
 - for a paper, the absolute path of [references/papers.md](references/papers.md);
 - figures your task rests on that no finding flags, by page and caption.
 
-One subagent per document, which is then the only writer of its folder; at most five run at once unless the user sets another limit.
+One subagent per document, which is then the only writer of its folder; at most eight run at once unless the user sets another limit.
 
 - A document with no open findings needs no subagent.
 - In a batch parsed for later use, leave the findings open: each document is settled when a task first reads it.
