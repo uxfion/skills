@@ -6,62 +6,47 @@ trigger: "Writing or changing a manuscript, its figures or tables, a cover lette
 
 # Papers
 
-Read the reports reference of this skill with this document: the rules for every page that presents the work, a manuscript included, have their home there (*What the page claims*, *One voice*: it is one whole, it has one voice, it stands behind itself, each limit is told once, beside the step that addresses it). This document adds what is the manuscript's own.
+The paper goes out under the user's name, to a reviewer who sees the paper and nothing else. So the reader meets one finished piece of work, what it states is what was done, and every change you make stays visible until the user has read it.
 
-The paper goes out under the user's name, to a reviewer who sees the paper and nothing else. Three things follow, and they are the sections below:
+From the reports reference, *What the page claims* and *One voice* hold here too, and ids, paths and version labels of the project never enter the manuscript. Citations, and what a sentence says a cited paper showed, follow the literature reference.
 
-- The reviewer meets one finished piece of work: *One whole, in a manuscript* and *Not defensive*.
-- What the paper states is what was done, and how favourably it is told has a rule of its own: *Presenting the method* and *Facts*.
-- Every change you make stays visible until the user has read it: *Red until read*.
+## One whole
 
-## One whole, in a manuscript
+**The body shows one whole, not the running record of experiments and revisions.** Abstract, introduction, contributions, method, results, captions and discussion tell one argument, and every rewrite, and every option you put to the user, is written for that argument. This is a way of reading the paper, not a check of each decision against the full text.
 
-The body of a paper shows one whole, not the running record of its experiments and revisions. What this asks of any page is in the reports reference (*What the page claims*). In a manuscript two things come with it:
-
-- **A claim that recurs reads the same everywhere.** Abstract, introduction, contributions, method, results, captions and discussion tell one argument. When one place changes, bring the others along in the same piece of work and name them in your report.
-- **It is a way of reading the paper, not a step to tick off.** It does not mean checking every decision against the full text. Every rewrite, and every option you put to the user, is written for the paper's one argument.
-
-Sentences are plain and literal, at the level of a top venue, and tell the paper's story well.
+- **A claim that recurs reads the same everywhere.** When one place changes, bring the others along in the same piece of work, the supplement, the cover letter and the response to reviewers included, and name them in your report.
+- **A claim the results do not carry yet is a gap,** and goes to the to-do list as the run that would fill it; until then the text claims only what the results carry.
+- Sentences are plain and literal, at the level of a top venue, and tell the paper's story well.
 
 ## Not defensive
 
-A defensive sentence is said in advance for fear of what a reviewer might ask, where showing the work has no need of it. It is a plain mark of text written by AI.
+A defensive sentence is said in advance for fear of what a reviewer might ask, and marks a text as written by AI. The rule is a pair: the first half alone deletes explanations a reader needs, the second alone brings the hedges back.
 
-The rule is a pair. The first half alone deletes explanations a reader needs; the second alone brings the hedges back.
-
-- **A sentence whose only job is to answer a question nobody asked is left out, or replaced by the positive fact.** An example: "The threshold was not tuned on the test set." is defensive; "The threshold was set on the validation split." tells the reader what was done.
-- **Where a reader stumbled, or the user expects one to, the text says what was done, once.** A definition, a total, a sentence saying which reference a metric uses; where a reader cannot make two counts add up, a table of the data. What separates such a sentence from a defensive one: a reader did stumble or the user expects one to, and the sentence states what was done instead of denying a fault.
+- **A sentence whose only job is to answer a question nobody asked is left out, or replaced by the positive fact.** "The threshold was not tuned on the test set." is defensive; "The threshold was set on the validation split." tells the reader what was done.
+- **Where a reader stumbled, or the user expects one to, the text says what was done, once:** a definition, a total, which reference a metric uses, a table of the data where two counts do not seem to add up.
 
 ## Presenting the method
 
-The evaluation is objective, and within that the paper presents the method at its best. A revision is there to make the paper stronger.
+The evaluation is objective, and within that the paper presents the method at its best.
 
-**Never.** Nothing is fabricated. The way of evaluating is not tuned so that the method wins; a change to it is made because it judges more objectively, and is tried on a case or two before the full run.
-
-**Yours to do.** Honest results can often be presented in more than one honest way: which of several valid variants, references or related metrics the paper reports, in which order results appear. Among presentations that are all true, write the one that favours the method most, and say in a line which you chose and what the others were. A variant is a candidate only when the method and settings the paper states produce it; one that departs from what the code or those settings do is a discrepancy (below), not a presentation. What an experiment fixed before its result existed (its criterion, its control, a tie written as a tie) is not among the things chosen here, and a metric or variant brought in after the results were seen is labelled so: the experiments reference of this skill, *What a result may claim*. A weakness is said once, lightly, as a limit or a next step; a limit no reader has asked about is not expanded on.
-
-**Reported first, decided by the user.** A finding that is materially unfavourable to the method, and any place where what the paper states and what the code or the data actually did disagree, is put to the user before any text changes, with what each way of writing it would say. What the paper states has to be what was done; how a discrepancy is resolved is never settled by an agent on its own, in either direction. The discrepancy and the user's decision on it are recorded where the project keeps such things, and the project's records say what was actually done.
+- **Never:** nothing is fabricated, and the way of evaluating is not tuned so that the method wins. A change to it is made because it judges more objectively, and is tried on a case or two before the full run.
+- **Yours to do:** among presentations that are all true (which of several valid variants, references or related metrics is reported, in which order results appear) write the one that favours the method most, and tell the user in a line which you chose and what the others were. A variant is a candidate only when the method and settings the paper states produce it. What an experiment fixed before its result existed is not among the things chosen here, and what came in after the results were seen is labelled so (the experiments reference, *What a result may claim*). A weakness is said once, lightly, as a limit or a next step.
+- **Reported first, decided by the user:** a finding materially unfavourable to the method, and any place where what the paper states and what the code or the data did disagree. Put it to them before any text changes, with the ways out (correct the text, or rerun as the paper states), the numbers each touches and what the paper would then say. An agent never settles a discrepancy on its own, in either direction; the records say what was actually done, and what the user decided.
 
 ## Facts
 
-- **Every number, table and figure in the paper can be traced** to the weights, the script and the output that produced it, through one index in the project (the project's `docs/conventions/papers.md` names where it is; where there is none yet, set one up beside the manuscript and add it to the README's map), so that any number can be found quickly and its inference run again. A number you cannot trace is raised before it is repeated.
+- **Every number, table and figure can be traced** to the weights, the script and the output that produced it, through one index that the project's `docs/conventions/papers.md` names (where there is none, set one up beside the manuscript), so that its inference can be run again; the index changes with the number. A number you cannot trace is raised before it is repeated.
 - **Numbers agree** between text, tables and captions, with their units, and a reader's sums come out.
-- **A metric or an analysis enters the paper after it was looked at,** as the common block asks of any result (*Look, understand, then trust*).
-- **Facts about people, money, ethics and where data came from are the user's.** Author names and order, affiliations, grant numbers and their order, the ethics wording: enter what the user gives character for character, and ask for one that is missing. The order of grants can carry meaning.
-- **Citations,** the bibliography and what a sentence says a cited paper showed follow the literature reference of this skill.
+- **Facts about people, money, ethics and where data came from are the user's.** Author names and order, affiliations, grant numbers and their order (it can carry meaning), the ethics wording: enter what they give character for character, and ask for what is missing.
+- **What a reviewer, a co-author or a supervisor said** is recorded in `docs/meetings.md` and followed point by point until the text or the response answers it, each weighed on its merits.
 
 ## Red until read
 
-- **Every change to the manuscript shows as a change until the user has read it**, so that they can review it. In a LaTeX source the usual way is a revision macro (for example `\rev{…}`) that prints its content red, used from the first edit on, with a switch in the preamble that turns the colour off.
-- **Red means: the user has not read this properly yet.** The review state lives in the source itself, so a commit does not wait for the review: unreviewed changes are committed as they are, red on.
-- **The red comes off only when the user says they have read those changes properly.** 「大致看了一遍」 is not that: a batch they went over roughly is not recorded as reviewed, and the red stays. This is the common block's rule that a leaning is recorded as a leaning.
-- **A deletion leaves nothing red on the page.** Name each deletion and its place in your report, so that the user can find it.
+**Every change to the manuscript shows as a change until the user has read it.** Red means that they have not read this properly yet. In a LaTeX source a revision macro (`\rev{…}`) prints its content red from the first edit on, with a switch in the preamble that turns the colour off.
+
+- **The red comes off only when the user says they have read those changes properly.** 「大致看了一遍」 is not that. A commit does not wait for the review: unread changes are committed red.
+- **A deletion leaves nothing red on the page,** so name each one and its place in your report.
+- **A figure the user drew or accepted, when redrawn,** stands beside the one they have seen.
 - **A copy for someone else** is built with the colour switched off and the marks still in the source; afterwards the working state, red on, is restored.
-- **In an unattended run,** the versions the unattended reference asks you to prepare for a choice of the user's stand side by side, each marked red, none chosen.
-- **A sentence of the manuscript that goes to the user as a question** is shown as a change: where it is, the original, the proposal, the Chinese of each, the changed words marked, the reason, then the options.
-
-## Where the other rules are
-
-- **A figure you drew** is looked at as a rendered image before the user sees it: the common block (*Look, understand, then trust*) and, in the reports reference of this skill, the rule that every figure is looked at. The file format of a manuscript's figures is the manuscript's own; the format rule in the reports reference is for reports.
-- **A figure the user drew or accepted, redrawn:** the seen version stays beside the new one (the common block, *Records*); the layout reference of this skill has the detail on replacing something the user has seen.
-- **What a reviewer, a co-author or a supervisor said about the manuscript** is recorded, and followed point by point until the text answers it, as the records reference of this skill describes for what others said. Each point is weighed on its merits.
+- **A sentence that goes to the user as a question** is shown as a change: where it is, the original and the proposal, the Chinese of each, the changed words marked, the reason, then the options.
+- **In an unattended run,** the versions prepared for a choice of the user's stand side by side, each red, none chosen.

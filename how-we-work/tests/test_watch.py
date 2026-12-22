@@ -156,6 +156,18 @@ class Exits(Case):
         out, _ = w.communicate(timeout=5)
         self.assertEqual(json.loads(out.splitlines()[0])["code"], "exited")
 
+    @unittest.skipUnless(Path("/proc/self/stat").exists(), "a process's state is read from /proc")
+    def test_a_process_that_ended_and_was_not_reaped_is_gone_here_and_on_a_host(self):
+        p = self.sleeper()
+        p.kill()                            # not waited for: it stays a zombie, which a signal 0 still reaches
+        deadline = time.monotonic() + 5
+        while Path(f"/proc/{p.pid}/stat").read_text().rpartition(")")[2].split()[0] != "Z" and time.monotonic() < deadline:
+            time.sleep(0.02)
+        for host in ({}, {"host": "h1"}):
+            with self.subTest(**host):
+                status, events = self.wait(self.spec([{"name": "job", "exits": p.pid, **host}], name=f"z{len(host)}.json"), timeout=3)
+                self.assertEqual([e["code"] for e in events], ["exited"])
+
     def test_one_failure_wakes_once(self):
         """A unit writes FAILED and its process ends: only the marker is reported, not the exit nor a stall."""
         p = self.sleeper()

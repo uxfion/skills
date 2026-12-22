@@ -49,6 +49,9 @@ Paths may hold the globs *, ? and [...].
                            check that prints what it found (the hundreds of a count, the pid on a card) reports
                            each new finding; 1 is quiet; any other status or a timeout means the check is broken
 
+Cards that stand idle, though every marker reads finished, as such a check (a mean over 20 seconds; no state kept):
+  nvidia-smi dmon -s u -c 20 | awk '!/^#/{s[$1]+=$2;n[$1]++} END{for(g in s) if(s[g]/n[g]<10) print "card "g" idle"}' | sort | grep .
+
 A condition longer than a line, or one only this job has, goes into a small program beside the spec that "check"
 calls: it looks once, prints what it found, exits 0 or 1, and keeps no state of its own (the watcher remembers what it
 reported). On a host the program has to be there; one that needs both sides runs here and calls ssh itself. A
@@ -313,13 +316,19 @@ def read_pid(path):
 
 
 def alive(pid):
+    """Running, that is: a process that ended and whose parent has not reaped it (a zombie) is gone, though a signal 0
+    still reaches it. The parent may be the shell that waits for this very script. Without /proc, the signal decides."""
     try:
         os.kill(pid, 0)
     except ProcessLookupError:
         return False
     except PermissionError:
+        pass
+    try:
+        with open(f"/proc/{pid}/stat", encoding="utf-8", errors="replace") as fh:
+            return fh.read().rpartition(")")[2].split()[0] not in ("Z", "X")
+    except (OSError, IndexError):
         return True
-    return True
 
 
 def remote_glob(pattern):
@@ -348,6 +357,7 @@ def probe_script(items):
         elif kind == "exits":
             pid = str(value) if isinstance(value, int) else f'$(head -n 1 {shlex.quote(value)} 2>/dev/null | awk "{{print \\$1}}")'
             lines.append(f'p={pid}; if [ -n "$p" ] && kill -0 "$p" 2>/dev/null; then a=1; else a=0; fi; '
+                         'case "$(sed "s/.*) //" "/proc/$p/stat" 2>/dev/null)" in Z*|X*) a=0;; esac; '
                          f'printf "P\\t{i}\\t%s\\t%s\\n" "$p" "$a"')
         elif kind == "free":
             q = shlex.quote(value)

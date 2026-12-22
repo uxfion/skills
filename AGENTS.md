@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- how-we-work:begin rev 2026-12-22.18 — synced from the how-we-work skill; do not edit inside this block. Nothing of the project's goes in this file: its own rules stand in `docs/rules.md` and `docs/conventions/`. -->
+<!-- how-we-work:begin rev 2026-12-22.20 — synced from the how-we-work skill; do not edit inside this block. Nothing of the project's goes in this file: its own rules stand in `docs/rules.md` and `docs/conventions/`. -->
 
 ## Ownership
 
@@ -32,15 +32,15 @@ Before work of a kind below starts, work you hand over included, read its refere
 
 Read `docs/rules.md` whole before designing or changing what the project builds, and its section before work one of its headings names.
 
-- Working on an experiment, a look at its code, data, runs or results included; saying what a result shows; using upstream code, building an environment or going onto a training server. An experiment is any run a conclusion will rest on: training, a processing or evaluation batch, model calls that rate outputs or are themselves the conditions compared → `experiments`.
+- Working on an experiment, a look at its code, data, runs or results included; saying what a result shows; using upstream code or building an environment. An experiment is any run a conclusion will rest on: training, a processing or evaluation batch, model calls that rate outputs or are themselves the conditions compared → `experiments`.
+- Connecting to a training server, sending anything to one, running on one, fetching from one or cleaning one → `training-servers`.
 - Making anything that shows results to someone: a report, a page, slides, a Word file, a page of questions for people outside the project, and the figures in these → `reports`.
-- Moving, replacing, archiving, deleting or naming a file or directory, or deciding where a new one goes → `layout`.
+- Placing something the README's map has no home for, a task's working files included; moving, renaming, archiving or deleting what is already there → `layout`.
 - Sending a subagent (worker); settling or proposing a key decision, which a debate subagent argues first → `subagents`.
 - Looking for, importing, reading, recording or citing what others have published: papers, models and weights, code, datasets, guidelines → `literature`.
 - Writing or changing a manuscript, its figures or tables, a cover letter or a response to reviewers → `papers`.
-- Setting up a record file, writing an entry whose format no file header gives you, closing an issue, freezing or superseding a spec, or correcting a record → `records`.
+- Setting up a record file; writing or closing an issue or a spec; leaving a session with its work half done; correcting a record → `records`.
 - Switching an unattended run on, or resuming one after a compaction or a restart → `unattended`.
-- Writing down, moving or removing a rule of the project's own → `project-rules`.
 - Running one of the user's skills → its `SKILL.md`: the results, checks, safety lines and records it asks for hold.
 
 ## Working with the user
@@ -99,7 +99,7 @@ The user starts one with 无人值守 (「启动无人值守」), and only their
 ### Documents and memory
 
 - A document is written from the present task and its reader, with the writing-for-agents skill; an old one is a lead for facts, not for shape. It holds results, not the path to them. When a piece of work is done, its documents get one full pass with that skill. When condensing, settle where each piece goes: nothing is dropped by compressing, and verbatim quotes stay as written.
-- **How a rule grows.** What you learn goes to `.memory/` first. Once the same mistake is made a second time or the user repeats a correction, it moves into the project's files and leaves memory (`project-rules`). A rule of your own devising is proposed to the user first, since it binds every later session.
+- **How a rule grows.** What you learn goes to `.memory/` first. Once the same mistake is made a second time or the user repeats a correction, it moves into the project's files (the head of `docs/rules.md` says which; `hww.py add rules` makes it) and leaves memory. A rule of your own devising is proposed to the user first, since it binds every later session.
 
 ### Git
 

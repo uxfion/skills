@@ -1,85 +1,47 @@
 # Maintaining the common rules
 
-Read this in the skills repository, before proposing or making a change to `common.md` or to a reference of this skill. It also says how what the projects have learned reaches the common rules (*Reconciling the projects*), and what precedes a commit.
+Read this in the skills repository, before proposing or making a change to the block, a reference, a template or a script's text, and before reconciling the projects. How a rule is worded, how a change is put to the user and what it is checked against are in `docs/design-principles.md` (§6, §8, §1); this file holds what is how-we-work's own.
 
 ## What earns a line
 
-A rule enters the common rules when it states a principle, or a standing practice of how the user and their agents work that would hold in any of their projects. What belongs to one project, or is a fine detail, stays out. The bar in one line: a rule each new project should not have to learn again.
+**A rule each new project should not have to learn again:** a principle, or a standing practice of the user and their agents that would hold in any of their projects.
 
-How often the user has said something is evidence, not the test. A remark is weighed by the principle behind it, the first time and the fifth alike. Often that principle is already in the rules, and what the case shows is a sentence that does not reach far enough; then that sentence is widened where it stands, and no rule is added.
+- **Weigh the principle behind a remark,** the first time and the fifth alike. Often it is in the rules already, and the case shows a sentence that does not reach far enough: that sentence is widened where it stands. What was said under a momentary constraint (a usage limit, one deadline) is for that moment, and an answer to a question of yours is not by itself a rule.
+- **Rules come from what went well too:** what was done and what made it work, so that it can be done again.
+- **Where it goes:** into the block what every turn needs, since it is in context every turn; into a reference what one kind of work needs; into the head of a template what whoever writes that file needs. A lesson about one project's data, method or tools stays in that project, however costly it was. What the harness or a common tool was seen to do may stand in a reference as a hint.
+- **Two rules that pull against each other are written to the same concreteness.** A long rule about how to ask outweighs half a sentence saying "decide the routine yourself".
 
-Rules come from what went well as much as from corrections. A way of working that the user found good, or that plainly made the work faster, may be written down. Record what was done and what made it work, so that it can be done again.
+## Where things stand
 
-What stays out, and where it lives instead:
-
-- A lesson about one project's data, method or tools stays in that project (its convention file or its memory), however costly it was. It is proposed for the common rules when it turns out to rest on something that holds beyond that project.
-- A practice of one project stays in that project's convention file.
-- What a tool was once seen to do in one project's work goes to the memory of the project that saw it. What the harness, or a tool that this kind of work uses in every project, was seen to do may stand in a reference as a hint the agent judges (the unattended reference on monitors, the reports reference's hint on the style block).
-- A decision the user made to settle one case is recorded where decisions are (`docs/decisions/`) and goes no further. An answer to a question you asked is not by itself a rule.
-
-Length is no measure, in either direction: what counts is that the principle and the rule are said clearly. What the current model already does unprompted is proposed for deletion at a tidy. The block is in context every turn: when a change touches one of its sentences, ask of that sentence whether every turn needs it, and propose moving to the reference of its moment one that does not.
-
-A statement the user made for one moment is not a rule. Before writing one down, check its breadth against their words: a sentence said under a momentary constraint (a usage limit just hit, one deadline) is for that moment.
+- **The user's words and the incidents behind a rule** are in `docs/how-we-work-sources.md`, under the rule's file and section. Read the entry before changing the rule, and enter new words there in the same change. A candidate not taken is noted with the reason in `docs/decisions/`, so that it is not proposed again unchanged.
+- **The head of a reference** has three fields, each on one line in double quotes: `name`; `trigger`, when it is read, opening on what the agent is about to do; `description`, what the kind of work covers, what the project's file of that name holds, and the neighbour it is most easily taken for. The line in the block's *When to read what* is the trigger word for word, and the test (`Heads`) prints the line it must carry. The sync copies the description into the list that opens a project's rules file: when a boundary moves, it moves with it. A reference that takes no convention file is named in the script's `NOT_KINDS`.
+- **The form of a record** is in the head of its template in `assets/`. A project's file is a copy, so a change to a template reaches existing files only at the reconciliation after the release.
 
 ## Reconciling the projects
 
-How a project's rule becomes a common rule. From inside one project nobody can tell whether a rule holds in the others, so a project's agent does not judge it: this repository's session reads the projects and brings what it finds to the user. Adoption was a project's first reconciliation; this is the same work, done again.
+From inside one project nobody can tell whether a rule holds in the others, so this repository's session reads them and brings what it finds to the user.
 
-- **When.** On the user's word; and after every release that changes the block or a reference, for what that change overtakes (*Committing and releasing a change*). At a release, say when the last full reconciliation was and offer one.
-- **First read `docs/decisions/`** of this repository for what the user turned down or put off, and for the line the last reconciliation left: those are not asked again.
-- **What is read.** Each project on the list the sync keeps (`projects` in `~/.config/how-we-work/config.json`; a path that is gone is skipped): its `.memory/`, its rules file (`docs/rules.md`, or the file that carries the script's marker pair), its `docs/conventions/`, and whatever its `AGENTS.md` still holds outside the block. Also the issue files that projects have left in this repository's `docs/issues/` and that nobody has taken up (`git status` shows them untracked). Read-only, and by the main agent itself: a project holds a few dozen entries, which is not work for subagents.
+- **When:** on the user's word, and after every release, for what that change overtakes. At a release, say when the last full reconciliation was and offer one.
+- **First read `docs/decisions/`** for what the user turned down or put off, and for the line the last reconciliation left.
+- **What is read,** by the main agent itself: each project on the list the sync keeps (`projects` in `~/.config/how-we-work/config.json`; a path that is gone is skipped), its `.memory/`, its rules file, its `docs/conventions/`, the heads of its record files, whatever its `AGENTS.md` holds outside the block; and the issue files projects have left in this repository, untracked.
 - **What comes out is the exceptions,** never a table of every entry:
 
   | Seen | Done |
   |---|---|
-  | A rule in a project's files that would hold in any project; the same rule standing in two projects is the best evidence. Also an entry in a project's memory that carries the user's words stated as holding from now on | Put to the user (*How a rule is proposed*). On their yes it enters the block where every turn needs it, otherwise the reference whose kind of work it belongs to, and the entries it came from are deleted from here, their bullets in the project's `docs/rules-sources.md` with them: the words move into this repository's decision entry. A general rule for a kind of work no reference covers waits in the project until that kind has a reference (below) |
-  | An entry the common rules already state, or have overtaken | Deleted from here: the project's text holds over the block, so an old copy would override the newer rule |
-  | A lesson in a project's memory that has proved itself and is not yet in the project's files | Moved from here into the project's files, as the block's *How a rule grows* says. The project's session does the same as it works; this pass catches what it left |
-  | An issue file a project left here | Committed and weighed like any issue of this repository |
-  | Anything in a project's `AGENTS.md` outside the block besides its title (the sync reports it) | Listed for the user with the place each line would go to (the project-rules reference, *Which file*), and moved from here on their yes |
-  | A rule in a project's rules file that a kind with a convention file covers | Moved from here into that convention file |
-  | A rule that is the project's own | Left |
+  | A rule that would hold in any project (standing in two is the best evidence), or a memory entry with the user's words stated as holding from now on | Put to the user. On their yes it enters the block or the reference of its kind, and the entries it came from are deleted from the projects, their words moved into this repository's sources |
+  | An entry the common rules already state, or have overtaken; the head of a record file that contradicts its template | Deleted or replaced from here: the project's text holds over the block, so an old copy would override the newer rule |
+  | A lesson in a project's memory that has proved itself | Moved into that project's files (the block, *How a rule grows*) |
+  | A rule in the rules file that a convention file covers; a line in `AGENTS.md` outside the block | Moved to its place (the adopting reference, *Which of the two*), the line in `AGENTS.md` on the user's yes |
+  | An issue file a project left here | Committed, and weighed like any issue |
+  | Several rules under one kind-of-work heading that has no reference | Said: that kind may deserve one |
 
-- **What the user decides is recorded** in this repository's `docs/decisions/`: a rule taken, with the user's words; one turned down or put off, so that the next reconciliation does not ask again. Nothing is marked in the project.
-- **Changes in a project are made from here, also while a session runs there,** so long as no file has two writers at once. A file is written only when it is unchanged since you read it and, where git tracks it, clean in that project's `git status`; a tracked file is committed at once, by path (`git commit -- <path>`), before that session's next commit can sweep it into its own. A file that fails waits and is listed. What git cannot bring back (its memory, an untracked file) is first copied, as it was, to that project's `archive/<YYYYMMDD>/` with a line in its `INDEX.md` saying why and how to put it back (the layout reference). Commit there only the files you changed.
-- **Notes about a project** made on the way stay in a git-ignored place. This repository is public: what enters its tracked files is the general rule and the user's words.
-- **A rule that reads as design thinking** is not written into `docs/design-principles.md` from here; it is proposed to the user by that document's own procedure, on its own.
-- **A kind-of-work heading in a project's rules file that gathers several rules, or that stands in two projects,** is the sign that its kind of work deserves a reference: say so.
+- **Changes in a project are made from here, also while a session runs there,** so long as no file has two writers at once. A file is written only when it is unchanged since you read it and clean in that project's `git status`, and is committed at once by path (`git commit -- <path>`), before that session's next commit can sweep it into its own. One that fails waits and is listed. What git cannot bring back (memory, an untracked file) is first copied to that project's `archive/<YYYYMMDD>/` with its line in `INDEX.md`.
+- **Notes about a project** stay in a git-ignored place: what enters this public repository is the general rule and the user's words.
 
-Done when every project on the list was read or named as gone, each exception above has reached the user or been made in the project, and `docs/decisions/` has a dated line for this reconciliation, also when it found nothing.
-
-## How a rule is proposed
-
-From the user's words, not from the previous draft: their sentences, with dates and where they were said, then the rule distilled from them, then the cases behind it. The user's words and what you add are marked apart, in a proposal and in the report of a change made. Name what exactly is wrong with the present text, look for a second reading in every copy the text lands in (the block reaches every project), and fix at the point of use, not with a sentence added beside it.
-
-A change the user has not asked for is told to them first and lands only on their yes. They steer by its direction: tell it in brief, for one piece of work at once (what changes, what stays, what they will notice, which of their earlier words it touches), keep the line-by-line comparison in a file, and show it where they ask. A choice among options is asked on its own. When you cannot tell whether a change was asked for, tell it.
-
-## How to word it so that it holds
-
-Rules written here before failed in ways that repeat:
-
-- **Two rules that pull against each other are written to the same concreteness.** A long, formatted rule about how to ask outweighs half a sentence saying "decide the routine yourself".
-- **Scope is written as a kind, not as a list of occasions.** A list fails at the first case outside it.
-- **Key words are written as something the other side can see.** "Background" becomes the file, the place, the present text, the user's words; "an example" becomes what the user will actually look at; "the user agrees" names what they agreed to.
-- **A practice is written whole in one place.** A rule assembled from successive corrections holds only in its last-corrected part. Agents copy an example more than the clause beside it, so a full example stands only where its form is what must hold.
-- **An existing sentence that pushes the wrong way is changed where it stands**; a new sentence beside it does not outweigh it.
-- **A correction is evidence about the case it names.** It changes that rule and leaves the rest standing; it does not call for a new rule each time.
-
-## Where a rule's history is kept
-
-The user's words and the incidents a rule was made from are in this repository's `docs/how-we-work-sources.md`, under the rule's file and section: read the rule's entry there before changing it, and when the user's word adds or changes a rule, enter their words there in the same change. The rule text itself carries its reason in its own words and quotes the user only where the words are content of the rule (a phrase the agent must recognise, an example message). A rule that came by an issue has its further history there: the user's words, dated, and the decision; when the issue closes it is archived by the repository's own rule. A rule that came from a reconciliation, or from the user in this repository, has it in `docs/decisions/`. A candidate that was not taken is noted in the same place with the reason, so that it is not proposed again unchanged.
-
-## The head of a reference
-
-Each reference a project may add to opens with a head of three fields, in the form of a skill's: `name` (the file's name), `description` and `trigger`, each value on one line in double quotes. `description` and `trigger` say different things, and the head is the one place either is written:
-
-- **`trigger`** is when the reference is read, written as what the agent is about to do and opening on that action ("Sending a subagent (worker); …"). The line of the block's *When to read what* is this text word for word, then the reference's name: change it here, and the test (`Heads`) prints the line the block must then carry. That is a change to the block, with its rev.
-- **`description`** is what the kind of work covers and what the project's file of that name holds, with the neighbour it is most easily taken for. It carries no moment. The sync copies it into the list that opens a project's rules file, and `hww.py add -h` prints the same list, so a project decides from these sentences which convention file a rule goes to: when a boundary moves, this sentence moves with it.
-
-The body of a reference opens on its first rule. A new reference gets its head and its line in the block; a project's rules file then lists it at the next sync after the reinstall, and the sync tells the project's agent to move the entries that now belong to it. A reference that takes no convention file (adopting, maintaining, project-rules, and training-servers, which the experiments reference points to) is named in the script's `NOT_KINDS`.
+Done when every project on the list was read or named as gone, each exception has reached the user or been made, and `docs/decisions/` has a dated line for this reconciliation, also when it found nothing.
 
 ## Committing and releasing a change
 
-**Before a change is committed**, the main agent reads what it wrote through once, against the four standards in `docs/design-principles.md`, *The measure*.
-
-After the push and the reinstall, sync every project on the list from here (`hww.py sync` in its directory, then commit its `AGENTS.md` there by path, `git commit -- AGENTS.md`, so that what the project has staged stays staged); a project with a session open is synced the same way, under the rule for its files in *Reconciling the projects*. Then read the projects for what the change overtakes (*Reconciling the projects*) and make those changes from here. The public repository is scanned before a push, as its `AGENTS.md` says; the user's sentences quoted in this repository's records are about how to work and stay whole, with two things kept out before a commit: anything that would locate the user's institution, and any credential. A change to `common.md` moves the `rev` in its begin marker to the day of the change (`rev <YYYY-MM-DD>`, or `<YYYY-MM-DD>.<n>` for a further change on the same day). The skill's test fails while the block's text has changed and the `rev` has not.
+1. **Before the commit** the main agent reads what it wrote through once, against the measure (`docs/design-principles.md` §1). A change to `common.md` moves the `rev` in its begin marker to the day of the change (`<YYYY-MM-DD>`, or `<YYYY-MM-DD>.<n>`); the skill's test pins the block's text to it.
+2. **Before the push,** on the user's word, the public repository is scanned (`docs/rules.md`, *The repository is public*). The user's sentences about how to work stay whole, except what would locate their institution, and any credential.
+3. **After the push and the reinstall,** sync every project on the list from here: `hww.py sync` in its directory, then commit there by path what the sync wrote, so that what the project has staged stays staged. Then reconcile for what the change overtakes.

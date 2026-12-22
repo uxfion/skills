@@ -26,12 +26,14 @@ Read `common.md` and every reference first: each of the project's old rules is j
   |---|---|
   | The common block or a reference now says it | Dropped from the project |
   | A fact of this project (its task, data, hosts, paths, dated cases) | The document of its kind: the README, the servers file, `docs/goal.md`, the findings. A fact one kind of work needs every time goes with that kind's rules |
-  | A rule that only this project needs | The rules file or a convention file, as the project-rules reference says, with examples. Where it departs from a common rule, it says which and why |
+  | A rule that only this project needs | The rules file or a convention file, as the head of the rules file says (below, *Which of the two*). Where it departs from a common rule, it says which and why |
   | A rule that looks general and that the common rules do not have | Kept as the project's rule, in the place the row above gives, and named in the brief to the user. It reaches the common rules when the skills repository's session reconciles the projects (the maintaining reference), not from inside the project |
   | The user's global instructions, or one of their skills, already say it | Dropped from the project, with what says it named |
   | Overtaken by something the user said later | Dropped, with the later statement named in the accounting |
 
   The same sorting covers the project's convention documents. Where an old rule carries the user's words or a date, those go to `docs/rules-sources.md` and the rule stands without them. Memory is sorted more lightly: what the common rules now say goes from it, and what they do not say stays there, to be promoted in its own time (the common block, *How a rule grows*). An entry that is partly covered is split: the covered part goes, the rest stays. Nothing is removed from the project's files or memory before the user's yes; after it, the agent removes what the accounting marked: what git tracks, in git; what it does not (memory entries, an instructions file outside git), into `archive/<YYYYMMDD>/` with its line in `INDEX.md`, as the layout reference says.
+
+  *Which of the two.* A convention file holds how the work is done, the rules file what the thing itself must be. They meet in experiments, where the work is what builds the thing. In a project that marks disease on photos of leaves, "Every model is looked at on the twelve fixed photos before a score is reported" and "The split is by plot" are conventions; "A mask is drawn from the photo alone, never from the lab result" and "The model reads nothing recorded after the photo was taken" go to the rules file. Sort by what the sentence is about, not by where it stands now, and split one that holds two things.
 
   The accounting is a table of this shape, one row per old rule, kept in the project where its other records are (its issue or decision on adopting). "Weakened" is checked as well as "lost": a rule that survives in fewer words than it needs counts as changed.
 - **The project differs where it says so.** Where the project keeps a practice that departs from the common block, its own text says which rule and why; the project's text wins.
@@ -46,7 +48,7 @@ Read `common.md` and every reference first: each of the project's old rules is j
 - **A project without an instructions file** (no `AGENTS.md`, no `CLAUDE.md`), whose rules sit in memory and in the openings of its documents, gets an `AGENTS.md` as a new project does, and its rules are sorted like any other project's. An instructions file in a subdirectory is accounted for like the rest; whether it stays is the user's.
 - **A harness-specific instructions file** (a `CLAUDE.md` that holds the project's rules) is the user's to keep or to turn into `AGENTS.md`; ask.
 
-The layout reference has the default map and what happens to a file that is replaced; the project-rules reference has the form of an entry and of the rules file; the records reference has the record files a project may lack (they are set up when first needed, not at adoption).
+The layout reference has the default map and what happens to a file that is replaced. A record file the project lacks is copied from the skill's `assets/` when first needed, not at adoption; the head of one it has is brought to its template's.
 
 ### What the user sees
 

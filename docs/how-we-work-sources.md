@@ -258,7 +258,16 @@ The block quotes the user only where the words are content of a rule (example me
   - After one display bug was repaired: 「之前探索出来的其他信号呢，是不是有些一样遇到这个问题，导致渲染的不好，然后被排除。你自己全部检查一遍，再渲染，防止漏了。」
   - Incident: a family of signals rejected long before turned out to be among the best.
 
-### From one run to the next
+### Exploring or confirming, and what runs next (D20261222-23)
+
+- **While the method still changes, our own ideas come first and repeats last**
+  - 2026-12, in another project: 「重复实验不要排那么高的优先级，排低一点。最主要是把我们自己的创新点那几个实验做好，而不是这么快去做重复实验。因为我们的创新点或者整个论文方法可能都还会变动，现在做重复实验是没有用的。」
+- **Name what the result will change; the measure before the method; exploring apart from confirming**
+  - No words of the user's: proposed by the main agent and a debate subagent from what two projects had written for themselves, decided in the unattended run of 2026-12-22.
+- **A card goes from one run to the next, and the cards are watched too** (training-servers, *Watching*)
+  - 2026-12-08, in another project, of a card that stood idle: 「这种为什么你没有监控到？你看要不要优化一下」「而且万一他卡在那一晚上，你就一晚上不动吗？」
+
+### From one run to the next (since D20261222-23 inside *What runs next*)
 
 - **A run that ends is half the work**
   - 「你不能运行完就结束了，要评估，要分析，总结反思再改进，有问题再查文献搜索，改进点迭代」
@@ -657,6 +666,11 @@ The block quotes the user only where the words are content of a rule (example me
 - **What git cannot bring back goes to `archive/<YYYYMMDD>/`**
   - The archive as the user defined it: 「不能取消archive，这是存档备份的地方，要按照日期归档，这样误删的可以随时找回，需要迁移或者删除或者重构等找不回旧版本的东西都可以放在archive，按日期存档，不入库，旧的，不需要的，没有用的材料也可以放进去，就是备份和删除的仓库。」
 
+### A task's working files
+
+- **Filed by what is made, not by who makes it** (D20261222-22; the whole exchange is in `docs/issues/20261208-how-we-work-task-scratch-and-worker-briefs.md`)
+  - 2026-12-08, in another project: 「对，你可以用好scratch这个文件夹。一般来说，都是在当前某一个任务下有一个 scratch，做完以后，该挪到哪或者该放到哪就放到哪。」; 「对，我们不能再接 workers 这种目录了，因为是和 subagent 同级的……我感觉 scratch worker 的工作目录，包括一些 task 的文档之类的，应该是 HWW 那边通用的设计。」
+
 ### Temporary files
 
 - **A resumed session, the user or a later reader will: the project**
@@ -755,6 +769,16 @@ The block quotes the user only where the words are content of a rule (example me
 - **How far the removal reaches**
   - 「会话记录不要动」
   - Of git history, for that one time: 「仅这次可以修改git提交」
+
+### What goes in
+
+- **The user's words that something rests on** (D20261222-22)
+  - 2026-12-22, of their words in other projects' records: 「还有一个超重要的，就是“我的原话”这个功能实际上本身有点问题。我之前在其他项目中用的时候发现，它会把我所有的话都记下来，包括一些乱七八糟的，或者我问的一些不是决策的、不重要的原话都记下来了。这些实际上是要区分开来的。」
+
+### A session stopped half way
+
+- **`docs/sessions.md`** (D20261222-22; the whole exchange is in `docs/issues/20261208-how-we-work-session-state.md`)
+  - 2026-12-08, in another project: 「这个文件存在的意义，就是为了保存一些我可能做了一半关掉、转手做其他的，或者先关掉的状态，记录已经做了什么、没做什么之类的」; 「一个项目的 session 状态，我觉得也应该是 HW 通用的东西」; of finished entries: 「任务完成以后，不要一直留在这个 session 的表格中」
 
 ## with-the-user (a reference until 2026-12-22; D20261222-20)
 
@@ -877,7 +901,7 @@ The block quotes the user only where the words are content of a rule (example me
   - The guard (D20261208-6), the same day: 「只由我讲的话，现在是不是已经变成我讲的话再加你和 advisor 商讨出来的那个方案？」; shown that the report would mark their words and the additions apart, and an added requirement go to them first: 「可以」
   - The wording (D20261208-7): shown a version with three branches, 「你看一下，这样是不是有点绕，还是说这样是比较最优的方案？和Advisor讨论过了吗？」; shown a fourth, 「我还是不满意，你按照我们的设计原则过一遍」. The pass found that who decides what already stands in the block (*Who decides what*), and that the paragraph had given it a second home; the change came down to the scope words.
 
-## project-rules
+## project-rules (a reference until 2026-12-22; its rules now stand in the head the script writes into `docs/rules.md`, D20261222-22)
 
 ### Sources: `docs/rules-sources.md`
 

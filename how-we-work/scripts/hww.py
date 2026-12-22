@@ -35,11 +35,11 @@ WORDS = {
 OK, ACT, CANNOT = 0, 1, 2
 COMMON = Path(__file__).resolve().parent.parent / "common.md"
 COMMON_ENV = "HOW_WE_WORK_COMMON"
-# A convention file adds to one reference of the skill and carries its name. Four references take none: two are
-# about the skill itself, project-rules says where a project's own rules go, and training-servers is the part of
-# experiments read before a run leaves the local machine: what a project adds to it stands in its experiments file.
+# A convention file adds to one reference of the skill and carries its name. Three references take none: two are
+# about the skill itself, and what a project adds to training-servers stands in its
+# experiments file and its docs/servers.md.
 REFERENCES = Path(__file__).resolve().parent.parent / "references"
-NOT_KINDS = {"adopting", "maintaining", "project-rules", "training-servers"}
+NOT_KINDS = {"adopting", "maintaining", "training-servers"}
 CONVENTIONS = Path("docs") / "conventions"
 # The line under a convention file's title. It is the script's piece of the file: add writes it, sync writes it where
 # it is missing and brings a former wording of it up to date.
@@ -53,6 +53,8 @@ FORMER_REFERENCE_LINES = ("Read `~/.agents/skills/how-we-work/references/{kind}.
 # pair there, and sync fills it wherever in docs/ it stands.
 RULES = "rules"
 RULES_FILE = Path("docs") / "rules.md"
+# Sessions stopped before their work was done, a `### ` section each: sync names them, so that the next session sees them.
+SESSIONS_FILE = Path("docs") / "sessions.md"
 # The projects that carry the block, for the skills repository's session to read: sync adds the one it runs in.
 CONFIG = Path.home() / ".config" / "how-we-work" / "config.json"
 CONFIG_ENV = "HOW_WE_WORK_CONFIG"
@@ -107,7 +109,7 @@ rules file, its convention files and its documents. sync reports the lines it fi
 none.
 
 stdout: one JSON line for the block, one for what stands outside it, then one for each convention file sync wrote
-to or could not place, in name order, then the lines of each rules file.
+to or could not place, in name order, then the lines of each rules file, then one for the sessions.
   {code: "ok", file, block}                block: "updated" or "current". An "updated" line carries a hint, and
                                            with -n it adds dry_run: true and FILE is as it was. registered: true
                                            when the project was added to the list just now
@@ -122,6 +124,8 @@ to or could not place, in name order, then the lines of each rules file.
   {code: "rules", file, wrote, hint}       wrote: "list", the script's lines; with -n, dry_run: true
   {code: "rules", file, headings, hint}    the file's `## ` headings, what its rules are about: printed at every
                                            sync while it has any
+  {code: "sessions", file, headings, hint} docs/sessions.md: the `### ` heading of each session that stopped
+                                           before its work was done, printed at every sync while there are any
 
 Exit status: 0 = the block is current or was brought up to date, and every convention file is named for a
 reference; 1 = a convention file is named for none: stderr ends with {"summary": {conventions}}; 2 = cannot go on:
@@ -326,13 +330,19 @@ def list_lines(nl="\n"):
     """The script's lines of a rules file: what it holds, when it is read, and the kinds of work that have a
     convention file."""
     return nl.join([LIST_OPEN,
-                    "What the thing this project builds must be, and how it is designed and changed; after that, "
-                    "rules for kinds of work that have no reference. Read it whole before designing or changing what "
-                    "the project builds. It holds over a convention file on the same matter.", "",
-                    "A rule about how one of these kinds of work is done here stands in `docs/conventions/<name>.md`:",
+                    "What the thing this project builds must be, whoever builds it, and how it is designed and "
+                    "changed; after that, rules for kinds of work that have no reference, and what this project does "
+                    "otherwise than the common block says of every turn. Read it whole before designing or changing "
+                    "what the project builds. It holds over a convention file on the same matter.", "",
+                    "How one of these kinds of work is done here, however specific to this project, stands in "
+                    "`docs/conventions/<name>.md` (`hww.py add <name>` makes the file):",
                     "", *kind_rows(), "",
-                    "Nothing of the project's stands in `AGENTS.md`. A fact stands in the project's documents, or "
-                    "with the rules of the kind of work that needs it.",
+                    "One bullet per rule, with its reason or its reach; one that departs from the common rules says "
+                    "from which and why. Where a rule came from (its first words, the date, the user's words or who "
+                    "proposed it) goes to `docs/rules-sources.md`, and moves when the rule moves. What changes what "
+                    "a rule says goes to the user first, the rest is yours. Left out are how things stand now, what "
+                    "the common rules say already, and what the code or another document shows; the exact command "
+                    "that checks the work stays in. Nothing of the project's stands in `AGENTS.md`.",
                     LIST_CLOSE])
 
 
@@ -350,8 +360,9 @@ def with_list_lines(data):
     return None if new == text else new.encode("utf-8", errors="surrogateescape")
 
 
-def headings(data):
-    """The `## ` headings of a rules file, a fenced example left out: what its rules are about."""
+def headings(data, level=2):
+    """A file's headings of one level, a fenced example left out: what a rules file's rules are about (`## `), which
+    sessions stopped half way (`### `)."""
     found, fence = [], None
     for line in data.decode("utf-8-sig", errors="replace").splitlines():
         if fence:
@@ -363,7 +374,7 @@ def headings(data):
             fence = opening.group(1) or opening.group(2)
             continue
         heading = HEADING.match(line)
-        if heading and len(heading.group(1)) == 2:
+        if heading and len(heading.group(1)) == level:
             found.append(heading.group(2).strip())
     return found
 
@@ -463,7 +474,7 @@ def sync(argv):
         emit({"code": "outside", "file": args.file, "lines": own,
               "hint": "AGENTS.md holds the project's title and the block, nothing else. These lines stand outside "
                       "the block: add nothing there. Each belongs in the rules file, a convention file or one of the "
-                      "project's documents (the project-rules reference, *Which file*); where each goes is the "
+                      "project's documents (the head of the rules file says which); where each goes is the "
                       "user's to approve, and the skills repository's session moves them with the user."})
 
     known, unplaced = kinds(), 0
@@ -474,8 +485,7 @@ def sync(argv):
             unplaced += 1
             emit({"code": "convention", "file": str(f), "problems": ["unknown_kind"],
                   "hint": f"A convention file is named for a reference of the skill ({', '.join(known)}). Move what "
-                          f"this one holds to the places the project-rules reference gives, "
-                          f"with examples: how one of those kinds of work is done here into that kind's file "
+                          f"this one holds: how one of those kinds of work is done here into that kind's file "
                           f"(`{SELF} add KIND` makes it), any other rule into the rules file (`{SELF} add {RULES}`). "
                           f"Then remove the file: its content has moved, so that is part of the move and yours to do."})
         elif not has_reference_line(f):
@@ -509,6 +519,11 @@ def sync(argv):
             emit({"code": "rules", "file": str(f), "headings": found,
                   "hint": "This project's own rules. Read the file whole before designing or changing what the "
                           "project builds; before work of a kind one of these headings names, read that section."})
+    sessions = path.parent / SESSIONS_FILE
+    if sessions.is_file() and (found := headings(sessions.read_bytes(), 3)):
+        emit({"code": "sessions", "file": str(sessions), "headings": found,
+              "hint": "Sessions that stopped before their work was done. Read the section of the one whose work you "
+                      "take up; a section whose work was accepted is deleted."})
     if unplaced:
         emit({"summary": {"conventions": unplaced}}, sys.stderr)
         return ACT

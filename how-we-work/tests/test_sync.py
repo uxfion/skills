@@ -357,7 +357,7 @@ class Rules(Base):
     def test_add_writes_the_list_and_sync_brings_a_stale_one_up_to_date(self):
         self.put(b"# Project\n\n" + BLOCK + b"\n")
         made = self.project / "docs" / "rules.md"
-        kinds = sorted(f.stem for f in REFERENCES.glob("*.md") if f.stem not in ("adopting", "maintaining", "project-rules", "training-servers"))
+        kinds = sorted(f.stem for f in REFERENCES.glob("*.md") if f.stem not in ("adopting", "maintaining", "training-servers"))
         self.assertNotIn("other", kinds)
         self.assertEqual(self.run_entry("add", "rules", cwd=self.project),
                          (0, [{"code": "ok", "file": "docs/rules.md", "created": True}], ""))
@@ -396,6 +396,19 @@ class Rules(Base):
         self.assertEqual((code, [line.get("wrote") or line.get("headings") for line in out[1:]]), (0, ["list", ["Masks", "Code"]]))
         self.assertEqual(made.read_text(encoding="utf-8"), text.replace("# Rules: this project", "# Our rules") + entry)
 
+    def test_sessions_stopped_half_way_are_named_until_their_sections_are_gone(self):
+        self.put(b"# Project\n\n" + BLOCK + b"\n")
+        docs = self.project / "docs"
+        docs.mkdir()
+        template = (ENTRY.parent.parent / "assets" / "sessions.md").read_text(encoding="utf-8")
+        sessions = docs / "sessions.md"
+        sessions.write_text(template, encoding="utf-8")              # as copied: its example is no session
+        self.assertEqual(self.run_entry("sync", cwd=self.project), (0, [{"code": "ok", "file": "AGENTS.md", "block": "current"}], ""))
+        sessions.write_text(template + "\n### 2026-12-22 · 重画主图（worker）\n\n- **在做什么**：……\n", encoding="utf-8")
+        code, out, err = self.run_entry("sync", cwd=self.project)
+        self.assertEqual((code, [{k: v for k, v in line.items() if k != "hint"} for line in out[1:]], err),
+                         (0, [{"code": "sessions", "file": "docs/sessions.md", "headings": ["2026-12-22 · 重画主图（worker）"]}], ""))
+
     def test_a_rules_file_of_another_name_is_the_one_that_carries_the_marker_pair(self):
         self.put(b"# Project\n\n" + BLOCK + b"\n")
         docs = self.project / "docs"
@@ -428,13 +441,13 @@ class Rules(Base):
 
 
 class Heads(unittest.TestCase):
-    """The head of each reference a project may add to is the one place its `description` and its `trigger` are
+    """The head of each reference a project reads is the one place its `description` and its `trigger` are
     written. The line of the common block's *When to read what* is that trigger, word for word."""
 
     def test_each_kind_has_a_head_and_the_block_carries_its_trigger(self):
         common = (ENTRY.parent.parent / "common.md").read_text(encoding="utf-8")
         for path in sorted(REFERENCES.glob("*.md")):
-            if path.stem in ("adopting", "maintaining", "training-servers"):  # the last is reached from experiments
+            if path.stem in ("adopting", "maintaining"):  # read in the skills repository, or at an adoption
                 continue
             with self.subTest(reference=path.name):
                 lines = path.read_text(encoding="utf-8").splitlines()
@@ -453,7 +466,7 @@ class Rev(unittest.TestCase):
     """The begin marker of common.md carries the day the block last changed, and the sync trusts it to tell an older
     install from a newer block. This pair is the block's text as it stood at that rev: a change to the text that
     leaves the rev alone fails here."""
-    REV, SHA256 = "2026-12-22.18", "7e2e4fbba98a500863a9b1e99498ad6f1ec72b68f60fce809b1969484493b9d6"
+    REV, SHA256 = "2026-12-22.20", "ec18ec5c2bb64da6d3ab0862dba5f8d4c635ef65b9c36a105c7ae293a596839b"
 
     def test_the_rev_moves_whenever_the_block_changes(self):
         data = (ENTRY.parent.parent / "common.md").read_bytes()

@@ -6,179 +6,83 @@ trigger: "Looking for, importing, reading, recording or citing what others have 
 
 # Literature
 
-## What the literature is for
+The user builds on what others have done and wants to know it before building. Two failures worry them: work that turns out to be already done or out of date, and a search that drowns in the mass of what exists. A paper is read for what the project can use, and what it says is weighed, not taken: its claims may be neither correct nor objective, its ideas can still be borrowed, and the judgement is yours.
 
-The user builds on what others have done and wants to know it before building: what the field and the task already hold, whose experience can be taken up, which ideas can be applied. Two failures worry them. One is work that turns out to be already done or out of date. The other is drowning: a search keeps its focus and is not swamped by the mass of what exists.
+## Where things are
 
-A paper is read for what the project can use, and what it says is weighed, not taken: its claims may be neither correct nor objective, its ideas can still be borrowed, and the judgement is yours.
+**The library first.** Papers, their parsed full texts and the notes on them live in the user's Zotero library, not in the project. A question about what a paper says, or what the papers we have say, starts there, through paper-read. Before importing, downloading or cloning anything, look at what the user already has: the library, `repos/`, the model caches. Papers and notes still kept in a project's own folders are leads.
 
-## One home for each thing
+The user's paper skills do the work on papers, and each one's `SKILL.md` governs how: papers-cool-search finds current papers on a topic, paper-fetch pins one down and gets its PDF, paper-to-zotero puts it into the library and exports BibTeX, paper-read looks things up and writes the paper note, paddleocr parses. Where this document and a skill disagree on their own ground (logins, versions, how a note is written), follow the skill and log the difference in the skills repository.
 
-| What | Its home |
+| In the project | Where |
 |---|---|
-| A paper: its item and the PDF of each version | Zotero, in the project's collection |
-| Its parsed full text (the structured package) | Zotero, beside the PDF |
-| What the paper says, judgements about it, what it offers work like ours | The paper note, in Zotero under the paper |
-| Which of the project's decisions rest on which paper | The project's paper index, which paper-read keeps |
-| A decision and its reasoning | `docs/decisions/` |
-| A survey: what exists on a question, compared, for the user to decide from | A survey report in `research/`, under a dated name (the layout reference of this skill, on names) |
-| What the project now holds true, from literature and from experiments | `research/key_findings.md` |
-| A public dataset met on the way | The project's dataset register |
-| Someone else's code | `repos/` (the experiments reference of this skill, on upstream code) |
+| a survey: what exists on a question, compared, for the user to decide from | `research/<YYYYMMDD>-<topic>.md` |
+| what the project now holds true, from literature and experiments | `research/key_findings.md` |
+| which decisions rest on which paper | the paper index, which paper-read keeps |
+| someone else's code | `repos/` (the experiments reference) |
+| a public dataset met on the way | the project's dataset register |
 
-The first three rows are the user's decision: these live in the library, not in a project set up to manage them. So the project's own folders hold surveys, findings, the paper index and decisions; papers, their parsed texts and the notes on them are in the library, taken out and put back by the paper skills. A project that still keeps papers and notes in its own folders is in the earlier state: those copies are leads, and the library is where you look and write.
-
-## The paper skills, and what they leave to this document
-
-The user's paper skills carry this work. Each skill's own description says when it applies, and its `SKILL.md` governs how (the common block, *When to read what*). The table is a map for orientation; where it and a description differ, the description is right.
-
-| The step | The skill |
-|---|---|
-| Find current papers on a topic | papers-cool-search, where it is installed |
-| Pin down which paper is meant, find its versions, get its PDF | paper-fetch |
-| Put papers into the library; tidy the library; export BibTeX | paper-to-zotero |
-| Look something up in a library paper; read one through into its paper note; record that the project decided something from it | paper-read |
-| Parse a PDF into its structured package | paddleocr |
-
-These are the skills' to govern, and this document says nothing of its own about them: logins and verification pages, how a route to a paper is tried, which version of a paper is filed, when a paper is read through and when only looked up, how a note is written and its evidence marked, what a reader subagent is sent with. Where this document and a skill seem to disagree on one of those, follow the skill and log the difference as an issue in the skills repository.
-
-What the skills do not say is the rest of this document: where to start, how wide to look, what is worth importing, how much a paper weighs in a decision, and where the project records what it took from a paper.
-
-**The library first.** A question about what a paper says, or about what the papers we already have say, starts in the library, through paper-read: the PDFs, the structured texts and the Markdown are there. Before importing, downloading or cloning anything, check what the user already has: the library, `repos/`, the model caches.
+`survey.md` and `key_findings.md` in `~/.agents/skills/how-we-work/assets/` are the forms to copy.
 
 ## How wide to look
 
-Two rules pull in opposite directions, and the kind of question decides which one applies.
+**The kind of question decides.**
 
-**A question about the field is searched wide.** "Has anyone done this", "what is the state of the art", "is there a public model for it", "what should our baseline be": the search starts at the level of the whole project, not of the exact task.
+- **A question about the field is searched wide:** "has anyone done this", "is there a public model for it", "what should our baseline be". List the neighbouring fields first (the project's file names them; for medical imaging: other modalities, other anatomy, the general form of the problem outside medicine, foundation models), and search each direction at the survey level as well as at the level of the exact task. The last five years, older work where the field still builds on it; top venues and representative work first. A decision the user made for the project is no limit on what the survey looks for. Sources to start from: papers.cool; Google Scholar and the publishers, at the pace and by the routes of paper-fetch (*Reaching a page*); Hugging Face (`hf`), GitHub (`gh`), the field's guidelines and handbooks for a question of practice.
+- **A question about named things keeps their size.** Find the papers the user means, read those deeply and skim what surrounds them; the amount of material at hand does not set the size of the task.
+- **A paper sent as an example of a direction is both:** read it, then look for its neighbours.
+- **A question asked in passing (「查一下」) is answered in the chat,** however wide the search. The survey file and the imports belong to a survey the user asked for; where the answer deserves one, offer it.
 
-- Each direction is searched at the survey level as well as at the level of the exact task, with the key words of the directions combined: someone has usually done related work, and done it well.
-- The fields next to ours are listed before the search starts; the project's own file names them. For a medical-imaging project, as an example: other imaging modalities, other anatomy, the general form of the problem outside medicine, foundation models and model zoos. Work on another modality can be borrowed from.
-- The last five years. Older work enters where the field still builds on it.
-- Top venues and representative work first.
-- The project's own choices do not narrow it: a decision the user made for the project is no limit on what the survey looks for.
-- Starting points for sources, to extend as the question needs: papers.cool; Google Scholar and publishers, reached the way paper-fetch reaches a page; Hugging Face (`hf`) and GitHub (`gh`) for models and code; the field's guidelines and handbooks for a question of practice (how the field's practitioners delineate, measure or grade something).
+**"Nothing exists" has to show its search.** One that covers only the exact task finds nothing where one across the neighbouring fields finds downloadable weights. So the answer carries each direction, its queries, where they were run, what each found, the years, and what was left unsearched; the survey template has the table.
 
-**A question about named things keeps their size.** When the user asks about particular papers (ones they sent, ones named in a meeting, "the main few"), find those first, read them deeply, and skim what surrounds them. The amount of material at hand does not set the size of the task: where a table of the few named papers is wanted, a survey of the whole library is the wrong answer.
+**Public means seen.** Weights, code and data count as available once you have seen the files: the listing with its URL and size, the training entry point in the repository tree. "Code will be released" is a lead.
 
-A paper the user sends as an example of a direction is both kinds: read it, then look for its neighbours, on papers.cool and elsewhere.
+**Reading shifts the direction without anyone deciding it.** When what you have read would change the project's direction, stop at a sensible point and bring it to the user. The small directions are yours.
 
-**The size follows the question.** A quick look (「查一下」) is answered in the chat, with the table of what was searched when the answer is that nothing was found. The survey file, its progress file and the imports belong to a survey the user asked for or will decide from.
+## Searching
 
-**"Nothing exists" has to show its search.** A narrow negative is not believed, and rightly: a survey that searches only the exact task finds nothing where one across the neighbouring fields finds downloadable weights. So before a report says that no paper, model, weights, code or dataset exists for something, the search has covered the neighbouring fields and the last five years, and the answer carries what was searched: each direction, its queries, where they were run, what each found, the years, and what was left unsearched. An example of the form:
+**On the web every agent is the user:** their address, their browser, their institution's login. A site that sees a crowd blocks them. Inside the paper skills their own rules apply; for any other search:
 
-> **结论：没有能直接用于田间茶叶病斑分割的公开权重。** 相邻领域有 3 个能下载的权重（2 个输出病斑掩膜，1 个只分叶片），可以作为迁移的起点。
->
-> | 查的方向 | 查询词 | 在哪查 | 查到什么 |
-> |---|---|---|---|
-> | 本任务：田间拍摄的茶叶病斑分割 | `tea leaf disease lesion segmentation field images`；`tea leaf blight semantic segmentation deep learning`；`茶叶 病斑 分割` | Google Scholar、papers.cool、GitHub、Hugging Face | 方法论文 4 篇，来自 2 个课题组；权重和数据都不公开 |
-> | 相邻：其他作物的叶片病斑分割 | `plant leaf lesion segmentation pretrained weights`；`crop disease segmentation benchmark` | Google Scholar、papers.cool、GitHub、Hugging Face | LeafLesionNet（苹果、葡萄）：权重可下载（文件列表 `https://example.org/leaflesionnet/files`，412 MB），仓库里有训练入口 `train.py` |
-> | 相邻：实验室拍摄的植物表型分割 | `plant phenotyping leaf instance segmentation` | Google Scholar、GitHub，另查了两个表型挑战赛的页面 | PhenoSeg-B：权重可下载（文件列表 `https://example.org/phenoseg/releases`，98 MB）；只分叶片，不分病斑 |
-> | 相邻：通用分割基础模型在农业图像上的微调 | `segmentation foundation model agriculture fine-tuning`；`promptable segmentation plant disease` | Google Scholar、Hugging Face | AgriSeg-ft：权重可下载（文件列表 `https://example.org/agriseg-ft/tree/main`，1.2 GB）；论文写“代码即将公开”，仓库里只有推理脚本 |
-> | 相邻：无人机影像里的作物病害区域分割 | `UAV crop disease region segmentation` | Google Scholar、GitHub | 有 3 篇方法论文，都是地块级的区域，没有输出叶片级病斑的 |
->
-> 时间范围：2021–2026。没查的：中文数据库、专利。
+- One agent on a site at a time, requests made by hand and seconds apart; no script loops over a site. Requests carry nothing personal, an email address included.
+- When your own fetch tool is refused, that route is closed and the site is not: go on to an OpenCLI adapter, then the user's browser through opencli.
+- A login or a verification page only the user can pass is brought to them. Any other block in their browser (a bot check, a 403, a 429) ends the work on that site for the run: what a site refuses there is not tried again, which is stricter than the common block's three tries.
+- What no route reaches is listed with the routes tried and settled with the user afterwards.
 
-**Public means seen.** Weights, code and data count as available once you have seen the files: for weights, the file listing, recorded with its URL and size; for code a baseline is to be retrained from, the training entry point in the repository tree. A paper's "code will be released" and a README's link are leads.
+**A survey sent to a subagent** is as wide as its brief: give it this reference, the question in the user's words, the directions and neighbouring fields to cover, the years, what the library already holds, what the answer will decide, and its folder under `research/scratch/`, where it writes each direction's queries and finds as it goes. It hands back the papers worth keeping as identifiers; importing is the main agent's, so that the library has one writer.
 
-**A dataset found** is entered in the project's dataset register with its link, size, licence and what it could serve. A small one is downloaded to the project's place for outside data, with a note of its source beside it (link, version, licence, date, checksum). A large one is registered and discussed with the user before any download. Where it needs a registration, an agreement or a signature, record the route: the account and the signature are the user's. One whose licence forbids redistribution is used locally only.
-
-**A survey sent to a subagent** takes its breadth from its brief, because the subagent knows only what the brief tells it. A rule that only the main agent has read does not reach it. Besides naming this document, the brief gives what the subagent cannot work out alone: the question in the user's words, the project's directions and the neighbouring fields to cover, the years, what the library already holds, and what the answer will be used to decide. The subagent hands back the papers worth keeping as identifiers; importing them is the main agent's, so that the library has one writer. Whether the subagent may send agents of its own is in the subagents reference (*The brief*).
-
-**On the web, every agent is the user**: their address, their browser, their institution's login, so a site that sees a crowd blocks the user. Inside the paper skills their own rules apply. For any other searching, yours or a subagent's:
-
-- One agent on a site at a time, requests made by hand and seconds apart; a script never loops over a site or sweeps it: a loop gets the user blocked outright.
-- Requests carry nothing personal, an email address included.
-- When your own search or fetch tool is refused, that route is closed and the site is not: go on to the next route (an OpenCLI adapter where there is one, then the user's browser through opencli) before reporting failure.
-- A login or a verification page that only the user can pass is left as it is and brought to the user. Any other block met in the user's browser itself (a bot check, a 403, a 429) ends the work on that site for the run and is reported. Here this document is stricter than the common block's three tries: what a site refuses or blocks is not tried again.
-- What no route reaches is listed with the routes tried and settled with the user afterwards, one by one; the search does not stay stuck on it.
-
-**A survey resumes from disk.** A survey can be stopped at any point, and what it had found has to be there afterwards. Its intermediate results and a progress file (`research/scratch/<YYYYMMDD>-<topic>/progress.md`, a folder per survey: what is done, what is in flight, what comes next) are kept in the project as the work goes; the layout reference of this skill, on temporary files, has the reason. A survey stopped midway keeps what it has, and its top says what is missing.
-
-**Reading shifts the direction without anyone deciding it.** The more is read, the further the direction can drift. The large direction is the user's and the small ones are yours: when what you have read would change the project's direction, stop at a sensible point and bring it to the user.
+**A survey resumes from disk.** Its intermediate results and a `progress.md` (done, in flight, next) are kept as the work goes in `research/scratch/<YYYYMMDD>-<topic>/`. The survey file of one stopped midway says at its top what is missing.
 
 ## What goes into the library
 
-- **Screen first.** A paper goes in when the project has a use for it. What is useless, out of date or without any point stays out.
-- **What a survey found useful goes in**, not left behind as a link or as a summary of its abstract in a report. A survey the user asked for therefore includes importing the useful papers it found: for those papers, the request for the survey is the request to add them that paper-to-zotero's rule on authorization asks for. The library is outside the project and is written only through paper-to-zotero, whose `SKILL.md` holds as written for everything else. Your report on the survey lists the papers that went in. A search you began on your own ends with the useful papers listed by identifier and proposed for import.
-- **A paper needs no code to go in.** The bar for a baseline is higher than the bar for the library: a baseline needs code it can be retrained from, a paper in the library does not.
-- **The collection** is the project's, named in the project's `docs/conventions/literature.md`, so every import names it. Where that file does not name one yet, ask at the first import and write the answer there.
+- **A paper goes in when the project has a use for it;** what is useless or out of date stays out. It needs no code to go in: that is the bar for a baseline.
+- **What a survey found useful goes in.** The request for a survey is also the request to add the useful papers it finds, which paper-to-zotero's *Authorization* asks for; they go in through that skill, and your report lists them. A search you began on your own ends with the useful ones proposed for import.
+- **The collection** is named in the project's `docs/conventions/literature.md`. Where it is not, ask at the first import and write the answer there.
+- **A dataset** is registered with its link, size, licence and what it could serve. A small one is downloaded to the project's place for outside data, with a note beside it (link, version, licence, date, checksum); a large one is discussed first. Where it needs a registration or a signature, record the route: the account and the signature are the user's. One whose licence forbids redistribution is used locally only.
 
 ## Reading
 
-Whether a paper is read through or only looked up, and how, is paper-read's. What the project adds:
-
-- **Full text is the evidence.** A conclusion drawn from an abstract is a direction to look in, and is labelled as that. A paper that a recommendation or a decision rests on has been read in full.
-- **Reason from the paper, not from a summary of it**: read the paper's own Markdown. A survey report or a finding points to the paper's note and full text in the library and does not replace them. Where a synthesis and a paper note disagree, the note, checked against the PDF, is right; correct the synthesis and say what differed.
-
-### An important paper with public code is read against its code
-
-This applies when the project will build on the paper (a baseline to retrain and change, a method to borrow parts from) and its repository is public: the baseline will be changed and improved until it becomes the method, so the paper is read against its code, with notes kept. The aim is to know how they built it, not to port it.
-
-What the reading brings back, as a starting set to extend for the paper in hand:
-
-- where each piece of the method lives in the code, by path and line: the losses and their weights, the schedules, the preprocessing, the training and inference entry points;
-- the defaults and settings the paper leaves unsaid;
-- every place where the paper and the code differ;
-- what the release lacks: training code, weights, data, configurations;
-- what we can borrow, each marked as reused as it is, re-implemented, or taken as a setting.
-
-Clone the repository into `repos/` first (the experiments reference of this skill, on upstream code), so that the reading is of files, not of web pages. When the reading is done by paper-read's reader, its dispatch says that the project will build on this paper and why, and gives the clone's path and commit; where in the dispatch these go is paper-read's. What the code shows about the paper goes into the paper note, as paper-read's note format records a source outside the paper. What the project decides to borrow is a decision of the project's (*Recording what a paper gives the project*, below).
+- **Full text is the evidence.** What rests on an abstract is a direction to look in, and is labelled so. A paper that a recommendation or a decision rests on has been read in full. Whether a paper is read through or looked up, and how a fact in its note is checked, is paper-read's; a survey report or a finding never stands in for the note or the paper, and where they disagree, the note, checked against the PDF, is right.
+- **A paper the project will build on, whose code is public, is read against its code,** cloned into `repos/` first. The aim is to know how they built it: where each piece of the method lives, by path and line; the settings the paper leaves unsaid; every place where paper and code differ; what the release lacks; what we can borrow, as it is, re-implemented or as a setting. What the code shows about the paper goes into its note; a reader subagent is told that the project will build on this paper and why, with the clone's path and commit.
 
 ## How much a paper weighs
 
-- **Strong venues carry a decision; a weak paper never carries one alone.** Two tiers: high quality is the top journals and conferences, the first quartile and part of the second, and strong arXiv papers; low quality is the other small journals and conferences (no impact factor, or outside the mainstream), which cannot lead a decision and whose claims need checking. A weak paper can still supply an idea to test.
-- **A decision that leans on the literature names its support**: high-quality papers, or the project's own data. The decision is recorded.
-- **The venue raises the weight; it does not settle the claim.** Whether a paper's conclusions hold is judged in its paper note, where paper-read has its reader weigh them. Where a paper disagrees with what the project measured on its own data, say so and raise it; the paper's word alone does not overturn the measurement.
+- **Strong venues carry a decision; a weak paper never carries one alone.** High quality is the top journals and conferences, the first quartile and part of the second, and strong arXiv papers. The rest can supply an idea to test, and its claims need checking.
+- **A decision that leans on the literature names its support:** high-quality papers, or the project's own data. Where a paper disagrees with what the project measured, say so and raise it; the paper's word alone does not overturn the measurement.
+- **A method the survey found better than ours** is recommended or dismissed after it was tried on our data (the experiments reference, *What a result may claim*).
 
-## Recording what a paper gives the project
+## Recording and citing
 
-The line between the paper note and the project is paper-read's, and the table under *One home for each thing* gives its two sides: what is about the paper, or about what it offers work like ours, is in the note, where every project finds it; this project's choices are in the project. In the project:
+What is about the paper, or about what it offers work like ours, goes into its note in the library, where every project finds it. This project's choices stay in the project:
 
-- **A decision made from a paper** is written in `docs/decisions/` (the records reference of this skill has the entry's form), naming the paper by its citation key and the place in its note the decision rests on. It also gets its line in the project's paper index, whose form is paper-read's. A paper or a method that was weighed and turned down is recorded the same way, with the reason.
-- **What the project now holds true** goes into `research/key_findings.md`. Reports and specs point to the finding or to the paper note instead of deriving the conclusion again.
+- **A decision made from a paper** goes into `docs/decisions/`, with the paper's citation key and the place in its note, and into the paper index. A method weighed and turned down is recorded the same way, with the reason.
+- **What the project now holds true** goes into `research/key_findings.md`, and reports and specs point there instead of deriving it again.
 
-### A finding
+In any project document:
 
-`research/key_findings.md` is in Chinese (the user reads it), in sections by date, appended: `## 【YYYY-MM-DD】<what produced these findings>`. One bullet is one finding: the conclusion in bold, as a sentence that reads alone; then the numbers or the conditions it rests on; then, in parentheses, where the evidence is: a survey report and its section, an experiment's folder, a decision's number, or a paper, as its citation key and the place in its paper note. The numbering of a note's questions is paper-read's note format; the pointer uses it as it stands in the note.
-
-When later evidence weakens or narrows a finding, its sentence stays and a dated line under it says what changed and where that is recorded. A finding that turns out never to have held is handled as the records reference of this skill says under *Keeping records true*, the one home of that rule.
-
-An example:
-
-```markdown
-## 【2026-03-12】文献调研：田间叶片病斑分割
-
-- **在实验室白底照片上训练的模型，直接用到田间照片上会明显变差**：3 篇论文各自报告的跨场景 Dice 都比同场景低 20 个点以上。（`research/20260312-leaf-lesion-survey.md` §2）
-- **通用分割基础模型微调后是现成的最强起点**：在 2 个公开数据集上都排第一，条件是病斑大于叶面积的约 5%。（`research/20260312-leaf-lesion-survey.md` §3）
-  - 2026-04-02 加注：范围变窄。我们自己的数据里小病斑占多数，微调后的模型在小病斑上不如专用模型（`experiments/20260328-small-lesion-compare/`；`docs/decisions/202604.md` D20260402-3）。
-
-## 【2026-04-20】读 LeafLesionNet
-
-- **LeafLesionNet 不能原样当 baseline**：它的训练要逐像素的病种标注，我们只有病斑的二值掩膜。（zhangLeafLesionNetFieldRobust2025 · 论文笔记 Q3、Q6）
-```
-
-## Citing in project documents
-
-- A library paper is named by its Zotero citation key, so that one search finds every mention. A paper not in the library is named by an identifier seen during this work (DOI, arXiv id or page), never by a title and venue recalled from memory.
-- Each claim about a paper carries its place in the source: section, figure, table, equation, page.
-- What you or a subagent inferred is marked 推断; what comes from outside the paper says so. What rests on an abstract alone is marked as a direction.
-- A manuscript's `.bib` is exported from the library through paper-to-zotero, with the library's citation keys, and is corrected in the library, not in the file. What a sentence says a cited paper showed is checked against that paper's full text before the sentence enters a manuscript or a decision rests on it; how a fact from a note is checked is paper-read's. The rest of manuscript work is in the papers reference of this skill. A report carries its own reference list, its papers named as this section says.
+- A library paper is named by its Zotero citation key, one outside it by an identifier seen during this work (DOI, arXiv id, page), never from memory.
+- A claim about a paper carries its place in the source: section, figure, table, page. What you or a subagent inferred is marked 推断.
+- A manuscript's `.bib` is exported from the library through paper-to-zotero, and corrected in the library, not in the file. What a sentence says a cited paper showed is checked against its full text before it enters a manuscript or a decision rests on it.
 
 ## A survey report
 
-A survey is asked for so that the user can decide something. Its result reaches them in the chat as findings and a proposal; the report is the file behind that, and the decision stays theirs. It is in Chinese, and its structure follows the question it answers, not an earlier report. Every survey report opens with these lines:
-
-> 文件性质：调研报告，供用户决定，不是决定。编写日期 YYYY-MM-DD。
->
-> 用户原话：「…」（这次调研要回答的请求）
->
-> 背景：当时在做什么、为什么要查。
->
-> 查了什么：方向（含相邻领域）、查询词、来源、时间范围；没查的。
->
-> 读法：§0 一页答案；其余各节讲什么；证据等级（全文读过 / 只看了摘要 / 只检索到）。
-
-§0 is the answer, on one page. A report that compares options also says which option its writer leans to and why (being familiar with one is no reason), which constraints are hard and which are only effort, and what would reopen the choice.
-
-A method the survey found better than ours is recommended or dismissed only after it was tried on our data (the experiments reference of this skill, *What a result may claim*).
+It is asked for so that the user can decide something: the findings and a proposal reach them in the chat, the report is the file behind that, and the decision stays theirs. It is in Chinese, its structure follows the question and not an earlier report, and its first section is the answer on one page. A report that compares options says which one its writer leans to and why (being familiar with one is no reason), which constraints are hard and which only effort, and what would reopen the choice.

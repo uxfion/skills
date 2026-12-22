@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>组会汇报 · 铸件气孔分割 · 2026-11-10</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style type="text/tailwindcss">
+  @layer base {
+    h1 { @apply mt-2 text-3xl font-semibold leading-snug; }
+    h2 { @apply mt-1 border-b border-gray-200 pb-2 text-2xl font-semibold; }
+    p  { @apply my-3; }
+    table { @apply my-4 w-full border-collapse border-y-2 border-gray-800 text-left; }
+    th, td { @apply px-3 py-2 align-top; }
+    th { @apply border-b border-gray-800 font-semibold; }
+  }
+  @layer components {
+    .topbar  { @apply sticky top-0 flex gap-5 border-b border-gray-200 bg-white py-2 text-sm; }
+    .eyebrow { @apply mt-6 text-sm font-semibold text-teal-700; }
+    .scope   { @apply text-sm text-gray-600; }
+    .kicker  { @apply mt-12 text-sm font-semibold text-teal-700; }
+    .answer  { @apply my-4 border-l-4 border-sky-600 bg-sky-50 px-4 py-2; }
+    .howto   { @apply my-4 border-l-4 border-green-600 bg-green-50 px-4 py-2 text-sm; }
+    .settle  { @apply my-4 border-l-4 border-teal-600 bg-teal-50 px-4 py-2; }
+    .chip    { @apply rounded px-2 py-0.5 text-xs; }
+    .s-done  { @apply bg-green-100 text-green-800; }
+    .s-part  { @apply bg-amber-100 text-amber-800; }
+    .s-wait  { @apply bg-gray-100 text-gray-600; }
+  }
+</style>
+</head>
+<body class="mx-auto max-w-screen-xl bg-white px-6 pb-8 text-base leading-7 text-gray-900">
+
+<nav class="topbar"><b>组会 · 11-10</b><a href="#q1">漏分</a><a href="#q2">换相机</a><a href="#next">下一步</a></nav>
+<p class="eyebrow">组会汇报 · 铸件气孔分割 · 2026 年 11 月 10 日</p>
+<h1>从铸件表面照片里分出气孔，小气孔也要找到</h1>
+<p class="scope">14 例照片来自同一台相机，其中 6 例也用于挑选损失权重；对照人工标注逐例目视检查，未经质检员复核。
+  每节先给答案，再给主图和数字。</p>
+
+<figure><img src="figures/first_screen.png" alt="One worked case: input photo, our output, reference outline"></figure>
+<p class="scope">一例从输入到输出：原图、我们的结果、人工标注。漏分（14 例里漏掉小气孔的例数）从 5 例降到 2 例。</p>
+
+<p class="kicker">回答一览</p>
+<table>
+  <tr><th>问题（哪次会）</th><th>一句话答案</th><th>节</th><th>状态</th></tr>
+  <tr><td>Q1 小气孔为什么总被漏掉？（10-27）</td><td>只用 Dice 损失时小目标几乎不扣分；加上边界损失，漏分从 5 例降到 2 例</td>
+      <td><a href="#q1">§1</a></td><td><span class="chip s-part">部分做到</span></td></tr>
+  <tr><td>Q2 换一台相机还行吗？（10-27）</td><td>还没有第二台相机的数据，已约好拍摄</td>
+      <td><a href="#q2">§2</a></td><td><span class="chip s-wait">等数据</span></td></tr>
+</table>
+
+<p class="kicker" id="q1">§1 · Q1 小气孔为什么总被漏掉？</p>
+<h2>加上边界损失后，漏分从 5 例降到 2 例</h2>
+<div class="answer"><b>答案：</b>损失函数是一个原因。只用 Dice 损失时，漏掉一个小气孔几乎不扣分；
+  加上边界损失、其余设置不变，漏分少了 3 例。剩下的 2 例，气孔都小于 1 mm。</div>
+<figure><img src="figures/q1_main.png" alt="Q1: four cases as input, old output, new output, reference; missed pores per loss"></figure>
+<div class="howto"><b>怎么看：</b>左边每行一例：原图、只用 Dice、加边界损失、人工标注（叠在原图上），红圈是小气孔；
+  右边是 14 例里漏分的例数。<br><b>说明什么：</b>新损失补上了 3 例漏分；14 例中 6 例参与了调权重，各跑一次，只看方向。</div>
+<table>
+  <caption>表 1-1 · 两种损失在 14 例上的结果（同一评分脚本 <code>eval_dice.py</code>）</caption>
+  <tr><th>方法</th><th>Dice ↑</th><th>漏分例数 ↓</th></tr>
+  <tr><td>阈值分割（参照，不排名）</td><td>0.612</td><td>9</td></tr>
+  <tr><td>只用 Dice</td><td>0.846²</td><td>5²</td></tr>
+  <tr><td>Dice + 边界（我们的）</td><td><b>0.871¹</b></td><td><b>2¹</b></td></tr>
+</table>
+<div class="settle"><b>组会要定的：</b>剩下 2 例的气孔都小于 1 mm：先提高输入分辨率，还是先补这类样本？</div>
+
+<p class="kicker" id="q2">§2 · Q2 换一台相机还行吗？</p>
+<h2>还没有答案：第二台相机的照片下周拍</h2>
+<div class="answer"><b>现在知道的：</b>14 例都来自同一台相机，换相机后是否成立没有检验过。计划拍同一批铸件，两台相机各一张，直接对照。</div>
+
+<p class="kicker" id="next">下一步</p>
+<h2>先补小气孔，再验第二台相机</h2>
+<figure><img src="figures/route.png" alt="Route: done steps solid, planned steps dashed"></figure>
+
+</body>
+</html>

@@ -7,7 +7,7 @@ trigger: "Sending a subagent (worker); settling or proposing a key decision, whi
 # Subagents
 
 - **At most 8 at once,** subagents and workers together. Browser work and small checks of text or files run on a cheap model; looking at a result, or judging how well something works, does not.
-- **The brief says what done looks like,** names the references, convention files and rules the work follows and where it may write, and asks for the problems met outside the task to be reported, not fixed. When the subagent returns, `git status` shows what it wrote elsewhere.
+- **The brief says what done looks like,** names the references, convention files and rules the work follows and where it may write (its working files, a worker's written brief included, go in the task's `scratch/`: the layout reference), and asks for the problems met outside the task to be reported, not fixed. When the subagent returns, `git status` shows what it wrote elsewhere. A worker gets a section in `docs/sessions.md` when it is sent, deleted once its work is accepted.
 - **What a subagent does not see.** Explore and Plan start without `AGENTS.md`, so what they have to keep to stands in the brief. A worktree starts by default (`worktree.baseRef`) from the remote's default branch, without what is unpushed or uncommitted here.
 - **No subagent waits on a long job.** One sent to launch it ends once the job runs detached, its first steps look right and `~/.agents/skills/how-we-work/scripts/watch.py items` answers for its spec. It hands back the spec's path, and you run `watch.py wait` on it as a background command.
 

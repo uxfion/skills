@@ -1,111 +1,64 @@
 ---
 name: layout
-description: "Where files and directories live and what they are called, and what holds when one is moved, replaced, archived or deleted. The project's file holds each place where its map differs from the default, with the reason. What an entry of a record looks like belongs to `records`."
-trigger: "Moving, replacing, archiving, deleting or naming a file or directory, or deciding where a new one goes"
+description: "Where files and directories live and what they are called, a task's working files included, and what holds when something is moved, archived or deleted. The project's file holds each place where its map differs from the default, with the reason. What an entry of a record looks like belongs to `records`."
+trigger: "Placing something the README's map has no home for, a task's working files included; moving, renaming, archiving or deleting what is already there"
 ---
 
-# Layout: where things live
+# Layout
 
-The common block in the project's `AGENTS.md` says which record takes what; this document holds the whole map and what must hold when the map changes. What an entry of each record looks like is in the records reference of this skill.
-
-## What the layout is for
-
-The user steers several projects and comes back to each after days or months; a later session picks the work up with no memory of this one. Both find a thing by where it is and what it is called, without opening it. Two things therefore hold everywhere:
-
-- **One home per kind of thing.** A kind of content lives in one place, and a file lands in the home of its kind the moment it is created. Files left where they were made (Markdown files scattered over the root, a tool's output beside the code) are what the user has to stop and ask about.
-- **`README.md` holds the project's only directory map.** `AGENTS.md` holds the common block and nothing of the project's, `docs/goal.md` the direction; neither repeats the map. (An existing project whose records are not in the default places names those few places in its `docs/conventions/layout.md`: the adopting reference.) A place that is not on the map does not exist for the next reader.
+The user steers several projects and comes back to each after days or weeks; a later session picks the work up with no memory of this one. Both find a thing by where it is and what it is called, without opening it. So each kind of thing has one home, a file goes there the moment it is made, and `README.md` holds the project's only directory map: a place that is not on it does not exist for the next reader.
 
 ## The default map
 
-This is the default for a new project. A project whose map differs follows its own `README.md`, and gives the reason for each difference in its own layout file (`docs/conventions/layout.md`). An existing project keeps the directories and the names it has (*Names*). Bringing an existing project onto this map is a change of the map (below) and waits for the user.
-
-The last column says whether git tracks the thing. For the inside of an experiment's or a report's folder, that kind's reference has the list.
+For a new project, and for a kind of thing an older project has no home for yet. An older project keeps the directories and names it has; where its map differs, `docs/conventions/layout.md` gives the reason. The records in the block's table (*Records*) belong on it too, all of them in git, a closed issue in `docs/issues/archive/`. The inside of an experiment's or a report's folder is in that kind's reference.
 
 | What | Where | In git |
 |---|---|---|
-| The common block of rules, under the project's title | `AGENTS.md` | yes |
-| What the project is; the only directory map, with this column; the list of upstream repositories | `README.md` | yes |
-| The project's direction: goal, scope and constraints, completion criteria | `docs/goal.md` | yes |
-| What is to be done and what it waits on; the user's passing ideas | `docs/todo.md` | yes |
-| A decision: options, the user's words, who decided, the reason | `docs/decisions/<YYYYMM>.md` | yes |
-| What anyone other than the user said about the project (a supervisor, a doctor, a reviewer), and what was done about each point | `docs/meetings.md` | yes |
-| A design | `docs/specs/<YYYYMMDD>-<topic>-spec.md` | yes |
-| An unattended run: its goal, its record, what waits for the user | `docs/goals/<YYYYMMDD>-<topic>.md` (the unattended reference of this skill) | yes |
-| A problem met in code, tools or workflow | `docs/issues/<YYYYMMDD>-<topic>.md`; closed ones in `docs/issues/archive/` | yes |
-| An issue's working material: reports, drafts, prototypes, data | `docs/issues/<the issue's file name without .md>-reference/`, beside the issue; when the issue closes, to `archive/<YYYYMMDD>/` (the records reference, *Issues*) | no |
-| The project's own rules: what the thing it builds must be, how that is designed and changed, and rules for kinds of work no reference covers | `docs/rules.md` (the project-rules reference of this skill) | yes |
-| How one kind of work that has a reference is done in this project | `docs/conventions/<name>.md` | yes |
-| Where the project's rules came from: the date, the scene, the user's words | `docs/rules-sources.md` | yes |
-| Each technical problem: the directions tried, their state, what blocks them | `docs/exploration-tree.md` | yes |
+| The common block, under the project's title | `AGENTS.md` | yes |
+| What the project is; the directory map, with this column; the upstream repositories | `README.md` | yes |
+| Sessions stopped half way, workers included | `docs/sessions.md` | yes |
+| An issue's working material | `docs/issues/<YYYYMMDD>-<topic>-reference/`, beside the issue | no |
+| The project's own rules, how one kind of work is done here, where the rules came from | `docs/rules.md`, `docs/conventions/<name>.md`, `docs/rules-sources.md` | yes |
+| Each technical problem, the directions tried and their state | `docs/exploration-tree.md` | yes |
 | The ledger of all experiments | `docs/experiment-log.md` | yes |
-| External datasets, one met during a literature search included; the training servers | `docs/datasets.md`; `docs/servers.md` | yes |
-| One line of experiments: code, configuration, README, run records | `experiments/<YYYYMMDD>-<topic>/` (the experiments reference) | see the experiments reference |
-| What a line of work produces on the way, put where the user can look while the work is still moving | `preview/` inside that experiment's folder (the experiments reference) | see the experiments reference |
-| A report | `reports/<YYYYMMDD>/<task>/` (the reports reference) | see the reports reference |
-| A summary over a stretch of time, such as the one before a group meeting | `reports/<YYYYMMDD>/meeting-summary/`, a task folder under the day it is written (the reports reference) | as a report |
-| A version of a report made for other people (Word, slides), with its template and build script | the folder of the report it was made from | as the report |
-| A literature survey | `research/<YYYYMMDD>-<topic>.md` (the literature reference) | yes |
-| What the project now holds true, from literature and from experiments | `research/key_findings.md` (the literature reference) | yes |
-| Which of the project's decisions rest on which paper | the project's paper index, `research/paper-index.md` unless the project already has one; the paper-read skill keeps it and has its form | yes |
-| The progress of a long survey, kept so that it can resume | `research/scratch/` | no |
-| Papers, their parsed texts and the notes on them | the user's Zotero library, reached through the paper skills; not in the project | outside the project |
-| The project's data | `data/` and the directories its README names | no; a README that describes the data, yes |
-| Upstream code | `repos/<repo>/`: a full clone, kept current, read-only (the experiments reference has the rules) | no |
-| Model weights | pretrained: where the upstream repository expects them; trained here: in the experiment that produced them (the experiments reference) | no |
-| What was removed or replaced and git cannot bring back | `archive/<YYYYMMDD>/` with an `INDEX.md` | no |
-| The agent's memory | `.memory/` | as the project's `.gitignore` has it |
-| Throwaway files | the session's scratch directory | outside the project |
+| External datasets; the training servers | `docs/datasets.md`; `docs/servers.md` | yes |
+| One line of experiments | `experiments/<YYYYMMDD>-<topic>/` | as the experiments reference says |
+| A report, its Word or slide version beside it; a summary for a meeting is the task `meeting-summary` | `reports/<YYYYMMDD>/<task>/` | as the reports reference says |
+| A literature survey | `research/<YYYYMMDD>-<topic>.md` | yes |
+| What the project holds true, from literature and experiments | `research/key_findings.md` | yes |
+| Which decision rests on which paper | `research/paper-index.md`, kept by the paper-read skill | yes |
+| Papers, their texts and notes | the user's Zotero library | outside |
+| A task's working files | `scratch/` in the home of what the task makes (below) | no |
+| The project's data | `data/`, with a README that describes it | the README only |
+| Upstream code, a full clone kept read-only | `repos/<repo>/` | no |
+| Model weights | pretrained: where the upstream code expects them; trained here: in their experiment | no |
+| What was replaced or removed and git cannot bring back | `archive/<YYYYMMDD>/` with an `INDEX.md` | no |
+| The agent's memory | `.memory/` | as `.gitignore` has it |
 
-Where the project stands has no row, because it has no file of its own: what is unsolved goes to the exploration tree and what is to be done to the to-do list, and `docs/goal.md` holds the direction only (the records reference, *Direction*).
+Where the project stands has no file of its own: what is unsolved is in the exploration tree, what is to be done in the to-do list.
 
-## Names
+**A name says what the thing is and when it was made,** so that a listing shows the latest progress and what was done: the date first, then a topic in the user's words. A later version of the same thing adds a mark (`overview-v2.png`). In an older project a new thing takes the form its kind already has there, until the user says otherwise.
 
-- **Each kind of thing has one form of name**, the one the map gives it. In a project that began with this map, a new thing takes the form the map gives its kind. In an older project whose things are named otherwise, existing names stay, and whether new ones take the default form from now on is the user's to say once (asked at adoption); until they have said, a new thing takes the form its kind already has there.
-- **A name tells what the thing is and when it was made, without opening it.** This is the user's test: a listing shows the latest progress and what was done. The date first, so that a listing sorts by time, and a topic in the user's words that says what was done are what must hold; how the date and the words are joined is the project's (the map's paths show the default). A version mark or a running number is added to a name that already says what the thing is (`overview-v2.png`).
+A folder whose name and whose parent's README do not tell what is inside gets a README of its own.
 
-## A new directory or kind of file
+## A task's working files
 
-- **A new top-level directory needs content that no existing home covers.** It is a change of the map: show the user what it would hold and why no existing place takes it, and on their yes add it to the README map in the same change.
-- **A folder tells what it holds.** A top-level directory, and any folder whose name and whose parent's README do not already say what is inside and how its contents are named, gets a README or an index, so that the user can tell which folder did what without opening it.
-- **A new kind of record** (a file that will collect entries) states its entry format at its top before the first entry goes in, and gets a row in the README map.
+**Filed by what is made, not by who makes it.** The main agent, a subagent and a worker work alike, and no folder is made per executor.
 
-## Changing the map
-
-Moving a kind of thing, renaming a top-level directory or bringing an older project onto the default map is a design, and the user decides it. What they need to see is the map itself, before and after, as a rough preview: what goes where, the file structure above all.
-
-After a move, two things hold:
-
-- **Every live pointer leads to the new place**: links and paths in rules, READMEs, records, scripts and memory, the links in frozen specs included. A search for the old path that comes back empty outside the snapshots below is the check.
-- **Snapshots keep their text.** A dated report, a log entry and the body of a frozen spec say what was true when they were written; old paths inside them stay as written, and the README carries a table of old path → new path for whoever follows one.
+- **The process goes in `scratch/`,** git-ignored, in the home of what the task makes: `research/scratch/<YYYYMMDD>-<topic>/`, `reports/<YYYYMMDD>/<task>/scratch/`, `manuscript/<paper>/scratch/<YYYYMMDD>-<topic>/`. An experiment and an issue have folders of their own for it. It holds what another session, a subagent or a worker needs to go on: the brief (a worker's is a file, `TASK.md`), notes, progress, downloads, drafts, trial renders.
+- **The product goes to its home** when it is done. A version shown to the user goes there with its version mark, while the drafts stay in the scratch. Once the task is accepted, say whether what is left was kept or cleared.
+- **What only this session needs** stays in the session's scratch directory, outside the project: a session can end at any step, and that directory ends with it. Any other place outside the project only where the user names it for that task.
 
 ## Replacing and deleting
 
-What happens to the old thing depends on who may still need it.
+- **A version the user has seen stays as it was, beside the new one,** which gets a name of its own: a figure, a prompt, a run's outputs, a proposal they read. They compare, and go back when the new one does not satisfy. A text under git has its history instead, and a dated report is a snapshot.
+- **What git tracks is changed and removed in git.** Where a reader would look for the old text, name the commit (`git show <commit>:<path>`).
+- **What git cannot bring back goes to `archive/<YYYYMMDD>/`,** under the day it is moved: untracked files, large outputs, environments, clones, a closed issue's reference folder. The archive is the project's backup and its recycle bin. The day's `INDEX.md` has a line for each thing: what it is, where it was, why it was moved, how to put it back. An `AGENTS.md` or `CLAUDE.md` is renamed there (`AGENTS.archived.md`), so that no harness loads it as rules.
+- **Removing for good is the user's decision,** where this task did not make the thing and git does not hold it; so is emptying the archive. List what is there, what could still be wanted and where else it can be had.
+- **A record that is out of date or wrong stays where it is;** its text is handled by the records reference, *Keeping records true*.
 
-- **A version the user has seen stays beside the new one**, as the common block says (*Records*). Here is what that takes. It covers what the user judges by comparing: a figure, a prompt, a run's outputs, a review or a proposal they read. The new version gets a name of its own (a version mark on the same name, `overview-v2.png` beside `overview-v1.png`; a new run folder) and the seen one is left exactly as it was. A text document under git has its history instead, and a report is a snapshot (the reports reference). The user compares versions, goes back to an earlier one when the new one does not satisfy, and looks back on earlier explorations.
-- **What git tracks is changed or removed in git.** Its history is the old version; where a reader would look for the old text, name the commit (`git show <commit>:<path>`).
-- **What git cannot bring back goes to `archive/<YYYYMMDD>/`**, the date being the day it was moved there: files outside git, large outputs, environments, clones, an issue's reference folder when the issue closes, material no longer needed. The archive is the project's recycle bin and its backup: dated, outside git, the place from which what was deleted, moved or rebuilt by mistake is put back. Each dated folder has an `INDEX.md` that lets a later reader put anything back without asking. An example:
+## Changing the map
 
-  ```markdown
-  # archive/20260402：目录迁移时换下来的东西
+A new top-level directory, a kind of thing moved, an older project brought onto the default map: the user decides, on a rough preview of the map before and after, what goes where. A new top-level directory needs content that no home covers. On their yes, the README's map changes with it.
 
-  恢复点：提交 `1a2b3c4`（迁移之前的最后一次提交）。
-
-  | 什么 | 原来在哪 | 为什么归档 | 怎么恢复 |
-  |---|---|---|---|
-  | `SomeUpstream/`（浅克隆，含虚拟环境） | `third_party/SomeUpstream/` | 换成 `repos/SomeUpstream/` 的完整克隆；代码没有本地改动 | `mv archive/20260402/SomeUpstream third_party/` |
-  | `root_env/`（`pyproject.toml`、`uv.lock`） | 仓库根目录 | 每个实验改为自带环境 | 两个文件移回根目录，`uv sync` |
-  | `20260312-val-split-reference/`（一张已关闭 issue 的参考材料） | `docs/issues/` | issue 已关闭，还在用的事实已写进 spec | `mv archive/20260402/20260312-val-split-reference docs/issues/` |
-  ```
-
-  An archived `AGENTS.md` or `CLAUDE.md` is renamed (`AGENTS.archived.md`) so that no harness loads it as rules.
-- **The archive makes a removal reversible; the decision to remove stays where it was.** Moving something into the archive, where a reference of this skill says to (an issue's folder at closing), is not removing it. Removing for good what this task did not create and git does not hold is the user's decision, and so is emptying the archive: list what is there, say what could still be wanted and where else it can be recovered from, and wait for their word.
-- **A record that is superseded or wrong stays where it is.** What happens to its text is in the records reference of this skill (*Keeping records true*).
-
-## Temporary files
-
-The common block (*Records*) gives the core: a file that a later step or a later session needs lives in the project. The whole rule goes by who will need the file after this session.
-
-- **Nobody will: the session's scratch directory.** Downloads on their way somewhere, staging copies, one-off scripts, intermediate output that minutes can recreate. It is cleared at milestones.
-- **A resumed session, the user or a later reader will: the project**, in the home of the work it belongs to: the experiment's folder for a run's intermediate results, the issue's reference folder for the material of a design or a review, the git-ignored `research/scratch/` for the progress of a long survey. A session can end at any step, and its scratch directory ends with it.
-- **Outside the project: only when the user names that place for that task.** What the user is to look at reaches them as a path inside the project.
+After a move, every live pointer leads to the new place: links and paths in rules, READMEs, records, scripts, memory and frozen specs. The check is a search for the old path that finds snapshots only; a dated report, a log entry and a spec's body keep the paths they were written with, and the README has a table from old path to new.

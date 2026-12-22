@@ -27,7 +27,7 @@
   - 和 `docs/goals/` 的关系要定：无人值守的运行是一种会话，可以由这里的一节指过去，或者并进来。
   - 通用块的「wrapped up」检查加一条：事没做完就关的会话，先在这里写好自己那一节。
   - subagents 参考写明：派 worker 时在这里加一节，验收后删掉。
-- **状态**：处理中（2026-12-08 调研，和 `archive/20261208-how-we-work-todo-fills-with-done-and-trivial-fixed.md` 一起做）。
+- **状态**：已写进 `records` 参考、`docs/sessions.md` 的模板和同步脚本（D20261222-22，用用户点过头的形状，没用下面草稿的一个会话一个文件），未发布；重装后在一个项目里看到照做，再关。原先：处理中（2026-12-08 调研，和 `archive/20261208-how-we-work-todo-fills-with-done-and-trivial-fixed.md` 一起做）。
 
 ## 调研（2026-12-08）
 
