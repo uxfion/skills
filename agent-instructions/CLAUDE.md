@@ -1,9 +1,6 @@
 ## Auto memory
 
-When you first have a memory to save and your memory directory is not `.memory/` under the project root (the main worktree for Git repositories), ask the user once whether to switch this project to `.memory/`.
-
-- Switch agreed — create `.memory/`, merge `autoMemoryDirectory` with its absolute path into `.claude/settings.local.json`, and move the contents of your memory directory into `.memory/`, merging any file that exists in both. The setting applies from the next launch, so use `.memory/` for the rest of this session.
-- Switch declined — save the refusal as a `project` memory so you do not ask again.
+Every project keeps its memory in `.memory/` under the project root (the main worktree for Git repositories). When you first have a memory to save and your memory directory is somewhere else, switch without asking: create `.memory/`, merge `autoMemoryDirectory` with its absolute path into `.claude/settings.local.json`, and use `.memory/` from then on, since the setting itself applies from the next launch. If the old directory already holds memories, ask the user once whether to move them; on yes, move them all, merging any file that exists in both.
 
 ## Python
 

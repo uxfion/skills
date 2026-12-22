@@ -14,7 +14,7 @@ All three harnesses share the `.memory/` under each project root. Their instruct
 | Codex | `AGENTS.md` → `~/.codex/AGENTS.md` | Native memory deliberately switched off (the user finds it poor); the Auto memory section makes it replicate Claude Code's auto memory | Changes 1–7 to the Fable 5.1 original; Codex is launched in a project and creates `.memory/` on first save |
 | Hermes | `HERMES.md` → `~/.hermes/skills/agent-instructions/SKILL.md`, added to `skills.auto_load` | No project concept: on messaging platforms its working directory is fixed at the home directory, and one session moves freely between workspaces; it also has its own built-in memory | The full `AGENTS.md` plus one paragraph; see "The Hermes adaptation" below |
 
-The user, 2026-09-26: 「我就是要codex原生记忆关的，因为它那个不好用，然后就去复刻 Claude Code，但是 Claude Code Auto memory是存在一个统一的位置的，没有存在项目下面……Hermes为什么要单独来呢？是因为他没有一个项目的概念」. So "ask the user before creating `.memory/`" belongs to Hermes alone; Claude Code's one question is the storage switch; Codex does not ask.
+The user, 2026-09-26: 「我就是要codex原生记忆关的，因为它那个不好用，然后就去复刻 Claude Code，但是 Claude Code Auto memory是存在一个统一的位置的，没有存在项目下面……Hermes为什么要单独来呢？是因为他没有一个项目的概念」. So "ask the user before creating `.memory/`" belongs to Hermes alone; Claude Code's one question is whether to move old memories when it switches; Codex does not ask.
 
 ## How to update
 
@@ -172,24 +172,22 @@ Hermes uses these instructions through a skill loaded by `skills.auto_load`; the
 Claude Code's memory is managed natively by the harness and by default lives in one central place outside the project, `~/.claude/projects/<project>/memory/`. The Auto memory section of `CLAUDE.md` only moves that storage to the project's `.memory/`, so the three harnesses share one store. It is not derived from the Fable original, so an upstream Memory update does not touch it. The current text:
 
 ```text
-When you first have a memory to save and your memory directory is not `.memory/` under the project root (the main worktree for Git repositories), ask the user once whether to switch this project to `.memory/`.
-
-- Switch agreed — create `.memory/`, merge `autoMemoryDirectory` with its absolute path into `.claude/settings.local.json`, and move the contents of your memory directory into `.memory/`, merging any file that exists in both. The setting applies from the next launch, so use `.memory/` for the rest of this session.
-- Switch declined — save the refusal as a `project` memory so you do not ask again.
+Every project keeps its memory in `.memory/` under the project root (the main worktree for Git repositories). When you first have a memory to save and your memory directory is somewhere else, switch without asking: create `.memory/`, merge `autoMemoryDirectory` with its absolute path into `.claude/settings.local.json`, and use `.memory/` from then on, since the setting itself applies from the next launch. If the old directory already holds memories, ask the user once whether to move them; on yes, move them all, merging any file that exists in both.
 ```
 
 **The user's intent.**
 
 - One store per project, shared with Codex and Hermes; everything else about Claude Code's memory stays native (see the rejected rules).
-- Switching always includes moving: 「如果我同意切换了，那肯定是要把原有路径下的 memory 迁移到 .memory 下的，不可能我同意切换了又不迁移」.
+- `.memory/` is used in every project without asking; the one question is about moving old memories. 2026-12-22: 「我记得是所有项目都是用.memory/的，用直接用，只不过如果有就的记忆要迁移就问一嘴。」 (「就的」 is voice input for 旧的.) Until then the section asked whether to switch, and a yes included the move: 「如果我同意切换了，那肯定是要把原有路径下的 memory 迁移到 .memory 下的，不可能我同意切换了又不迁移」 (2026-09-26).
 - A file present on both sides is merged, not overwritten: 「不仅仅是 memory 吧，其他的文件如果同样存在的话，也要 merging 的」.
 
 **Why it is written this way.**
 
-- **Where the setting goes.** `autoMemoryDirectory` must be an absolute path or start with `~/` (docs snapshot); the local scope keeps that personal path out of Git, and the global Git ignore excludes the file.
-- **The rest of the switching session.** The memory path is written into the system prompt at launch, so until the next launch the model uses `.memory/` on its own.
-- **What is moved.** After the switch Claude Code loads only `.memory/`, so anything left behind is never read again. The move takes the whole contents, the index included (the old directory holds only `MEMORY.md` and memory files), and merges what both sides hold: always `MEMORY.md` once Codex or Hermes has written memories, sometimes a memory with the same name.
-- **Two bullets.** They make "use `.memory/` for the rest of this session" belong to the yes branch; "the refusal" replaces a bare "that", which after a label has nothing to point to.
+- **Where the setting goes.** `autoMemoryDirectory` must be an absolute path or start with `~/` (docs, checked 2026-12-22); the local scope keeps that personal path out of Git.
+- **What keeps it out of Git.** Since the switch no longer waits for a yes, the global Git ignore (`~/.config/git/ignore`: `**/.memory/`, `**/.claude/settings.local.json`) is what keeps private memories out of any repository Claude Code is opened in. On a new machine, set it up with the global instructions (README).
+- **The rest of the switching session.** The memory path is written into the system prompt at launch. The docs of 2026-12-22 say most settings now reload in a running session and do not say whether this one does; the sentence holds either way, since it has the model use `.memory/` from then on.
+- **What is moved.** After the switch Claude Code loads only `.memory/`, so anything left behind is never read again; that is what the user decides. A yes takes the whole contents, the index included (the old directory holds only `MEMORY.md` and memory files), and merges what both sides hold: always `MEMORY.md` once Codex or Hermes has written memories, sometimes a memory with the same name.
+- **No refusal to record.** Once switched, the condition no longer holds, so the question does not come back.
 
 **When to re-check.** When Claude Code's storage configuration changes (e.g. `autoMemoryDirectory` is renamed or its scopes change), or when the user asks for a change.
 
