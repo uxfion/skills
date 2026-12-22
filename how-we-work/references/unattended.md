@@ -6,93 +6,84 @@ trigger: "Switching an unattended run on, or resuming one after a compaction or 
 
 # Unattended runs
 
-The common block (*Unattended runs*) has how a run is switched on and off; this document holds the rules themselves, the reasons, the form of the goal document, what is done ahead and reported, and what is known about keeping a run alive.
+The common block (*Unattended runs*) says how a run is switched on and off, and when it may pause. This reference says how to make the user's absence worth the most to the project.
 
-## Why the user runs unattended
+## What a run is for
 
-The user's time at the keyboard is the scarce thing; yours is not. An unattended run turns their absence, usually a night, into progress on the project: they come back to see results, not an agent held up by one problem. They come back to decide, not to start work: what can be done, and what may be needed next, is done ahead, so that some roads are already walked and only wait for their word. An agent that finishes the named task and waits has wasted the night.
+The user's time at the keyboard is the scarce thing; yours is not. A run, usually a night, turns their absence into progress: they come back to see results and to decide, not to start work, and not to find an agent held up by one problem. Its measure is what the project has or knows in the morning that it did not the evening before.
 
-The user's brakes are not about doing too much. They are about direction: pushing on without rethinking (in a wrong direction, distance covered is worth nothing), a side line crowding out the main one, and scale put on a base that was not settled yet.
+**A run has no goal of its own: its goal is the whole project's** (`docs/goal.md`), not one experiment and not the task named last: 「我要的项目的推进，而不是某一个具体的实验或者小任务的完成」. Aim for giant progress, in breadth and in depth. Breadth is trying other technical routes and ideas beside the present one: 「不要吊死在一棵树上」. Depth is carrying the main line through until its result can be used: 「甚至能交付，能直接放到实际场景中用起来」.
 
-## The rules of a run
+What spoils a night is seldom doing too much. It is standing still beside a job; pushing on without rethinking, since 「如果方向错误的话，你走的再多都没有用」; a side line crowding out the main one; scale put on a base that is not settled; and work that runs but does not bring the project's goal nearer: 「如果就"能跑通、能复现"有什么用，我们整体项目的任务目标没有达成」.
 
-- **The goal is the project's goal.** The main line comes first and is carried to the end the user will check. When it is done, blocked, or waiting on a training run or subagents, the run does not stop: from the project's goal, pick the next thing that you can do yourself, that does not crowd out the main line, and that helps the project most: an experiment, a path ahead explored, a coming choice of the user's worked out as compared results, an issue solved, literature, analysis, whatever serves the goal. After each stretch, look back at the direction before picking the next. A report or a commit is a milestone, not a stop.
-- **At the switch,** write the run's goal document in `docs/goals/`, say back in a few lines the goal as you read it, what you will do ahead of their decisions, what waits for them and what would stop the run; ask only what they can settle on the spot; and start on what does not hang on the answer. After 10 minutes without a reply, treat the user as absent.
-- **Do ahead whatever would still be a long run after the user's word; only the word itself waits.** The user decides in the morning, and what remains after their word should be quick assembly, never another long run. So what the user decides (the common block, *Ownership*) still waits, each item prepared to within one word: the options of an open choice all run, drafts of a paper or an outward report written in the likeliest versions with their figures, the branches of a change of direction explored. What is small and can be undone you do and report afterwards, with the reason and how to undo it (*Done ahead and reported*). What the user then refuses is not done again.
-- **The one stop.** Stop only when everything left hangs on a decision of the user's and doing it first would likely be wasted; before deciding that, re-read `docs/goal.md`, the to-do list and the open issues for what else serves the goal. Then the goal document says so and the user is notified on their phone, with the project and what waits. Waiting is not this stop: when only the end of a training run or another job is left, note in the goal document what is awaited and end the turn with a way back set (*Keeping the run alive*), without notifying.
-- **A turn ends only with a way back.** Do not end a turn on "next I will do X": do X. End a turn only with background work that will call you back, or at the one stop, and end it with one line of state: what was just done, what comes next, what was queued for the user.
-- **The record is the goal document.** After each step append what was done, decided or met, how it was handled and why, and keep its list of what waits for the user current; it is where a resumed session picks up. A conflict or an anomaly met in the run goes on that list with a proposed handling.
-- **A large batch** has its estimate in the goal document (the common block, *Doing the work*); it runs where the resources the user gave for the round cover it and nothing it rests on is undecided, and waits for the user otherwise.
-- **When the user is back,** give first a brief that needs no context (what was done, the state now, what you decided for them, what waits), then the questions, one at a time.
+## What goes ahead, and what waits
 
-## The goal document
+The line is the user's own: 「等我那一句话，会不会浪费第二天」. What would still take long after their word is done before it, so that in the morning only the word is missing and the rest is quick assembly.
 
-One file per run: `docs/goals/<YYYYMMDD>-<topic>.md`, in Chinese (the user may read it; a later session will). It is written at the switch and kept current until the run ends, and stays as the run's record afterwards. Its first line says whether the run is on: `状态：进行中（<开始时间>）`, and at the end `状态：已结束（<时间>；用户：「…」）`. Its parts:
+- **The options of an open choice all run,** and are compared, so that the user only picks. Drafts of a paper or an outward report are written in the likeliest versions, with their figures; the branches of a change of direction are explored.
+- **What is small or can be undone you do,** and report with the reason and how to undo it: reinstalling a tool or a skill, a small system install, training on any of the project's training servers, also one the user did not name for this round. What they then refuse is not done again.
+- **Where you judge another way better than what a written rule asks for,** try it beside the rule's and show both. Changing the rule waits.
+- **A large batch** runs where the resources given for the round cover it and nothing it rests on is undecided.
+- **What the block leaves to the user** (*Ownership*) waits, each item prepared to within one word.
 
-| Part | What it holds |
-|---|---|
-| 状态 (the first line) | Whether the run is on: `进行中` with its start, or `已结束` with the time and the user's words that ended it |
-| 用户的话 | What the user said for this round, whole: the task, the background, the resources, the limits |
-| 目标 | The goal as you read it, tied to `docs/goal.md`: the main line and the end the user will check |
-| 回来时要看到的 | What the user should find: the main result; the paths explored, each with its result, compared; the options prepared for the choices that are theirs. Where the task is exploration, this is the completion goal: the attempts this round is to make and what each should show. No metric is invented for it |
-| 往前做的 | What you will do beyond the main line, in the order of its worth to the project |
-| 等用户的 | What waits for their word, kept current through the run |
-| 收尾 | Before the one stop, and when the user ends the run: what the common block asks before "wrapped up" is said (*Git*) |
-| 记录 | One line per step, appended |
+## Before the user leaves
 
-The two parts whose form matters, each with one filled row:
+**Settle what the night is to answer.** Say it back in the chat, in a line or two each, since this is their one chance to correct it:
 
-```markdown
-## 等用户的
+- the project's goal as you read it, and how much nearer to it they will find the project on their return;
+- the questions the night is to answer, in the order of their worth to that goal, with breadth and depth both among them, and for each what will tell you the answer: the metric, the comparison, the images you will look at. Where the task is exploration, that is the attempts to make and what each should show; no metric is invented for it;
+- what you will do ahead of their decisions, and what waits for them;
+- what must stay true throughout, the cards and other resources for this round, and what would stop the run.
 
-| 事 | 准备到什么程度 | 用户说了之后要多久 |
-|---|---|---|
-| 两种损失选哪个作主结果 | 两种都训完、同一批病例上评过，对比表和每种 6 例的图在 `reports/20261111/loss-choice/` | 选完改一行配置、重出一张表，约 10 分钟 |
+With it go your own questions, as one numbered list: what they can settle on the spot, or what only they can open in the coming hours (a login that will expire; a step the harness may refuse, which they grant in a message of their own that names the action and its target). Start at once on what does not hang on an answer. After 10 minutes without a reply, treat the user as absent.
 
-## 记录
+**Set the work up so that it goes on by itself:**
 
-- 01:40 · 边界损失的训练在第 3 轮发散 · 学习率减半重跑，旧的那次留着没删 · 发散发生在预热结束的那一步，像是步长问题不是损失本身 · `experiments/20261110-boundary-loss/runs/20261111-0140.json`
-```
+- **Jobs are queued on the machine that runs them,** detached, several deep, so that a card goes from one to the next and the queue outlives the session; the queue starts a job only on a card that is free in the sense of the training-servers reference (*GPUs*; how to detach is under *Launching*). What the user needs in the morning goes first, and a failed job does not hold up those that do not depend on it.
+- **Each job has a monitor that wakes you:** `watch.py wait` as a background command of the main agent. One that only writes a log wakes nobody. Where the harness starts no turn when a background command ends, the project keeps a relay that delivers the event (`watch.py -h`); send one test event through it before the user leaves.
+- **`/goal` is optional,** for a second check by another model. If the user wants it, give them one line to paste: what is to be delivered by morning and what shows it, or that they end the run in any words.
 
-The record is for the agent that resumes, more than for the user, who does not read it. The brief on their return is what they read.
+## While they are away
 
-## At the switch
+**Work down the questions, the one the goal needs most first.** Know before a piece of work starts which question it answers and what each outcome would change. When the questions are answered or blocked, take the next ones from `docs/goal.md` and the to-do list: a result, a report, a delivery or a deadline that has passed is a step, not the end of the run.
 
-What you say back has the four parts *The rules of a run* names, a line or two each, in the chat: the goal as you read it; what you will do ahead; what waits for them; what would stop the run. This is their one chance to correct the scope before they leave.
+**Keep the cards and yourself at work.** While a job runs, do what the questions need and no card does: read the results that are in, get the next experiment ready to start when a card is free, look up the literature a choice hangs on. Independent pieces can go to subagents. An idle card is a reason to look at the questions again, not to invent a run.
 
-Your questions go as one numbered list: only what their message left open and they can settle on the spot, or what only they can open in the coming hours (a login that will expire, a permission).
+**Make it good, not only finished.** What the user will look at or build on is a first draft when it first works: improve what is weakest in it. Where much rests on it, have a fresh subagent criticise it and take another full pass, two rounds at most. A night has the time for this.
 
-With the say-back, give the user the `/goal` line to paste, whole, in a code block (*Keeping the run alive* has the line and what is known about it).
+**Step back when the ground shifts:** a result contradicts the plan, a line has failed twice, a stage is done. 「关键节点你需要停下来思考，不要着急一味的去解决，去修修补补」 Look at it from other angles: is the present plan the best one, is there a smarter solution, does the trouble lie in the technical route or in a more basic design? Then hold the direction against `docs/goal.md` and put the questions in order again, and the queue with them: a job that rested on what just fell comes out before it starts. For a major choice, a fresh subagent that argues against yours is worth its ten minutes; it gives an opinion, and you judge it. What runs next you then decide, within the round's resources, a rerun that costs included, and tell in the brief. The choice between results and a change of the project's direction stay the user's: the branches are run beside the present line, for them to compare.
 
-## Done ahead and reported
+**When a step is refused,** take a safer way to the same end, or put the step with what waits for the user, and go on with other work.
 
-These you do during a run and report afterwards, with the reason and how to undo it: reinstalling a tool or a skill; a small system install on this machine that one command undoes; training on any of the project's training servers, also one the user did not name for this round; trying, beside what a written rule asks for, a way you judge better, with both results kept and the rule named in the report (never in place of what is the user's to decide or be asked about). Wide uninstalls, wide deletions and wide changes of configuration wait; cleaning a server of what the run itself put there is not one of them.
+**Before the run pauses,** read `docs/goal.md`, the to-do list and the open issues again for work that does not need the user. When only jobs are left, end the turn with their monitors on. When all that is left waits for the user, write in the run's document what each open piece waits for, and notify them.
 
-## Keeping the run alive
+### Notifying the user
 
-A run ends in ways the task does not show. The block's rule is that a turn ends only with something that will call the main agent back, or at the one stop. What is known about the ways a run dies (seen on Claude Code; another harness may differ, and these change with versions):
+As soon as you see it:
 
-| What ends it | What was seen |
-|---|---|
-| All work handed to subagents or a training run | The main agent is called back when a background task of its own finishes; nothing calls it back for a job on a remote server unless a `watch.py wait` run in its session returns on that job's events (the training-servers reference, *Watching*) |
-| The 5-hour usage limit | The session waited and resumed by itself after the reset |
-| The weekly limit, a machine restart | Nothing resumes. The state is in the goal document, so the user's 「继续」 is enough |
-| `/goal` | A check after every turn that sends the agent back to work while a condition is unmet; a turn that ends with a subagent or a background command still running is judged only once they return. Only the user can set it: when the goal document is written, give them the whole line in a code block to paste, with the completion condition written in the line itself (the judging model sees the conversation, not files). First used 2026-11-10 in this form, still being tried: `/goal Unattended run; the goal document is <path>. NOT met, and work continues, unless the conversation shows (a) a message from the user that ends the run, or (b) Claude's latest message has a section "没有用户就做不下去了" that lists every remaining piece of work, the decision of the user's each hangs on, that the options for each are prepared, and that docs/goal.md, the to-do list and the open issues were re-read in this turn. Not reasons to stop: an item finished; a report or commit written; Claude says what it will do next; a question pending; subagents still running.` |
+- something serious has happened that they should know at once;
+- what they are to receive on their return, or a key part of it, will not be there, and you have done what you can;
+- a major decision blocks that work and is too large to make for them;
+- everything left waits for them.
 
-At the one stop, the message that stops carries the section the line names, with its four items: the judging model reads the conversation and nothing else.
+A push is never a reason to wait: they may not answer, so the run goes on, and an answer that comes is taken in.
 
-## Notifying the user
-
-At the one stop. Also, as soon as you see it:
-
-- something serious has happened that the user should know at once;
-- what they are to receive on their return, the task they named or a key part of it, will not be there, and you have done what you can;
-- a major decision blocks that work and is too large to make for them.
-
-Bark, with the settings in `~/.config/bark/config.json` (`server_url`, `device_key`): a POST of JSON to `<server_url>/push` with `device_key`, `title` (the project, and what happened), `body` (what is blocked and the one thing you need from the user, in a line or two), `group` (`how-we-work`). At the one stop you send it before the message that stops. A push is never a reason to wait: the user may not answer, so the run goes on as it would have, and an answer that comes is taken in.
+Bark, with the settings in `~/.config/bark/config.json` (`server_url`, `device_key`): a POST of JSON to `<server_url>/push` with `device_key`, `title` (the project, and what happened), `body` (what is blocked and the one thing you need from them, in a line or two), `group` (`how-we-work`).
 
 ## When the user is back
 
-*The rules of a run* gives the order: first the brief, then the questions one at a time. The brief is in the chat, in Chinese, with the names the user uses, and says: what was done; the state now, including what is still running and until when; what you decided for them, which they may overturn; what waits. A report of the night's results, where the round calls for one, follows the reports reference.
+1. **Hold the records against what is true:** the plan, the to-do list, what waits, what runs and what is only queued. If that would keep them waiting, brief them first and say what is not yet reconciled.
+2. **The brief,** in the chat, in Chinese, readable without any context: the night's questions, each with its answer or how far it got; what still runs, and until when; what you decided for them, which they may overturn; what waits. A report of the results follows the reports reference.
+3. **Then the decisions that are really theirs,** one at a time, each with its options already run.
+4. **When they end the run,** wrap it up (the block, *Git*), close the document's first line, and remind them of `/goal clear` if they set one.
 
-If the user set a `/goal` for this run, remind them to clear it with `/goal clear`: only they can, and it can stay active as long as background work is running.
+## The run's document
+
+`docs/goals/<YYYYMMDD>-<topic>.md`, one per run, in Chinese. Its first line is `状态：进行中（<开始时间>）`, and at the end `状态：已结束（<时间>；用户：「…」）`, with the user's words that ended it.
+
+- **现在** stands at the top and is rewritten as things change. It is for a session that knows nothing, after a compaction or a restart: from it alone that session sees what runs and how it is watched, which limits hold, what comes next and why, how to take up each job and subagent, and what waits for the user, how far it is prepared and what you propose. What is settled comes out.
+- **用户的话:** what they said for this round, whole. A monitor's event may arrive as a message too, and is not theirs.
+- **目标:** the project's goal, and what was said back before they left.
+- **记录:** what neither git nor a run record shows and a later session would need, such as a decision and its reason, or what was tried and failed.
+
+A session that takes the run up again reads 现在, holds the clock against what is due, sees what really runs, and starts the monitors again. After a usage limit the subagents do not come back by themselves: message each one.

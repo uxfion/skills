@@ -781,7 +781,7 @@ The block quotes the user only where the words are content of a rule (example me
 
 ## unattended
 
-### Why the user runs unattended
+### What a run is for
 
 - **The user's time at the keyboard is the scarce thing**
   - 「在我不在线的这一段时间里，你要尽可能向前推进，因为等我回来后，我希望看到结果。而不是被某个问题卡住。」
@@ -790,7 +790,7 @@ The block quotes the user only where the words are content of a rule (example me
 - **The user's brakes are not about doing too much**
   - Of pushing on without rethinking: 「如果方向错误的话，你走的再多都没有用」
 
-### The goal document
+### The run's document
 
 - **Gone since 2026-12-22: the row 照哪些约定做** (the block's *When to read what* has it read again after a compaction; D20261222-4)
   - The user has had to remind agents of a skill at the start of a run: 「我是怕你忘记」
@@ -800,7 +800,18 @@ The block quotes the user only where the words are content of a rule (example me
 - **The record is for the agent that resumes**
   - 「你合理规划记录好，我不会看，是 agent 看」
 
-### At the switch
+### The rewrite of 2026-12-22 (D20261222-17)
+
+- **What a run is measured by:** 「注意，你的目标不是缩短无人值守文档，而是让它运行得更高效、更有用，更能推进项目」
+- **What waits** (2026-11-10, `docs/issues/archive/20261110-how-we-work-fixed.md`): 「等我那一句话，会不会浪费第二天」
+- **The run's goal is the project's goal** (lost in the first draft of the rewrite, found by walking a real night through it): 「我要的项目的推进，而不是某一个具体的实验或者小任务的完成」; 「所有的实验一切的探索，不管是广度还是深度，都要做啊」; 2026-12-22, confirming it: 「对，是整个项目的目标，而不是某一个实验或者无人值守的目标，是要整个项目的goal」
+- **Giant progress, breadth and depth** (2026-12-22: 「你说的广度和深度都要做，giant progress 这些是否都有放在“无人值守”里面？因为我应该经常提到这些点」). Said in the projects: 「既要保证广度，也要保证深度」 (11-25); 「如果一个技术方案不行的话，该换就得换，不要吊死在一棵树上。既要有深度，也要有广度」 (12-10); 「我明天早上需要看到giant progress」 (11-26); 「自己去推进，我需要giant progress」, 「我的目标是要整个项目向前推进，甚至能交付，能直接放到实际场景中用起来」 (12-16)
+- **From runs in the projects:** 「你有推进吗？怎么这么快就结束了？」; 「这不应该你自己就能确定直接能跑的吗？空下来就跑呀，为什么还要等我确认？」; 「不能什么不重要的实验都往前排」; 「如果就"能跑通、能复现"有什么用，我们整体项目的任务目标没有达成」; 「关键节点你需要停下来思考，不要着急一味的去解决，去修修补补，从不同角度看待问题，当前方案是否是最优的？有没有更好更聪明的解法。是否存在技术路线或者更根本的设计上的问题。」; 「我不是很想看那么多决定」
+- **No timed wake-up for now:** 「定时唤醒，我觉得还是保留一点吧，先不要用」
+- **`/goal` and `/loop`:** 「go 和 loop 现在也慢慢地融合进模型或者 harness 都内置了，不需要显式去设置」
+- **The block's sentence** went through four versions: 「你现在描述的是一个很笼统的概念…这东西应该有一个名词去讲它，而不是描述什么什么」; 「你看一下到底是什么问题，从全局的角度看」; 「你看一下这句话是不是在绕？」; 「可以，换上这句」
+
+### Before the user leaves
 
 - **What you say back has the four parts**
   - Incident: the one time the say-back was done well, the user widened the scope within two minutes.

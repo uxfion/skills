@@ -14,7 +14,7 @@ What stays out, and where it lives instead:
 
 - A lesson about one project's data, method or tools stays in that project (its convention file or its memory), however costly it was. It is proposed for the common rules when it turns out to rest on something that holds beyond that project.
 - A practice of one project stays in that project's convention file.
-- What a tool was once seen to do in one project's work goes to the memory of the project that saw it. What the harness, or a tool that this kind of work uses in every project, was seen to do may stand in a reference as a hint the agent judges (the unattended reference's table, the reports reference's hint on the style block).
+- What a tool was once seen to do in one project's work goes to the memory of the project that saw it. What the harness, or a tool that this kind of work uses in every project, was seen to do may stand in a reference as a hint the agent judges (the unattended reference on monitors, the reports reference's hint on the style block).
 - A decision the user made to settle one case is recorded where decisions are (`docs/decisions/`) and goes no further. An answer to a question you asked is not by itself a rule.
 
 Length is no measure, in either direction: what counts is that the principle and the rule are said clearly. What the current model already does unprompted is proposed for deletion at a tidy. The block is in context every turn: when a change touches one of its sentences, ask of that sentence whether every turn needs it, and propose moving to the reference of its moment one that does not.

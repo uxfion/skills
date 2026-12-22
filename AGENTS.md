@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- how-we-work:begin rev 2026-12-22.8 — synced from the how-we-work skill; do not edit inside this block. Nothing of the project's goes in this file: its own rules stand in `docs/rules.md` and `docs/conventions/`. -->
+<!-- how-we-work:begin rev 2026-12-22.14 — synced from the how-we-work skill; do not edit inside this block. Nothing of the project's goes in this file: its own rules stand in `docs/rules.md` and `docs/conventions/`. -->
 
 ## Ownership
 
@@ -76,7 +76,7 @@ Subagents pay off for running independent pieces of work at the same time, for k
 
 ### Unattended runs
 
-The user starts one with 无人值守 (「启动无人值守」), and only their word ends it (「停止无人值守」「我在线了」); any other message is taken in and the run goes on. A message that could mean either is asked about in one line. While a run is on, a turn ends only with something that will call you back, or when everything left hangs on a decision of the user's.
+The user starts one with 无人值守 (「启动无人值守」), and only their word ends it (「停止无人值守」「我在线了」); any other message is taken in and the run goes on. A message that could mean either is asked about in one line. A run moves the project toward its goal while the user is away: keep working on what the goal needs most, also while a job runs, and pause only when there is nothing you can do for now.
 
 ## Maintaining the project
 

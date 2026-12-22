@@ -4,6 +4,8 @@ How the skills, rules and documents of this repository are designed, written and
 
 ## 1. The measure
 
+**What the measure is for:** the whole system works more efficiently and really moves the project forward. Each change is judged by one thing: does it let the agent work better, faster or more reliably? Ask first what is missing, then what is in the way. What helps goes in, what gets in the way comes out; neither shorter nor longer is a goal.
+
 **First, the texts that say what today's models need from a harness, and what they no longer need:**
 
 - *Best practices for Claude Code*: write down only what the agent can't see for itself, give it a check to run, and enforce outside the file the rules that can't have exceptions.
@@ -19,10 +21,10 @@ How the skills, rules and documents of this repository are designed, written and
 | An instruction file (AGENTS.md, CLAUDE.md, the common block) | *How Claude remembers your project*; *Steering Claude Code*; *The new rules of context engineering* |
 | A skill or a reference | *Extend Claude with skills*; *Skill authoring best practices*; *How we use skills* |
 | A brief, or how work is split among agents | *Create custom subagents*; *When to fold subagents into your main agent loop* |
-| A long or unattended run | *Keep Claude working toward a goal*; *Harness design for long-running application development*; *How we built Claude Code auto mode* |
+| A long or unattended run | *Keep Claude working toward a goal*; *Prompting best practices*, its section on long-horizon work and state; *Choose a permission mode*, its section on when auto mode falls back; *Using a "chaos loop" to harden the Claude Docs launch* |
 | How something is put to the user, or drawn out of them | *A field guide to Claude Fable: finding your unknowns* |
 
-Claude Code's docs are at `code.claude.com/docs`, the platform's at `platform.claude.com/docs`; the posts and articles at `claude.dev/blog`, `claude.com/resources/articles` and `www.anthropic.com/engineering`. `docs/rules.md` says where this machine keeps its copy.
+Claude Code's docs are at `code.claude.com/docs`, the platform's at `platform.claude.com/docs`; the posts and articles at `claude.dev/blog`, `claude.com/resources/articles` and `www.anthropic.com/engineering`. `docs/rules.md` says where this machine keeps its copy. Models change fast, so the newest text holds over an older one, and a docs page, which is kept current, over a post.
 
 **Then four standards,** which everything written here is held to, in one full pass when the work is done:
 
