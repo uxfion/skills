@@ -6,18 +6,28 @@ How the skills and instructions in this repo are designed, built, run and decide
 
 ## The measure
 
-A skill, a rule or a document here is held to four standards:
+A skill, a rule or a document here is held to four standards (the table below), and first to the official texts that say what today's models need from a harness and what they no longer need, one page of Claude Code's docs and four of Anthropic's posts:
+
+- ***Best practices for Claude Code*:** write down only what the agent can't see for itself, give it a check to run, and enforce outside the file the rules that can't have exceptions.
+- ***Rethinking Claude Code best practices*:** what to take out of an instruction file, and what the model, the harness and the environment each take over from the user.
+- ***Unhobbling agent harnesses*:** structure that helped an earlier model holds a newer one back; give the goal, the reasons and the completion criteria, and leave the way open.
+- ***A practical guide to shipping with Claude Code*:** what the agent settles itself, what goes up to a person, and when a repeated correction becomes a rule.
+- ***Getting the most out of Opus 5.6*:** hand over the full problem with a way to check it, and say how much checking is enough.
+
+**Read them whole before changing anything.** Before a skill, a rule or a document is designed or optimized, read through, from start to end: these five; the official page on the document's kind (*Skills* and the skill-authoring guide for a skill, *Memory* for an instruction file, *Subagents* for a brief); and the document itself. A search for a word finds a sentence and misses its conditions. What was read whole in this session and is still in context counts; after a compaction it is read again. A newer post that goes to the core of how a model or a harness works joins the list.
+
+The four standards:
 
 | Standard | What it settles | Where it is |
 |---|---|---|
 | These principles | how work is split, designed, checked and decided with the user; the user's decisions | this file |
-| Anthropic's official docs and best practices | what works with the current models, and the words for it | Claude Code's docs (`code.claude.com/docs`; above all *Best practices*, *Skills*, *Memory*, *Subagents*); the platform's best practices for prompting and for skill authoring, and its guide to the model in use (`platform.claude.com/docs`); Anthropic's posts (`claude.dev/blog`) |
+| Anthropic's official docs and best practices | what works with the current models, and the words for it | Claude Code's docs (`code.claude.com/docs`; also *Skills*, *Memory*, *Subagents*); the platform's best practices for prompting and for skill authoring, and its guide to the model in use (`platform.claude.com/docs`); Anthropic's posts (`claude.dev/blog`); the five above first |
 | The writing-for-agents skill *(mattpocock)* | how a text is built: structure, pointers, completion criteria, leading words | the skill |
 | Anthropic's prompt audit | what comes out: text written for older models, what the agent already knows, instructions that contradict each other | `shared/prompt-audit.md` of the `claude-api` skill, bundled with Claude Code |
 
 - **Where the official docs cover a point, use their words.** They are worked over and tested; a wording of our own may work worse. Take the whole passage, when to do it and when not to, and leave advice that depends on the case depending on it. See whom it is written for: a prompt line for applications that call the API is not needed in Claude Code.
 - **Where the standards differ, the official docs hold,** over the rest of these principles and the other two. Only a decision of the user's stands above them; where one differs from the docs, say so, so that the user can decide again. A page that mentions a behaviour is no reason for a rule; having seen the behaviour here is.
-- **When.** Before designing or changing a skill or a rule, read the official page that covers it. When the work is done, everything it wrote gets one full pass against the four. After a change of model, run the prompt audit and read what the docs now say differently.
+- **One full pass when the work is done,** over everything it wrote, against the four standards. After a change of model, run the prompt audit and read what the docs now say differently.
 
 ## 1. Who does what
 
