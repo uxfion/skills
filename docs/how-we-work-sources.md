@@ -47,7 +47,7 @@ The block quotes the user only where the words are content of a rule (example me
 - **Check in proportion** (D20261222-4)
   - The first three sentences and the second round are from Anthropic's Opus 5.6 guide (`claude.dev/blog/getting-the-most-out-of-opus-5-6`), the evidence with the result from Claude Code's best practices. The user's leaning is under the next entry.
 
-- **Take the simplest approach that meets the task, by the lightest means that settles it** (in *Efficient and elegant*; D20261130-12; until 2026-12-22 "The work is held to the same standard as what it builds", as still in `docs/design-principles.md` §3)
+- **Take the simplest approach that meets the task, by the lightest means that settles it** (in *Efficient and elegant*; D20261130-12; until 2026-12-22 "The work is held to the same standard as what it builds", as still in `docs/design-principles.md` §4)
   - 2026-11-30: 「尽量只做必要的检查吧。有一些明显不是必要的，或者直接看 HTML 就能解决的，就没必要全部做。我是担心有些 Agent 会曲解，导致所有的都要渲染一遍，这样的话就很浪费，也没有必要」; 「如果有一些用轻量工具（像 jq、rg 或者 Python 解析器之类的）就能解决的问题，就没必要上重的工具去渲染，能用简单的方法解决的，那肯定用简单的方法解决这应该是一个思路，都是通用的。」
 
 - **A long job is waited on by a script** (in *Scripts for the certain*; until 2026-12-22 "Waiting on a long job is one such step"; D20261208-2)

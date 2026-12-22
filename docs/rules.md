@@ -27,8 +27,8 @@ Nothing of the project's stands in `AGENTS.md`. A fact stands in the project's d
 ## Writing a skill
 
 - In a `SKILL.md`, use paths relative to the skill directory — never agent-specific ones (e.g. `.claude/skills/`).
-- Every script a skill's docs or its entry run, the entry itself included, opens with `#!/usr/bin/env -S uv run --quiet --script`, then its PEP 723 block, `dependencies = []` when there are none: the block is what keeps uv out of the caller's project, so `--no-project` adds nothing, and `--quiet` keeps uv's install lines off stderr. Each is executable in git: the docs reach the entry through PATH (`docs/design-principles.md` §3, *The Unix/Linux philosophy*), and the other scripts sit on that same PATH. Since this checkout has `core.fileMode` off, `git update-index --chmod=+x` sets the bit.
-- After changing a skill's commands — options, operands, output, help — or the letter table in `docs/design-principles.md` §3, run the conventions check from the repo root, `uv run tests/check_conventions.py`: it holds every skill not on its `NOT_YET` list to that section, *The Unix/Linux philosophy*; take a skill off the list once it is brought over.
+- Every script a skill's docs or its entry run, the entry itself included, opens with `#!/usr/bin/env -S uv run --quiet --script`, then its PEP 723 block, `dependencies = []` when there are none: the block is what keeps uv out of the caller's project, so `--no-project` adds nothing, and `--quiet` keeps uv's install lines off stderr. Each is executable in git: the docs reach the entry through PATH (`docs/design-principles-commands.md`), and the other scripts sit on that same PATH. Since this checkout has `core.fileMode` off, `git update-index --chmod=+x` sets the bit.
+- After changing a skill's commands — options, operands, output, help — or the letter table in `docs/design-principles-commands.md`, run the conventions check from the repo root, `uv run tests/check_conventions.py`: it holds every skill not on its `NOT_YET` list to that file; take a skill off the list once it is brought over.
 - When adding or removing a skill, update the list in README.md.
 
 ## The repository is public

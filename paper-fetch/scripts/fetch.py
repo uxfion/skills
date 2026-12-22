@@ -489,7 +489,7 @@ def own_marks(res, *hrefs):
     """What marks a link as the paper's own: its DOI, arXiv id and PMCID, and the last path segment of each page that
     offered the link (ScienceDirect's PII, IEEE's document number, PMC's PMCID) when that segment is an identifier:
     MARK_MIN characters or more with a digit, a page extension dropped. Lower-cased. A site whose own link carries
-    none of these marks is its paper agent's: no site's URL pattern is ever added here (docs/design-principles.md §1)."""
+    none of these marks is its paper agent's: no site's URL pattern is ever added here (docs/design-principles.md §5)."""
     sub, ids = res.subject, res.ids
     marks = {v.strip().lower() for v in (sub.doi, sub.arxiv, ids.get("doi"), ids.get("arxiv"), ids.get("pmcid"))
              if isinstance(v, str) and v.strip()}

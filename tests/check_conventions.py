@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = []
 # ///
-"""The conventions check: each skill's commands against docs/design-principles.md §3, The Unix/Linux philosophy.
+"""The conventions check: each skill's commands against docs/design-principles-commands.md, the Unix/Linux philosophy.
 
   uv run tests/check_conventions.py          # run while developing; it is not installed with any skill
 
@@ -77,10 +77,10 @@ def fixture(skill):
 
 
 def letters():
-    """{letter: its long form or None}, from the table in the principles."""
-    text = (ROOT / "docs" / "design-principles.md").read_text(encoding="utf-8")
+    """{letter: its long form or None}, from the table in the command conventions."""
+    text = (ROOT / "docs" / "design-principles-commands.md").read_text(encoding="utf-8")
     rows = re.findall(r"^\s*\| `-(\w)` \|\s*(?:`(--[\w-]+)`)?\s*\|", text, re.M)
-    assert rows, "no letter table found in docs/design-principles.md"
+    assert rows, "no letter table found in docs/design-principles-commands.md"
     return {letter: long or None for letter, long in rows}
 
 

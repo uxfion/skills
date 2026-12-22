@@ -1,14 +1,24 @@
 # Design principles: the user's words
 
-The user's words behind [design-principles.md](design-principles.md), verbatim and dated, by section, each with its scene in a few words. Read this file to check where a principle came from or to settle a doubt about it; the principles to follow are in design-principles.md.
+The user's words behind [design-principles.md](design-principles.md), verbatim and dated, by section, each with its scene in a few words. Read this file to check where a principle came from or to settle a doubt about it; the principles to follow are in design-principles.md. The document was written anew on 2026-12-22 (D20261222-12); an entry or a decision from before names its old sections: §1 Who does what is now §5, §2 Designing is §4, §7 and §8, §3 What a good design looks like is §4 and `design-principles-commands.md`, §4 Writing is §6, §5 Deciding with the user is §3, §6 Briefing subagents is §5.
 
-## The measure
+## The whole document
+
+- Written anew, 2026-12-22 (D20261222-12). It had been patched with what the texts below brought, sentence by sentence; the user: 「也不是说改原句，一定要坚守原来的你。该重构的重构，该重新写的重写，不要被以前的历史包袱给约束住了」; of the first new outline: 「结构你可能要多琢磨几遍」; then: 「另外，也不用特意地在乎长度或者字数，因为本身只不过有一些旧的东西、一些过时的东西，你确实该删掉。或者用新的思维、新的方式去替代」. The order became the order of the work, *What agents are like* the root, *Learning from use* a section of its own.
+- What came from which text (all in `/root/dl/claude-guides`): agents add rules and stretch them: *Multi-agent governance*. Helping the user find what they have not said, a plan that opens with the decisions: *A field guide to Claude Fable*. What lifts the model against what records a preference, with and without the skill: *Improving skill-creator*. Both sides of a rule, a test agent that cannot see the answer: *Demystifying evals for AI agents*. The reviewer that has everything: the April 23 postmortem.
+- Only the essence, 2026-12-22, after a first version had taken in every point the texts offered, and the block eight of them (D20261222-13): 「对呀，我觉得我们原来那个通用块设计得挺好的。我不知道为什么，我让你补了一些、去学习了一些文档，你反而修修补补加了一堆上去。这种有必要吗？完全没必要啊。不是所有的东西都要放进去的，而且学习肯定是学习那几个精髓的。有一些没必要的就不用学，只是你看过大致了解，有一个概念就行了。」 Small techniques left both again; they are in the reading notes, `/root/dl/claude-guides/notes/2026-12-22/`.
+- Held against the old text once more, 2026-12-22 (D20261222-14): 「你不要过度地加一些东西，还是要按照我们设计原则来的。然后再加上官方的最佳实践、官方文档，还有那几篇博客」; 「整体看一下有没有一些问题或者疏忽，或者原本是我们旧的设计原则有的东西，但在你新版中没有表达，但又比较重要的内容」. What the rewrite had lost came back in the old words; four groups of points from other articles went out.
+- From mattpocock/skills: state in files (software-factory), one writer per piece (to-tickets, writing-shape) and done-whens that can fail (to-tickets), the brief as a contract (triage), a report as a hypothesis (code-review), saying what is still needed (wizard, diagnosing-bugs), one level of subagents (research, code-review), constraining what must hold (triage, tdd), automating what can be checked reliably (retro), facts looked up and decisions asked (grilling), independent expected values (tdd), the deletion test and the seam (codebase-design), cutting where it pays (writing-for-agents). From anthropics/skills, `claude-api`: writing down only what the agent cannot find for itself.
+- Left out in the rewrite as too rare for a principle: a measuring tool in another language for one study may live in the git-ignored folder of its issue, outside the skill and its tests.
+
+## §1 The measure, and §8 Learning from use
 
 - *Read whole before changing*, and the posts named in the table — 2026-12-22, after the common block had been held against them (D20261222-9): 「那四篇博客还有官方文档最佳实践，你记入标尺（也就是我们的设计原则）中。每去优化一个文档文件，都要按照这个标准来，都要先去通读一遍。」 The case behind it: the main agent had searched the posts for words instead of reading them, and the user had to name them one after another. Then, of where it stands: 「四原则，加上那几篇博客，重要的博客就是讲模型/harness精髓的」「这些是重要的东西，你要提前不要放在末尾」「还有最佳实践」.
 - *The measure*, four standards in one place — 2026-12-22: 「反正我们原来的标尺是三原则，你现在看一下怎么组织表达放入标尺中，一个 prompt audit、一个官方文档、最佳实践，还有什么」. The three were the design principles, writing-for-agents and the prompt audit (2026-11-30: 「按照我们三原则来 design principle + writing for agents + doctor prompt-audit」). Of the three uses below the table: 「3条用法是否也已经进入了设计原则？因为有些东西还是以官方的为准的」.
 - Anthropic's official docs and best practices as part of the measure — 2026-12-22, after the main agent had written 「过程很吵」 where the docs say "verbose output you don't need in your main context", and had quoted half of a page: 「官方那边说得很清楚的，你为什么要自己去造词语啊？官方实践或文档中有说到的，你就用官方的说法。他们那边的说法肯定是更好，而且是优化过的。」; 「你再去全面地看一下官方文档、最佳实践这些东西，然后再和我们本地的 common 块，甚至所有东西去记好。这实际上是一个设计原则啊。」; shown the plan: 「参考官方文档和最佳实践，将其记入我们的标尺（即设计原则）中」; 「因为官方表达明明是更好、更优化、更全面的，我们就直接用就好了，没必要自己去造。我们自己去编造的组织的一些表达，可能甚至比官方性能差很多」
+- The texts to read by kind of document, structure tested again after a change of model, rules that are enforced, *minimal does not mean short*, the reviewer's criteria, work divided by context, a skill's gotchas, its references and where it starts, evidence in a report — 2026-12-22 (D20261222-10): 「你去看一下官方的文档、博客和最佳实践有没有一些新的东西或者你没有读的，因为有些东西你是要读过才有这个概念的，并且要不断融合进我们的标尺或者设计原则中.设计原则也是在不断改进的过程中的」. From, in this order: *Steering Claude Code*, *How we use skills* and the pages named in the table; *Harness design for long-running application development* ("every component in a harness encodes an assumption about what the model can't do on its own"); *Best practices* ("a hook is for a rule with zero exceptions"); *Effective context engineering* ("minimal does not necessarily mean short"); *Harness design* and *Multi-agent coordination patterns* on reviewers; *When to fold subagents* ("dividing by context"); *How we use skills*; the platform's *Skill authoring best practices* ("Keep references one level deep from `SKILL.md`"); *Best practices* ("ask Claude for evidence").
 
-## §1 Who does what
+## §5 Dividing the work
 - 2026-09-21, a first draft that was one 400-line script hard-coding search, scoring and cleanup: 「中间层你完全可以通过你Agent本身的能力去做」
 - 2026-10-12, a figure-grouping prototype tuned page by page fixed 5 figures and broke 3 on unseen papers: 「有没有可能能检测出可能出现问题无法确定，然后交给 agent 辅助解决。因为我感觉你越考虑得全越像修修补补打补丁」; on recall: 「宁可多做也不要漏掉」
 - 2026-10-20, a signed-out discovery system, and I asked the user to find pages: 「这个流程不应该是你skill自己要做的吗？」, 「也不是要写死，你背后的agent应该自己去做的…用sonnet之类比较便宜的模型，去操作浏览器」, 「操作浏览器这类的操作都应该给便宜的模型」, 「claude code的话是sonnet，尽量避免使用opus模型，codex后面再补充，应该是luna模型」, 「对，应该是一个subagent一个完整的try」; Codex: 「codex用luna模型」
@@ -31,7 +41,7 @@ The user's words behind [design-principles.md](design-principles.md), verbatim a
 - Who takes small judgements, research, synthesis and design — 2026-12-22: the version of that morning kept few judgements and all reading with the main agent; the user: 「有一些东西就应该交给 sub agent 去做，让 sub agent 反馈你一个结果，不要污染你的上下文」, and of the skills' own arrangement: 「他们那边规定，把活一律派给 sub agent 也是有道理的」. The wording is Claude Code's subagents page (D20261222-4).
 
 
-## §2 Designing and changing a skill
+## §4 Designing, and §7 Checking
 - Review scope — 2026-11-09, shown the paired replacements for §2.3 and §2.5: size the review by uncertainty and impact, have the main agent weigh the findings together, and verify small fixes with understood, limited effects without a spec or the full design-review round. Writing still follows §4. The user approved: 「可以」.
 - Research scope — 2026-11-09, shown the replacement for §2.1: investigate the behaviour and callers affected by a local fix, cover the stages and external interfaces of a new or redesigned workflow, and verify a real round trip when the design depends on what a write preserves or changes. The user approved: 「可以」.
 - 2026-09-21: 「你需要从顶层全局规划设计一下再开始执行」
@@ -44,7 +54,7 @@ The user's words behind [design-principles.md](design-principles.md), verbatim a
 - A fresh subagent reviews what is built — 2026-12-22, in place of the 2026-11-10 「如果没有开，你就自己查就行了」, which this change was shown to touch: Claude Code's best practices and Anthropic's posts have big or risky work, and what people will look at, reviewed by an agent that hasn't seen how it was made, one round as a rule. The user: 「可以的，都做」 (D20261222-4).
 
 
-## §3 What a good design looks like
+## §4 Designing: what a good design looks like, and the command conventions
 - Check boundaries — 2026-11-09, shown the replacement for the last sentence of *Checks that can fail*: automate requirements that can be checked reliably and are worth maintaining, tie checks to requirements and agreed interfaces, and diagnose failures against the requirement before changing code or checks. Design judgements stay with the agent. The user approved: 「可以」.
 - Settings scope — 2026-11-09, shown the replacement for the settings principle: preserve alternatives the user needs to choose between, allow removal when the user decides a behaviour is no longer needed with existing callers considered, and treat prior implementation and tests as insufficient reason for a switch. The user approved: 「可以」. The same day, a review of that rewrite found it no longer stopped the 2026-10-31 case below (a behaviour torn out when the user only wanted it off; Codex's Chinese preview had promised that, its English did not). Shown the added sentence "When it is unclear whether the user is turning a behaviour off for now or dropping it, ask.", the user chose: 「A」.
 - General and simple — 2026-11-09, revisiting the Unix rollout and the earlier issue-by-issue v3 redesign: 「你看下应该如何更好地解决这个问题，全面评估一下」. After the assessment: 「可以，你看一下怎么修改吧，然后给我预览」. Shown the replacement paragraph, allowing local fixes where the design holds, addressing common causes where it does not, and judging the combined cost across the whole workflow rather than code size or issues closed, the user approved: 「可以」.
@@ -67,7 +77,7 @@ The user's words behind [design-principles.md](design-principles.md), verbatim a
 - 2026-11-30, after I rendered an example page in a browser to check three changed style lines, on checks and the means they are made with (*Efficient and elegant*, its last sentence): 「尽量只做必要的检查吧。有一些明显不是必要的，或者直接看 HTML 就能解决的，就没必要全部做。我是担心有些 Agent 会曲解，导致所有的都要渲染一遍，这样的话就很浪费，也没有必要」; 「如果有一些用轻量工具（像 jq、rg 或者 Python 解析器之类的）就能解决的问题，就没必要上重的工具去渲染，能用简单的方法解决的，那肯定用简单的方法解决这应该是一个思路，都是通用的。」
 - Unix/Linux, a second entry beside the skill's (*One entry, short words*) — 2026-12-08, where the general watcher for long jobs should live: offered `hww.py watch`, the user: 「为什么是hww.pywatch？不应该是一个独立的交分吗？为什么要和hww牵扯」「我不太懂你为什么要命名成 HWW，就是以 HWW 开头。这和我们 skills 本身有太大关系吗？它不是一个独立的脚本吗？」 (交分: 脚本, voice input); then 「我是让你放在 HWW 下的，但是是放在 HWW 的 script 下面，不是用 HWW.py」; shown this sentence, asked whether a skill of its own or the scripts folder: 「可以，就放 hww scripts 下面，去做吧」.
 
-## §4 Writing for agents
+## §6 Writing
 - 2026-09-24: 「面向用户、需要用户真的自己去读的内容就用中文；面向 Agent 或者 harness、让 Agent 读的，要保持英文」
 - 2026-09-26, the review loop: 「其实刚才那一套工作流其实是非常重要的，你需要总结一下，然后记下来」; 2026-10-20, four amended drafts: 「写得乱七八糟的…不要在原有的基础上改」; on showing changes: 「你一个一个问题问我然后要展现原本是什么，修改建议成什么」
 - 2026-10-30: 「扩展到所有的项目，就是进入到 global instruction，还是需要谨慎考虑的，而且需要经得我的同意」
@@ -82,7 +92,7 @@ The user's words behind [design-principles.md](design-principles.md), verbatim a
 - How a proposed change is shown — 2026-12-22, after seventeen changes with the original and the proposal of each: 「你跟我讲一下现在变动的大体思路，因为我不会细致到去看每一句话，我只是要把握大致方向。给我一份简要但包含一些重要信息的内容」; then, of the brief and the proposal to do it this way from now on: 「可以，就按这个思路改设计原则」. It replaces one change at a time (2026-10-20, above).
 - Specs in English — 2026-12-08: 「spec 可以写成英文，因为我不会去看的，我一般都是通过 mainAgent 跟你沟通」; written into *Language by reader* on 2026-12-22.
 
-## §5 Deciding with the user
+## §3 Deciding with the user
 - 2026-10-13, a redesign presented as a mechanism table with a line budget: 「这个好像不是我定的吧，没有这些具体的硬性规定，只需要你根据writing for agents来就行了… 像你讲的段机制这些，我根本就不了解。你应该讲实际的例子，比如应该怎么过之类的，或者说整体的设计思路、流程，或者是大致的结构… 需要我去判断决定了，你一条一条问我。」
 - 2026-10-20, designing an open issue: 「注意，现在只是讨论阶段，还没有到实行阶段，所以一切都是只读的。另外，有一些补充信息，比如我跟你讨论过程中的补充信息、明确的方向或者一些做法，就应该及时补充进issue中。」
 - 2026-10-29, after a two-question dialog: 「一个一个问题问我，不要用这种交互的形式。你需要直接在对话中讲清楚上下文背景还有问题，然后给出选项和推荐，为什么。另外，如果我觉得哪里不妥，我补充并和你讨论的」; on labels: 「之后别再用这种路x的表达了，很奇怪，要么就123 ABC 方案x」
@@ -93,7 +103,7 @@ The user's words behind [design-principles.md](design-principles.md), verbatim a
 - The user's words are direction, revised — 2026-11-01: 「这种简单的问题，就没必要按照问问题的流程全部讲清楚吧」. 2026-11-02, in another project's session, after the main agent carried four points of feedback into a file without judging them: 「我觉得你的步骤不应该是，我说什么你就直接改。你应该确认一下，觉得合理你再改；如果有问题的话，你应该跟我讨论。这点和你记忆中的，我之前提到的，我说的都是比较方向性的，不一定是准确的，你要有自己独立的思维能力」, then 「那 3 类不是说整体就这么分，而是每个点都可能包含这 3 类。所以你要注意区分一下，不要直接把整体给拒绝了」. 2026-11-09, after the agent took the user's feeling about another agent's work as a verdict: 「你不要过分地认为这是他说的，就是我说的话，就是对的，因为我也是一个感觉，你说去查证一下的」. Shown the rewrite (judge part by part; a part that holds and leaves nothing to decide is carried out with its reason in a line; doubt or an open choice comes with evidence and options first; a correction re-weighed, the rest kept), the condition "leaves nothing to decide" added on the advisor's review so the plan preview stays, the user chose: 「A」.
 - Facts are yours, key decisions are the user's, revised (D20261208-10). The bullet came with the grilling import as "decisions are the user's"; no sentence of the user's above gave them every decision. 2026-11-30, in this repository: 「这是你自己的项目，你要对自己的项目负责，我只是一个过客，重要的事你要自己权衡利弊，然后让我知道即可，关键决策和我探讨一下」. 2026-12-01, asked whether "big direction and key decisions with the user, the rest decided by the agent and reported" was the right reading: 「对的，是这样子。」 2026-12-05, in another project, after an implementation detail was put to them as options A/B: 「具体实现细节……是你自己去和 advisor 一起商讨出来的。重大决策，重要的决定或者方向什么的，是让我来决定的呀」. 2026-12-08, shown a version that also copied the block's three tests of a key decision: 「其实在一种意义上来说，这也和 advisor 那一条“什么是重要的”是呼应上的。你看看 advisor 那边是怎么解决的，因为我感觉好像之前我有做过类似的决策」 (on 12-07 the advisor rule's list of what counts as important was dropped for the principle alone: 「我怕你这三点会限制得太死」); shown the version without the tests: 「A」.
 
-## §6 Briefing subagents
+## §5 Dividing the work: subagents
 - 2026-09-21: 「如果有些任务是可以并行去做的，你可以并行几个subagent去完成，提高效率」
 - 2026-10-12, after five subagents each grew their own mechanisms: 「不要派子agent，你直接在主agent上修改」; 2026-10-20, onto a fixed design: 「如果有模块可以并行做的就派发subagent并行做，提高效率」
 - 2026-10-30, files an agent wrote into the repo root: 「为什么在项目根目录下会有 local API 这些东西啊？乱放啊？」

@@ -162,14 +162,21 @@ maintaining 里改规则的手续跟着它改：改动按整张清单给用户�
 
 顺序由谁引用谁决定（二节）：
 
-1. with-the-user、subagents、unattended：接住通用块移走的内容。
+1. with-the-user、subagents、unattended：接住通用块移走的内容。unattended 从官方资料里带走这几条（D20261222-10）：
+   - 离开前过五个问题：知道什么叫做完吗、能自己检查吗、准许动什么、什么会让它停、结果放哪里谁来点头（*Best practices*，*Let Claude run without you*）。
+   - 长任务常见的三种走样：做了一部分就说做完、偏袒自己的结果、几次压缩后偏离目标（*Dynamic workflows*）；任务清单放在文件里，做完一项勾一项。
+   - `/goal`：条件写成一个能量出来的终点、怎么证明、不许动什么，可以带「最多多少轮」；后台任务在跑时不判，30 分钟后来查一次；到用量上限会暂停，恢复后接着跑；恢复会话时目标还在（*goal*）。
+   - 读书笔记里还有一批候选（权限被拦、机器睡眠、花费上限、汇报前重查等，`/root/dl/claude-guides/notes/2026-12-22/A-long-runs.md`）：只挑没有它夜里就会停住或走错的，其余知道就行（D20261222-13）。
+   - 改之前通读 *How we built Claude Code auto mode*。
 2. records、layout、project-rules，条目模板成为文件：别的参考都引用「东西放哪」。
 3. experiments、training-servers：reports、papers、literature 引用它。
 4. reports，然后 papers。
 5. literature。
 6. adopting、maintaining 其余部分、`SKILL.md`、`hww.py` 的提示文字：它们描述整体，最后写。
 7. 推送、重装；先在一个科研项目（建议 ceus）里试实验和无人值守，再同步其余项目，并清掉各项目里被盖过的旧条目和 advisor 的说法。
-8. 其他 skill 的规则文字：paper-fetch、paper-read 默认派 subagent 的几处，paper-fetch 里互相矛盾的一处，统一的个数和模型名（`docs/todo.md` B6）。
+8. 其他 skill 的规则文字：paper-fetch、paper-read 默认派 subagent 的几处，paper-fetch 里互相矛盾的一处，统一的个数和模型名（`docs/todo.md` B6）；参考文件是不是都从 `SKILL.md` 直接指到，超过 100 行的开头有没有目录（D20261222-10）。
+
+改每一份时先问：没有这句，现在的模型会做错吗，harness 是不是已经管了；读到的要点不逐条往里放（D20261222-13）。要先试或要用户定的：一个 SessionStart hook，会话开始自动同步、压缩后提醒重读（改配置，用户定）。
 9. 本仓库的记忆：合并讲同一件事的，删状态文件里的历史段落。
 
 **官方文档对照出来的**（2026-12-22；依据和原文在 `archive/20261222/how-we-work-fit-current-models/official/`，A 规则和 skill 怎么写、B 派 subagent 和无人值守、C 检查和评审、D 博客和平台文档）：
