@@ -780,6 +780,15 @@ The block quotes the user only where the words are content of a rule (example me
 
 ## subagents
 
+- **A debate subagent argues a key decision** (D20261222-21; the whole of what was said is in the issue `20261222-how-we-work-subagent-in-place-of-advisor.md`)
+  - 「如果是一些重大的决策、重要的决定等一切重要的事项，你就直接起个debate subagent，然后让他给出一些不同的观点，甚至他也可以主动和你交流沟通。你也可以和他去沟通，来回讨论辩论几下。」
+  - Opinion only: 「别让他直接改文件了。你要让他给一个意见返回给你」
+  - The time limit, and that it is the debate subagent's alone: 「比方说超10分钟，你就要提醒他一下」; 「本身默认的 sub agent 是没有时间限制的，只有 debate sub agent 才有时间限制」
+  - A fresh one: 「为什么你是用旧的那个 sub agent 而不是新开？」
+  - It also checks finished work: 「有时候验收或者做完一个重要的东西，也可能会让他去检查一下。我想知道他现在返回的意见是怎样排列的，有没有一个优先级？」 (2026-12-22)
+  - Ranked, not filtered: 「就是要抓最大的问题」; when that had been written as leaving small things out: 「我让你排优先级，而不是说把一些东西直接屏蔽掉。屏蔽也不应该是由 debate sub agent 来屏蔽，而是由 main agent 根据实际情况自己来选择的。」 (2026-12-22)
+  - The problem may lie outside the question, and every subagent reports what it meets: 「也有可能是其他地方，就是他们自己在检查或者在工作的时候发现的一些问题」 (2026-12-22)
+
 - **The brief gives the goal, the reasons behind it and the completion criteria** (in the block's *Context over control* until D20261222-5)
   - Anthropic's words (`claude.dev/blog/unhobbling-agent-harnesses`, *Overall guidance*). 2026-12-22, asking for the rules to be fitted to the current model: 「找出所有限制你自主决策、探索更优方案和发挥创造力的冗余规则，尤其是那些由我提前规定、实际上可以由你自主决定的执行步骤。」
 

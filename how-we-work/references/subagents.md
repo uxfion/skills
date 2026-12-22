@@ -1,12 +1,21 @@
 ---
 name: subagents
-description: "Sending a subagent (worker): how many at once, on which model, what the brief holds, what is checked when it returns. The project's file holds the project's own limits: a lower cap, a runner its work must go through."
-trigger: "Sending a subagent (worker)"
+description: "Sending a subagent (worker): how many at once, on which model, what the brief has to name, where a long job is handed back; and the debate subagent, which argues a key decision or checks an important piece of work. The project's file holds the project's own limits: a lower cap, a runner its work must go through."
+trigger: "Sending a subagent (worker); settling or proposing a key decision, which a debate subagent argues first"
 ---
 
 # Subagents
 
-- **How many, on which model.** At most 8 subagents (workers) in flight at once. Browser work and small checks of text or files run on a cheap model; looking at a result or judging how well something works stays on the default model.
-- **The brief** gives the goal, the reasons behind it and the completion criteria, with steps only where their order or completeness matters; what is known and what was tried; the inputs by path, the reference and the project convention file this kind of work follows (and the project's rules file where the work designs or changes what the project builds), the product and the one folder it writes to, a done-when that can fail and names what it must look at, and what to report: exceptions only, and if it cannot finish, what it tried, what it established and what is still needed. It carries three things the subagent must do: send no agents of its own (for wide research the user may allow a second level), run no git command that changes anything, write its notes as it goes.
-- **Around a long job, a subagent's work ends at the launch.** Its done-when is the job seen running, detached, with its driver started and its spec for `~/.agents/skills/how-we-work/scripts/watch.py` written and answering (`watch.py items`); it hands the spec's path back and ends. Reading what the run produced is a new job.
-- **Before and after.** Run `git status` before sending a subagent and again when it returns. What it wrote outside its folder is moved to where it belongs or removed; a change you cannot tell to be the subagent's stays, and is named to the user. Where its report does not cover something the user asked for, read the source yourself.
+- **At most 8 at once,** subagents and workers together. Browser work and small checks of text or files run on a cheap model; looking at a result, or judging how well something works, does not.
+- **The brief says what done looks like,** names the references, convention files and rules the work follows and where it may write, and asks for the problems met outside the task to be reported, not fixed. When the subagent returns, `git status` shows what it wrote elsewhere.
+- **What a subagent does not see.** Explore and Plan start without `AGENTS.md`, so what they have to keep to stands in the brief. A worktree starts by default (`worktree.baseRef`) from the remote's default branch, without what is unpushed or uncommitted here.
+- **No subagent waits on a long job.** One sent to launch it ends once the job runs detached, its first steps look right and `~/.agents/skills/how-we-work/scripts/watch.py items` answers for its spec. It hands back the spec's path, and you run `watch.py wait` on it as a background command.
+
+## The debate subagent
+
+It argues with you from fresh eyes, before a key decision is settled or taken to the user, and when an important piece of work is done. A routine choice needs none.
+
+- It gets the question and the paths of all that bears on it, and forms its own view before it sees yours.
+- It gives an opinion and edits nothing. It reports everything it found, inside the question or not, ranked: the biggest problem first, with the cause under it and the evidence. You check what it says and decide, from how things stand, what to act on.
+- It has 10 minutes: its brief says so, and you remind it when they are up. No other subagent has a time limit.
+- Argue back and forth with the same one. Finished work, and the question whether something is still needed, go to a fresh one.

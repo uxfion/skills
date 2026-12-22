@@ -1,4 +1,4 @@
-<!-- how-we-work:begin rev 2026-12-22.16 — synced from the how-we-work skill; do not edit inside this block. Nothing of the project's goes in this file: its own rules stand in `docs/rules.md` and `docs/conventions/`. -->
+<!-- how-we-work:begin rev 2026-12-22.18 — synced from the how-we-work skill; do not edit inside this block. Nothing of the project's goes in this file: its own rules stand in `docs/rules.md` and `docs/conventions/`. -->
 
 ## Ownership
 
@@ -33,7 +33,7 @@ Read `docs/rules.md` whole before designing or changing what the project builds,
 - Working on an experiment, a look at its code, data, runs or results included; saying what a result shows; using upstream code, building an environment or going onto a training server. An experiment is any run a conclusion will rest on: training, a processing or evaluation batch, model calls that rate outputs or are themselves the conditions compared → `experiments`.
 - Making anything that shows results to someone: a report, a page, slides, a Word file, a page of questions for people outside the project, and the figures in these → `reports`.
 - Moving, replacing, archiving, deleting or naming a file or directory, or deciding where a new one goes → `layout`.
-- Sending a subagent (worker) → `subagents`.
+- Sending a subagent (worker); settling or proposing a key decision, which a debate subagent argues first → `subagents`.
 - Looking for, importing, reading, recording or citing what others have published: papers, models and weights, code, datasets, guidelines → `literature`.
 - Writing or changing a manuscript, its figures or tables, a cover letter or a response to reviewers → `papers`.
 - Setting up a record file, writing an entry whose format no file header gives you, closing an issue, freezing or superseding a spec, or correcting a record → `records`.
@@ -69,7 +69,7 @@ Read `docs/rules.md` whole before designing or changing what the project builds,
 
 This file speaks to the main agent; a subagent (worker) follows its brief, and this file where it bears on its part.
 
-Subagents pay off for running independent pieces of work at the same time, for keeping long output (a full test run, log files, a wide search) out of the main conversation, and for a reviewer that hasn't seen how the work was done. A worker is a harness session started through Herdr, used when the user names one; an agent they ask for without naming one is a subagent. A subagent (worker) sends no agents of its own and runs no git command that changes anything; commits, records and the sync stay with the main agent, so that one hand keeps the history.
+Subagents pay off for running independent pieces of work at the same time, for keeping long output (a full test run, log files, a wide search) out of the main conversation, and for a reviewer that hasn't seen how the work was done. A worker is a harness session started through Herdr, used only when the user names one. A subagent (worker) sends no agents of its own and runs no git command that changes anything; commits, records and the sync stay with the main agent, so that one hand keeps the history.
 
 ### Unattended runs
 
