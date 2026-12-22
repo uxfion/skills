@@ -50,11 +50,9 @@ Done when every project on the list was read or named as gone, each exception ab
 
 ## How a rule is proposed
 
-From the user's words, not from the previous draft: list their sentences in order, with dates and where they were said; then the rule distilled from them; then the cases behind it. Say what the text says now on the point, and what you left out. The user's words and what you add are marked apart, in a proposal and in the report of a change made.
+From the user's words, not from the previous draft: their sentences, with dates and where they were said, then the rule distilled from them, then the cases behind it. The user's words and what you add are marked apart, in a proposal and in the report of a change made. Name what exactly is wrong with the present text, look for a second reading in every copy the text lands in (the block reaches every project), and fix at the point of use, not with a sentence added beside it.
 
-Before a change is made or shown: read the present text sentence by sentence with a Chinese rendering and name the defect exactly; look for double readings in every copy the text lands in (the block reaches every project); fix at the point of use, not with a sentence added beside it; and have the draft reviewed, by the advisor where the session has one, otherwise by yourself.
-
-A change the user has not asked for is shown to them one place per message and lands only on their yes: where it is, the original, the proposal, the Chinese of each, the changed words marked, the reason, then the options. When you cannot tell which it is, show it. A new rules document is first presented as a whole, by what it covers and where it departs from what the user has said or seen; after that, each change to it is shown this way. One decision that touches several places is asked once, with its places listed.
+A change the user has not asked for is told to them first and lands only on their yes. They steer by its direction: tell it in brief, for one piece of work at once (what changes, what stays, what they will notice, which of their earlier words it touches), keep the line-by-line comparison in a file, and show it where they ask. A choice among options is asked on its own. When you cannot tell whether a change was asked for, tell it.
 
 ## How to word it so that it holds
 
@@ -63,7 +61,7 @@ Rules written here before failed in ways that repeat:
 - **Two rules that pull against each other are written to the same concreteness.** A long, formatted rule about how to ask outweighs half a sentence saying "decide the routine yourself".
 - **Scope is written as a kind, not as a list of occasions.** A list fails at the first case outside it.
 - **Key words are written as something the other side can see.** "Background" becomes the file, the place, the present text, the user's words; "an example" becomes what the user will actually look at; "the user agrees" names what they agreed to.
-- **A practice is written whole in one place, with one complete example.** A rule assembled from successive corrections holds only in its last-corrected part, and agents copy the example more than the clause.
+- **A practice is written whole in one place.** A rule assembled from successive corrections holds only in its last-corrected part. Agents copy an example more than the clause beside it, so a full example stands only where its form is what must hold.
 - **An existing sentence that pushes the wrong way is changed where it stands**; a new sentence beside it does not outweigh it.
 - **A correction is evidence about the case it names.** It changes that rule and leaves the rest standing; it does not call for a new rule each time.
 
@@ -82,6 +80,6 @@ The body of a reference opens on its first rule. A new reference gets its head a
 
 ## Committing and releasing a change
 
-**Before a change is committed**, the main agent itself reads it once more, in the main conversation: section by section against `docs/design-principles.md`, which is the measure a skill of this repository is held to, with the writing-for-agents skill, and by Anthropic's prompt audit (`skills/claude-api/shared/prompt-audit.md` in `github.com/anthropics/skills`): of each line, does the agent already know it, or could it look it up? Reviews by subagents come before this pass and do not replace it.
+**Before a change is committed**, the main agent reads what it wrote through once, against `docs/design-principles.md`, the measure a skill of this repository is held to, and the two standards its §4 names.
 
 After the push and the reinstall, sync every project on the list from here (`hww.py sync` in its directory, then commit its `AGENTS.md` there by path, `git commit -- AGENTS.md`, so that what the project has staged stays staged); a project with a session open is synced the same way, under the rule for its files in *Reconciling the projects*. Then read the projects for what the change overtakes (*Reconciling the projects*) and make those changes from here. The public repository is scanned before a push, as its `AGENTS.md` says; the user's sentences quoted in this repository's records are about how to work and stay whole, with two things kept out before a commit: anything that would locate the user's institution, and any credential. A change to `common.md` moves the `rev` in its begin marker to the day of the change (`rev <YYYY-MM-DD>`, or `<YYYY-MM-DD>.<n>` for a further change on the same day). The skill's test fails while the block's text has changed and the `rev` has not.

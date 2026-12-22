@@ -126,13 +126,13 @@
 
 ## 六、五步计划
 
-每一步在本仓库里提交一次，写一条决定；规则移动时，用户原话的来源（`docs/how-we-work-sources.md`、`docs/design-principles-sources.md`）跟着移。审查用 `/root/dl/claude-api/latest/shared/prompt-audit.md`。
+改之前的规则在标签 `rules-opus-5.5`；新版持续优化，暂时不打标签。每一步在本仓库里提交一次，写一条决定；规则移动时，用户原话的来源（`docs/how-we-work-sources.md`、`docs/design-principles-sources.md`）跟着移。审查用 `/root/dl/claude-api/latest/shared/prompt-audit.md` ，以及 `/root/dl/claude-guides/` 里的官方指南和 Claude Code 最佳实践。
 
 | 步 | 改什么 | 先给用户看什么 | 做完的标准 | 进度 |
 |---|---|---|---|---|
 | 1 | 全局文件 `~/.claude/CLAUDE.md`（源文件 `agent-instructions/CLAUDE.md`） | 改哪一句、改成什么 | 源文件和生效的那份一致 | ✅ 2026-12-22（D20261222-2） |
-| 2 | 顶层设计：`docs/design-principles.md` 整份，maintaining 里改规则的手续 | 全部改动的预览：原文、改成什么、为什么 | 没有 advisor；对「怎么改规则」只有一种说法 | |
-| 3 | 通用块 `how-we-work/common.md`，只同步本仓库 | 整份新稿 | 测试通过；被指着的小节名都在；本仓库的 `AGENTS.md` 已更新，其他项目不变 | |
+| 2 | 顶层设计：`docs/design-principles.md` 整份，maintaining 里改规则的手续 | 全部改动的预览：原文、改成什么、为什么 | 没有 advisor；对「怎么改规则」只有一种说法 | ✅ 2026-12-22（D20261222-3） |
+| 3 | 通用块 `how-we-work/common.md`，只同步本仓库 | 整份新稿 | 测试通过；被指着的小节名都在；本仓库的 `AGENTS.md` 已更新，其他项目不变 | ⏳ 新稿已写好并过了测试（`how-we-work/common.md`，rev 2026-12-22，暂存未提交），思路 2026-12-22 给了用户，等回话；逐句对照在 `archive/20261222/how-we-work-fit-current-models/common-block-comparison.md`（不入 git） |
 | 4 | 下面的规则、工作流、偏好 | 会改变规则意思的地方 | 见下 | |
 | 5 | issue | 逐张掂量要不要修 | | |
 
@@ -145,16 +145,16 @@
 设计原则是上游的尺子：只优化，不因为下游也写了就删；每处改动先给用户看。要改的：
 
 1. 写死的流程：§2 几个角度的评审加 advisor；§4 改一句指令也要逐句走一轮。改成写明什么情况需要第二双眼睛。
-2. 默认派 subagent：§1 一件工作一个 subagent、小判断也派出去。改成成批才派，少量由 main agent 自己做。
+2. 默认派 subagent：§1 小判断和阅读、设计一律派出去。改成少量由 main agent 自己做，成批或可独立的大块才派。成批时一件一个、浏览器操作用便宜模型，都不变（用户 10 月定的）。
 3. §1 照流程一步步走：改成结果和安全线必须守住，中间怎么走可以变。
 4. 落后的说法：advisor 三处；`docs/todo.md` B11 记着的几处。
-5. §3 命令行约定约占全文五分之一，只在改命令时用：内容不动，单独成一个文件，仍算尺子的一部分。约定检查读其中的字母表，路径要跟着改。
+5. §3 命令行约定不挪：内容没过时，单独成文件只是换个摆法。
 
 maintaining 里改规则的手续跟着它改：改动按整张清单给用户看；动笔时照标准写，提交前通读一次。
 
 ### 第 3 步：通用块
 
-按四节写整份新稿。同步用本仓库里的脚本，不推送、不重装。装着的那份会比本仓库的块旧，所以试用期间每次开会话，同步会提示 `older_common`，不用照它重装。
+按四节写整份新稿。*When to read what* 里「its `SKILL.md`, followed as written」一行，跟着设计原则 §1「运行 skill 看结果」改。同步用本仓库里的脚本，不推送、不重装。装着的那份会比本仓库的块旧，所以试用期间每次开会话，同步会提示 `older_common`，不用照它重装。
 
 ### 第 4 步：下面的规则、工作流、偏好
 

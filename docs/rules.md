@@ -20,7 +20,7 @@ Nothing of the project's stands in `AGENTS.md`. A fact stands in the project's d
 
 ## Before work on a skill
 
-- Read `docs/design-principles.md` before designing, changing, running or testing a skill.
+- Read `docs/design-principles.md` whole before designing or changing a skill or a rule; its opening says which part other work needs.
 - The how-we-work block in `AGENTS.md` and the references it points to are the installed skill's, synced here as in any project, with the installed `hww.py`. The `how-we-work/` directory of this tree is the version under development: it governs nothing until it is pushed and reinstalled, and it is read as the thing being changed. After a release, run the sync here as well.
 
 ## Writing a skill

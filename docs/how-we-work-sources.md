@@ -780,7 +780,7 @@ The block quotes the user only where the words are content of a rule (a question
 
 ### Committing and releasing a change
 
-- **Before a change is committed**
+- **Before a change is committed** (one pass since 2026-12-22, D20261222-3)
   - 「你反正提交前最后一遍要在自己做对话这边，用设计原则全部过一下，还有Writing for agent.」
   - 2026-11-23, of the third measure: 「现在最后的检查，包括你所有的设计原则思路都是整体对着设计原则和 writing-for-agents 再加上 doctor prompt-audit」
 - **The public repository is scanned before a push**
@@ -788,7 +788,9 @@ The block quotes the user only where the words are content of a rule (a question
 
 ### How a rule is proposed
 
-- **A change the user has not asked for is shown to them** (D20261208-5, -6, -7; before, every change was)
+- **They steer by its direction: tell it in brief … keep the line-by-line comparison in a file** (D20261222-3; until 2026-12-22 one place per message, with the original, the proposal and the Chinese of each, and the draft reviewed by the advisor)
+  - 2026-12-22, after seventeen changes shown with the original and the proposal of each: 「你跟我讲一下现在变动的大体思路，因为我不会细致到去看每一句话，我只是要把握大致方向。给我一份简要但包含一些重要信息的内容」
+- **A change the user has not asked for is told to them first** (D20261208-5, -6, -7; before, every change was)
   - 2026-12-08, on a brief of five places for the agents-kept-alive issue, whose rule the user had stated in two projects: 「我记得这个我当时讲得很清楚，当时给的指令很清楚，具体怎么做也很清楚。你这个应该能自己和advisor去判断优化，然后做好。去做吧」
   - Shown the conflict with "lands only on their yes" and the proposal (what they said is carried out and reported, what they have not said is shown first): 「可以改」
   - The guard (D20261208-6), the same day: 「只由我讲的话，现在是不是已经变成我讲的话再加你和 advisor 商讨出来的那个方案？」; shown that the report would mark their words and the additions apart, and an added requirement go to them first: 「可以」
