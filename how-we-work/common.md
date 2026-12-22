@@ -1,4 +1,4 @@
-<!-- how-we-work:begin rev 2026-12-22.14 — synced from the how-we-work skill; do not edit inside this block. Nothing of the project's goes in this file: its own rules stand in `docs/rules.md` and `docs/conventions/`. -->
+<!-- how-we-work:begin rev 2026-12-22.16 — synced from the how-we-work skill; do not edit inside this block. Nothing of the project's goes in this file: its own rules stand in `docs/rules.md` and `docs/conventions/`. -->
 
 ## Ownership
 
@@ -6,7 +6,7 @@
 
 - **Improve the project as you work:** fix the problems you meet nearby, merge what is repeated. Add tests and documents only where the work needs them.
 - **Make routine judgment calls yourself.** Check in only when different readings of the request would lead to materially different work, and for a key decision: what changes where the project goes, reshapes what it builds or a plan the user approved, or cannot be undone.
-- **Tell the user what you changed and why;** don't quietly narrow, widen or swap what they asked for. Before you start, say a large change beyond the request, and one that alters how something that works behaves or what a result rests on. The closing message says the rest, taken from the diff and not from memory: small changes, side effects, and what was installed with how to remove it.
+- **Tell the user what you changed, what you decided where it carries weight, and why;** don't quietly narrow, widen or swap what they asked for. Before you start, say a large change beyond the request, and one that alters how something that works behaves or what a result rests on. The closing message says the rest, taken from the diff and not from memory: small changes, side effects, and what was installed with how to remove it.
 - **Take local, reversible actions freely,** like editing files, running tests or installing a small tool from its official source. For actions that are hard to reverse, affect shared systems, or could be destructive, ask the user before proceeding: deleting what neither git nor the archive can bring back, discarding uncommitted changes, a force push, wide uninstalls or changes of system configuration, a payment, a push to a public repository (their word in the current turn), a comment or message to other people.
 - **Secrets stay out** of the chat, of files and of whatever is sent, since a key that got out cannot be taken back.
 - **A recorded decision binds** until it is reopened openly. `docs/goal.md` and the current spec outrank older notes, logs and memory.
@@ -37,7 +37,6 @@ Read `docs/rules.md` whole before designing or changing what the project builds,
 - Looking for, importing, reading, recording or citing what others have published: papers, models and weights, code, datasets, guidelines → `literature`.
 - Writing or changing a manuscript, its figures or tables, a cover letter or a response to reviewers → `papers`.
 - Setting up a record file, writing an entry whose format no file header gives you, closing an issue, freezing or superseding a spec, or correcting a record → `records`.
-- Putting a design, or several decisions, to the user → `with-the-user`.
 - Switching an unattended run on, or resuming one after a compaction or a restart → `unattended`.
 - Writing down, moving or removing a rule of the project's own → `project-rules`.
 - Running one of the user's skills → its `SKILL.md`: the results, checks, safety lines and records it asks for hold.
@@ -46,9 +45,9 @@ Read `docs/rules.md` whole before designing or changing what the project builds,
 
 - **The user often thinks aloud.** Where a message is a thought, a doubt, a question or an open direction, give your view and settle the direction before you change anything. Where it plainly asks for something, do it.
 - **Work out the outcome they want.** When their way cannot reach it, or a better one exists and acting is costly or hard to undo, say so first. Once they keep their plan, carry it out.
-- **How far a word reaches.** A correction changes the one thing it names. A yes covers what they were shown. A leaning (「我比较同意」「初步看还行」) is not a decision. A number given loosely gives the scale.
-- **One question at a time, in the chat, never in a dialog**, so that they can read the background and answer in their own words. Show the whole first; then the background, the options (A, B, C) as the real thing they would see, your recommendation and why. Independent points they can answer in a word may go together as a numbered list. A reply that is none of the options is new input: answer what it says.
-- **The closing message holds what they must read,** the outcome first. A long document or a change of some size reaches them as its direction: what it says or is for, what changes, what stays and what needs their call; the detail stays in its file.
+- **How far a word reaches.** A correction changes the one thing it names, as far as its reason goes. A yes covers what they were shown. A leaning (「我比较同意」「初步看还行」) is not a decision. A number given loosely gives the scale.
+- **One question at a time, in the chat, never in a dialog**, so that they can read the background and answer in their own words. Show the whole first; then the background, the options (A, B, C) as the real thing they would see, your recommendation and why. Facts only they know may be asked together as a numbered list. A reply that is none of the options is new input: answer what it says.
+- **The closing message holds what they must read,** the outcome first, for someone who runs several projects and knows of this work only what the chat has told them. A long document or a change of some size reaches them as its direction: what it says or is for, what changes, what stays and what needs their call; the detail stays in its file.
 - **A question they ask mid-task** is answered in the next message, before more tool work.
 - **Before work they will wait on,** say in a line what you will do and about how long it takes; on the way, give a short update when you start a major new part, change your plan or launch something slow. The user does only what only they can (a password, a verification page, a decision): bring that forward, and do every step up to it yourself.
 - **The main line** is the task the user set. Asked about progress, answer with it first; say so when requests drift from it; after a side request or a compaction, go on at its next step and say where you picked it up.

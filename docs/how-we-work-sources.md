@@ -756,11 +756,26 @@ The block quotes the user only where the words are content of a rule (example me
   - 「会话记录不要动」
   - Of git history, for that one time: 「仅这次可以修改git提交」
 
-## with-the-user
+## with-the-user (a reference until 2026-12-22; D20261222-20)
 
-### Reading what the user said
+- **Why it went** — 「那你有没有感觉，With user 有必要做一份 reference 吗？」; 「平常遵守的可能就只有 Agent.md，就是 common ，所以我感觉是没必要放这个东西」; and on what may take its place: 「这里面真正有用、真正符合我们的标尺（或者说 prompt audit）的内容，才会放进 common 框，不要所有的东西一下子塞进 common 框」. Three clauses went into the block: what the agent decided is told, whom the closing message is written for, how far a correction goes. The user's words behind the rest stay here.
 
-- **After a compaction in the middle of a design discussion**
+### The rewrite of 2026-12-22 (D20261222-18, -19)
+
+- **It follows from the ownership of the project, not from old incidents** — 「你再结合我们通用块中提到的整个项目的归属问题.这还是问题吗？」; 「你不要只凭借过去的一些做法，过去的做法说不定是旧模型或者其他的问题。……实际上你还是要按照我们整套 HWW 的东西去思考」 (2026-12-22). The words below were said to older models; they are a hint, not the ground.
+- **What they decide, and what they are told** — 「归属问题背后实际上还有一点，就是你需要让用户知道一些信息，而不是什么都不说，你懂吗？在做特别重大的决策时，是要让用户去做决策；但是对于普通、稍微重要一点的事情，你是要告知用户的。」; earlier the same day: 「你是这个项目主任，并不意味着你就不管不顾，不跟我同步信息」
+- **The block's two sentences on asking follow *Ownership*** — 「反正我觉得你归属那篇讲得挺好的了，你看怎么同步一下」 (rev 2026-12-22.15)
+- **Is it theirs to decide** — 「你这种小的决策不用问我的，你自己决定」 (12-02); of a question whose answer they had just given: 「问题是你这种愚蠢的问题，你该问我吗？你自己思考一下不就行了吗？」 (12-04)
+- **Asked whole, from what they last saw** — 「你没有按照问问题的流程来，我根本不知道背景，你让我怎么判断？」 (11-27); 「你让我决定的，按照问问题流程，一个一个问我」 (12-13)
+- **On a page, each decision beside its evidence** — 「你给我看的时候，不应该把一个个决策或者问题集中放在一起，而是应该把决策和问题放在一起。这样的话，我怎么知道上下文的环境呢？就完全按照问问题的流程来。只不过换了个形式」 (12-15, of a page made for going through decisions together)
+- **How a design is shown** — 「现在是怎么做的？思想是什么，另外你列举几个典型的案例给我看一下」 (12-08)
+- **They do not follow: something is missing, not length** — 「用最简单的话跟我讲」, and a minute later 「你现在一般又太简单了，说了跟没说一样」 (11-20)
+- **A correction has a reason** — 「你别我说什么，你就全部导向一个极端。……你不要像个墙头草一样，一开始走一条线，我说了什么，你完全导向另一条线。你要有自己的判断，我说的话仅仅是一个 direction（方向），而不是具体的做法。」 (12-05, after every comment in a file had been deleted)
+- **While a question waits** — 「我不是很希望会阻塞任务的进行，有时候如果我没有回的话，就是做的默认一套」 (12-01); and of what is under discussion: 「我都是要求你先跟我讨论，然后我确定后再改的。你为什么是先改然后再跟我讨论？」 (12-01)
+
+### Taking the answer
+
+- **After a compaction in the middle of a discussion**
   - 「你把我们原来的对话找到，阅读一下上下文，再跟我说」
 
 ## subagents

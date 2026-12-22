@@ -13,10 +13,13 @@ A rule about how one of these kinds of work is done here stands in `docs/convent
 - `reports`: Showing results to someone: any page that presents the work (a report, a group-meeting page, a talk, a Word file, a page of questions) and the figures and comparison tables in it. The project's file holds the terms of its field, its display pipeline and its own places. A manuscript belongs to `papers`.
 - `subagents`: Sending a subagent (worker): how many at once, on which model, what the brief holds, what is checked when it returns. The project's file holds the project's own limits: a lower cap, a runner its work must go through.
 - `unattended`: An unattended run: its goal document, what is done ahead and what is reported, notifying the user, keeping the run alive. The project's file holds what this project does not start unattended, and what its runs need to keep going.
-- `with-the-user`: Putting a design or several decisions to the user, and reading how far something they said reaches. The project's file holds what the user set for this project alone on how things are put to them.
 
 Nothing of the project's stands in `AGENTS.md`. A fact stands in the project's documents, or with the rules of the kind of work that needs it.
 <!-- how-we-work:rules-end -->
+
+## What goes to the user first
+
+A key decision, put to the user first, includes here a change to what the rules say: this file and `docs/conventions/`, `docs/design-principles.md`, `agent-instructions/`, and the rules a skill gives its agents. The design of the code is the main agent's.
 
 ## Before work on a skill
 

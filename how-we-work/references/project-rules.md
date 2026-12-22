@@ -26,7 +26,7 @@ The rules file holds what the thing itself must be, whoever builds it and howeve
 - Convention: "Every model is looked at on the twelve fixed photos before a score is reported." / Rules file: "A mask is drawn from the photo alone, never from the lab result."
 - Convention: "The split is by plot." / Rules file: "The model reads nothing recorded after the photo was taken."
 
-Where the project does differently from the common block, the entry goes to the convention file of the kind that part of the block belongs to, and says which rule it changes and why: a record kept in another place, to `docs/conventions/layout.md`; a decision that is the agent's here, to `docs/conventions/with-the-user.md`.
+Where the project does differently from the common block, the entry goes to the convention file of the kind that part of the block belongs to, and says which rule it changes and why: a record kept in another place, to `docs/conventions/layout.md`; a difference in what the block says of every turn, such as a decision that is the agent's here, to the rules file.
 
 Sort by what the sentence is about, not by where a sentence like it stands now. A sentence that holds two things is split; a short fact that only explains a rule stays with the rule. When you cannot tell, ask the user in one line.
 
