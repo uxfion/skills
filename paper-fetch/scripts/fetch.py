@@ -301,6 +301,8 @@ class Pass:
                             key=lambda l: wanted.index(l["version"]))
             return [{**l, "url": self.arxiv_url(l["url"])} for l in chosen]
         if route in ("publisher", "snapshot"):
+            if route == "publisher" and (res.subject.doi or "").lower().startswith("10.48550/"):
+                return []  # an arXiv DOI leads to arXiv's own page: its file is the preprint route's
             url = landing(res)
             return [{"url": url, "version": None, "needs_browser": True}] if url else []
         title = res.subject.title
@@ -427,7 +429,9 @@ class Pass:
         mine = bool(self.args.session)  # an agent's run on its own paper: open handoffs do not hold it
         paused = set()
         try:
-            for route in routes:
+            # A wanted preprint has its file at the first request: its route comes first for it, before any page is opened.
+            early = [("preprint", True)] if len(routes) > 1 and "preprint" in routes else []
+            for route, wanted_only in early + [(r, False) for r in routes]:
                 self.route = route
                 if route == "discovery" and not (self.discovery and "{title}" in self.discovery):
                     cli.emit({"route": route, "code": "no_discovery", "hint": "The config's institution.discovery is "
@@ -436,6 +440,7 @@ class Pass:
                     continue
                 events = self.work.events()
                 todo = [r for r in self.results if r.slug not in paused and not run.satisfied(self.work, r, events)
+                        and (r.wanted == "preprint" or not wanted_only)
                         and not run.held_on_route(self.work, r.slug, self.args.pass_, events)
                         and (mine or not any(h["kind"] in ("page", "file")
                                              for h in run.open_handoffs(self.work, events, r.slug)))]

@@ -69,7 +69,12 @@ FOREIGN = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\uf9
 # Line-end hyphenation inside a word (pdfium marks it U+FFFE); not after a digit, as "2023-\n2023" is a range.
 _HYPHEN_BREAK = re.compile(r"\ufffe|(?<=[^\W\d_])[-\u00ad\u2010\u2011\x02]\s*\r?\n\s*")
 _MATH = re.compile(r"\$\$.*?\$\$|\$[^$]*\$", re.S)
-_HTML_TAG = re.compile(r"<[^>]+>")
+# HTML's own tags and comments, which a parse writes tables and layout with. Any other angle bracket is the paper's text:
+# a prompt's <memory_item>, code's "lo < mid" (2026-12, three papers with prompt appendices).
+_HTML_TAG = re.compile(r"<!--.*?-->|</?(?:html|head|body|div|span|p|br|hr|table|caption|colgroup|col|thead|tbody|tfoot|tr|td|th"
+                       r"|img|figure|figcaption|a|b|i|u|s|em|strong|sub|sup|small|mark|font|center|h[1-6]|ul|ol|li|dl|dt|dd"
+                       r"|pre|code|blockquote|details|summary)(?:\s[^<>]*)?/?>", re.I | re.S)
+_ENTITY = re.compile(r"&(?:lt|gt|amp|quot|apos|nbsp|#\d+|#x[0-9A-Fa-f]+);")
 _LATEX_CMD = re.compile(r"\\[A-Za-z]+")
 # A grouped number ends on a group of three digits, so "23,2026", a date whose text layer lost the space after the
 # comma, reads as 23 and 2026, with that space or without it.
@@ -100,7 +105,7 @@ def blank(pattern: re.Pattern, text: str) -> str:
 
 def token_matches(text: str, layer: bool = False) -> tuple[str, list[re.Match]]:
     """The text tokens() reads and the matches of its tokens in it. The text is NFKC-normalised, then has line-end
-    hyphenation joined (layer=True) or HTML tags and LaTeX commands blanked in place, so that in a parse a match
+    hyphenation joined (layer=True) or HTML tags, entities and LaTeX commands blanked in place, so that in a parse a match
     also locates its token in the normalised text as written. Outside math, a parse's backslash-n is PaddleOCR's line
     break inside a table cell ("Checklist\\nGraber"), not a LaTeX command that would take the word after it along."""
     text = unicodedata.normalize("NFKC", text)
@@ -111,7 +116,7 @@ def token_matches(text: str, layer: bool = False) -> tuple[str, list[re.Match]]:
         for m in _MATH.finditer(text):
             breaks.append(text[last:m.start()].replace("\\n", "  ") + m.group())
             last = m.end()
-        text = blank(_LATEX_CMD, blank(_HTML_TAG, "".join(breaks) + text[last:].replace("\\n", "  ")))
+        text = blank(_LATEX_CMD, blank(_ENTITY, blank(_HTML_TAG, "".join(breaks) + text[last:].replace("\\n", "  "))))
     return text, [m for m in _TOKEN.finditer(text) if not _GREEK.search(m.group())]
 
 

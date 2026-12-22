@@ -47,7 +47,8 @@ class Ready(unittest.TestCase):
         out = r.lines[0]
         self.assertEqual((out["code"], out["downloads_dir"], out["resumed"], out["leftovers"]),
                          ("ok", str(self.dl), False, []), "a fresh directory has no leftovers")
-        self.assertEqual((out["dir"], out["results_dir"], out["session"]), (str(self.work.root), str(self.work.results), "pf"))
+        self.assertEqual((out["dir"], out["results_dir"]), (str(self.work.root), str(self.work.results)))
+        self.assertRegex(out["session"], r"^pf-run-[0-9a-f]{8}$", "a run's own: another run closing its session leaves this one")
         for name in ("results", "links", "handoffs", "inbox", "unverified", "scratch"):
             self.assertTrue(getattr(self.work, name).is_dir(), name)
         self.assertEqual(out["config"]["institution"], {"proxy": True, "discovery": False})
@@ -58,7 +59,10 @@ class Ready(unittest.TestCase):
                          {"pdftotext": str(self.bin / "pdftotext"), "pdfinfo": str(self.bin / "pdfinfo")})
         self.assertIn("pdftoppm", out["poppler"], "pages as images for a handoff, when poppler has it")
         self.assertEqual(out["opencli"], {"path": str(self.bin / "opencli"), "version": "2.1.0", "connected": True, "issues": []})
-        self.assertEqual(self.work.settings(), {"downloads": str(self.dl), "session": "pf"})
+        self.assertEqual(self.work.settings(), {"downloads": str(self.dl), "session": out["session"]})
+        other = call(ready, self.tmp / "other", config=self.config, env=self.env).lines[0]
+        self.assertNotEqual(other["session"], out["session"])
+        first = out["session"]
         # A resumed run: the marker stays, the leftovers are listed and none is deleted.
         os.utime(self.work.started, (time.time() - 600,) * 2)
         started = self.work.started.stat().st_mtime
@@ -66,7 +70,7 @@ class Ready(unittest.TestCase):
         (self.work.unverified / "old.fetch.pdf").write_bytes(b"%PDF-")
         self.work.append({"event": "try", "slug": "old"})
         out = self.run_().lines[0]
-        self.assertEqual((out["resumed"], self.work.started.stat().st_mtime), (True, started))
+        self.assertEqual((out["resumed"], self.work.started.stat().st_mtime, out["session"]), (True, started, first))
         self.assertEqual([x["path"] for x in out["leftovers"]], ["fetch.jsonl", "results/old.json", "unverified/old.fetch.pdf"])
         self.assertEqual(out["leftovers"][2]["bytes"], 5)
         self.assertTrue((self.work.unverified / "old.fetch.pdf").is_file())

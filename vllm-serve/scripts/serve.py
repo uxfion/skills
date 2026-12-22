@@ -334,6 +334,14 @@ def own_cuda(vllm: str) -> Path | None:
     return found[-1].parent.parent if found else None
 
 
+def own_runtime(vllm: str) -> Path | None:
+    """The directory of the CUDA 12 runtime that pip put into vLLM's environment beside PyTorch (nvidia-cuda-runtime-cu12:
+    site-packages/nvidia/cuda_runtime/lib with libcudart.so.12); None when it holds none."""
+    root = Path(vllm).resolve().parent.parent
+    found = sorted(root.glob("lib/python3*/site-packages/nvidia/cuda_runtime/lib/libcudart.so.12"))
+    return found[-1].parent if found else None
+
+
 def unversioned_links(cuda: Path) -> Path:
     """A directory of unversioned library names pointing into the environment's toolkit (libcublas.so ->
     .../libcublas.so.13). FlashInfer's autotuner dlopens "libcublas.so"; the pip toolkit ships only versioned
@@ -351,7 +359,7 @@ def unversioned_links(cuda: Path) -> Path:
 
 
 def server_env(base: dict, profile: dict, offline: bool, cuda: Path | None = None, venv_bin: Path | None = None,
-               links: Path | None = None) -> dict:
+               links: Path | None = None, runtime: Path | None = None) -> dict:
     """The server's environment: serve.py's settings, the caller's environment (base), then the profile's env, each
     over the one before, made to use only vLLM's own CUDA. The profile wins: a deployment's GPUs must not move with
     whatever a caller's environment happens to hold."""
@@ -370,6 +378,8 @@ def server_env(base: dict, profile: dict, offline: bool, cuda: Path | None = Non
     else:   # no toolkit in the environment (CUDA 12 builds): nothing points libraries at a system one
         for k in ("CUDA_HOME", "CUDA_PATH", "CUDA_LIB_PATH"):
             env.pop(k, None)
+        if runtime:   # unset, FlashInfer's preload falls back to /usr/local/cuda/..., a system CUDA 12's runtime
+            env["CUDA_LIB_PATH"] = str(runtime)
     # Run as if the environment were activated: its own tools (ninja, which FlashInfer's kernel builds call) and
     # its CUDA compiler come first.
     env["PATH"] = ":".join([*(str(d) for d in (cuda / "bin" if cuda else None, venv_bin) if d), env.get("PATH", "")])
@@ -685,7 +695,7 @@ def supervise(name: str, extra: list[str]) -> int:
         cuda = own_cuda(vllm)
         offline = not local_model(profile) and hub_cached(profile["model"], revision, start_env)
         env = server_env(dict(os.environ), profile, offline, cuda, Path(vllm).resolve().parent,
-                         unversioned_links(cuda) if cuda else None)
+                         unversioned_links(cuda) if cuda else None, None if cuda else own_runtime(vllm))
         child, since = spawn([vllm, "serve", *run["args"]], env), time.time()
         state["vllm_pid"] = child.pid
         write_state(name, state)

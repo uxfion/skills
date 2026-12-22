@@ -13,4 +13,4 @@
   - 在部署 profile 的 `env` 中显式设置 `CUDA_LIB_PATH = "<venv>/lib/python3.12/site-packages/nvidia/cuda_runtime/lib"`（指向 `nvidia-cuda-runtime-cu12` 自带的 `libcudart.so.12`）后，`serve.py down` + `serve.py up` 复测 `foreign_cuda` 完全消失。
 - **为什么要紧**：在驱动 R575（CUDA 12.9）且系统装有 CUDA 12.x 的共享服务器上，按 `install.md` 装完 `cu129` 后首次 `up` 必然加载系统旧版 `libcudart.so.12` 并报 `foreign_cuda`，与 `SKILL.md` 要求 `up` 无 `foreign_cuda` 的验收标准冲突。
 - **方向**：`serve.py` 在 `own_cuda()` 返回 `None`（CUDA 12 构建）时，若环境内存在 `site-packages/nvidia/cuda_runtime/lib/libcudart.so.12`，仍应将 `CUDA_LIB_PATH` 指向该目录（同时保持 `CUDA_HOME` / `CUDA_PATH` 清除）。没拍板。
-- **状态**：open
+- **状态**：已修（D20261222-29），未发布：环境里有 pip 装的 CUDA 12 运行库时，`CUDA_LIB_PATH` 指向它。只有单元测试，没有在 CUDA 12.x 的机器上重新起过；重装后在那台服务器上去掉 profile 里的手写变量，`up` 没有 `foreign_cuda` 再关。

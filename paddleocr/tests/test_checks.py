@@ -38,6 +38,14 @@ class Tokens(unittest.TestCase):
     def test_parsed_html_and_latex_stripped(self):
         self.assertEqual(C.tokens("<td>Spine</td><td>34,248</td> $\\mathbb{E}$ ok"), ["spine", "34,248", "ok"])
 
+    def test_angle_brackets_that_are_text_stay(self):
+        """A prompt's placeholders and code's comparisons are words of the paper, plain or as entities (2026-12)."""
+        self.assertEqual(C.tokens("Read <memory_item> in <AppName>, <b>then</b> stop"),
+                         ["read", "memory", "item", "in", "appname", "then", "stop"])
+        self.assertEqual(C.tokens("Read &lt;AppName&gt; now<br/>while lo < mid and mid > hi"),
+                         ["read", "appname", "now", "while", "lo", "mid", "and", "mid", "hi"])
+        self.assertEqual(C.tokens("<!-- page 3 --><td colspan=\"2\">Spine</td>"), ["spine"])
+
     def test_a_cell_line_break_keeps_the_word_after_it(self):
         # PaddleOCR's literal \n in a table cell (2026-11, Lambe 2016); in math, \nabla stays a command
         self.assertEqual(C.tokens("<td>Workplace Checklist\\nGraber, 2014</td> $\\nabla f$"),

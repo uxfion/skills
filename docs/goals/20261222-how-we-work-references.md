@@ -5,7 +5,7 @@
 ## 现在
 
 - **14 项都做完、提交在本地**：`records`、`layout`、`project-rules`（撤掉）、`experiments`、`training-servers`、`reports`、`papers`、`literature`、`adopting`、`maintaining`、`SKILL.md` 和脚本文字、三件真事的走查、其他五个 skill 的规则文字、开着的六张 how-we-work issue。决定 D20261222-22 到 -27。
-- **整套又合起来验收过一次**（D20261222-28），记忆里的状态文件也理过了。手上没有不用等用户就能做的事了。
+- **整套又合起来验收过一次**（D20261222-28），记忆里的状态文件也理过了。第 5 步也开了头：五处边界清楚的毛病修好了（D20261222-29）。剩下的都等用户。
 - **这次运行按仓库里的新版做**：`how-we-work/references/unattended.md`，不是装好的旧版；压缩后重读的也是它。改文字之前重读标尺（`docs/design-principles.md` §1）。
 - **守住的**：不推送、不重装（用户：「先不重装」）；不改设计原则和全局指令；通用块只改指向参考的那几行，内容要改的写进下面「等用户的」；不动其他项目的文件；仓库是公开的，提交前扫一遍个人信息；用户定过的不丢，意思有变的记进「替用户定的」。
 - **断了怎么接**：读这一节，`git log` 看做到哪；debate subagent 不用接，重开一个。
@@ -15,6 +15,7 @@
 - 推送（公开仓库，要当轮的话）和重装。
 - 通用块一句（「原话记得太多」，你标过「超重要」）：现在是「The user's words are recorded whole beside the decision they led to, voice-input errors corrected, nothing added.」，提议改成「The user's words that settled, required or corrected something are recorded whole beside what they led to, voice-input errors corrected, nothing added; a passing question or a plain yes is not.」中文：促成决定、提出要求或纠正做法的话，整句记在它引出的东西旁边；随口的提问和单纯的「可以」不记。
 - 通用块第二句：会话开头现在读待办，提议加上目标：「reads `docs/goal.md` and the to-do list (`docs/todo.md`)」。理由：平时的会话被待办牵着走，「推着项目往目标走」只写在无人值守一节里。加两个词。
+- 其他 skill 的 issue 里牵涉设计的三件，一次一件：批量下载一篇论文一个标签页、下完就关；paddleocr 默认不占本机显卡，整段解析放到有卡的机器上；vllm-serve 在旧驱动上起新模型、常驻服务不自停。
 
 ### 替用户定的
 
@@ -68,6 +69,7 @@
 - 20:50 第 13、14 项做完（D20261222-26）：六张 how-we-work issue 都已处理，等重装后在项目里看到照做再关。第 12 项三个走查在跑。
 - 20:52 第 12 项做完（D20261222-27）。最重的发现：运行结束或会话被掐断时，没有东西把下一个会话带到没做完的事上，已补。
 - 20:56 整套合起来验收，做完并提交（D20261222-28）。规范检查从 24 秒降到 10 秒。
+- 21:01 第 5 步头一批做完并提交（D20261222-29）。
 
 ### 试用新版 `unattended`
 

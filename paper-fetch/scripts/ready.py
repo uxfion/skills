@@ -26,6 +26,7 @@ Examples:
   pf.py ready <scratch>/paper-fetch
   pf.py ready <dir> --downloads ~/Downloads
 """
+import hashlib
 import json
 import os
 import re
@@ -37,7 +38,6 @@ from pathlib import Path
 from pflib import cli, config, run
 
 DEFAULT_DIR = os.path.join(os.environ.get("TMPDIR") or "/tmp", "paper-fetch")
-SESSION = "pf"  # the opencli browser session of every run
 LAYOUT = ("results", "links", "handoffs", "inbox", "unverified")  # listed file by file; scratch/ is never a leftover
 NOT_LEFTOVERS = (".started", "scratch", "run.json", "pace.json", "pace.json.lock")
 PS_DOWNLOADS = ("[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; "
@@ -122,8 +122,14 @@ def resolve_downloads(flag):
     return str(path) if path.is_dir() else None
 
 
+def session_of(work):
+    """The run's own opencli browser session, named for its directory: two runs on one machine then never close each
+    other's tab. A resumed run keeps the one it has."""
+    return work.settings().get("session") or f"pf-run-{hashlib.sha1(str(work.root.resolve()).encode()).hexdigest()[:8]}"
+
+
 def prepare_dir(work, downloads):
-    """Make the directory, its layout and its marker, write run.json -> {dir, results_dir, started, resumed,
+    """Make the directory, its layout and its marker, write run.json -> {dir, results_dir, session, started, resumed,
     leftovers}. A leftover is a file in one of the layout's folders, or anything else at the top."""
     try:
         work.root.mkdir(parents=True, exist_ok=True)
@@ -132,7 +138,7 @@ def prepare_dir(work, downloads):
         resumed = work.started.exists()
         if not resumed:
             work.started.touch()
-        work.set(downloads=downloads, session=SESSION)
+        work.set(downloads=downloads, session=session_of(work))
     except OSError as e:
         raise cli.Stop("dir_unwritable", hint="Name a writable directory: pf.py ready <dir>.", dir=str(work.root),
                        detail=str(e)) from None
@@ -144,8 +150,8 @@ def prepare_dir(work, downloads):
             size = sum(f.stat().st_size for f in path.rglob("*") if f.is_file()) if path.is_dir() else path.stat().st_size
             leftovers.append({"path": str(path.relative_to(work.root)), "bytes": size})
     started = datetime.fromtimestamp(work.started.stat().st_mtime).astimezone().isoformat(timespec="seconds")
-    return {"dir": str(work.root), "results_dir": str(work.results), "started": started, "resumed": resumed,
-            "leftovers": leftovers}
+    return {"dir": str(work.root), "results_dir": str(work.results), "session": work.settings()["session"],
+            "started": started, "resumed": resumed, "leftovers": leftovers}
 
 
 def main(argv=None):
@@ -164,7 +170,7 @@ def main(argv=None):
             hint = "pdftotext and pdfinfo (poppler-utils) are needed to check PDFs: tell the user, install it only on their OK."
         downloads = resolve_downloads(args.downloads)
         facts = {"config": config_summary(conf), "poppler": poppler, "downloads_dir": downloads,
-                 "opencli": opencli_status(), "session": SESSION, **prepare_dir(run.Work(args.dir), downloads)}
+                 "opencli": opencli_status(), **prepare_dir(run.Work(args.dir), downloads)}
         cli.emit({"code": code, **({"hint": hint} if hint else {}), **facts})
         return cli.OK if code == "ok" else cli.ACT
 

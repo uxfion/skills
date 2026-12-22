@@ -256,6 +256,14 @@ class Fetch(unittest.TestCase):
         run.label(self.work, "a", "Published-Example", "the publisher's page")
         self.assertEqual(sorted(h["slug"] for h in run.open_handoffs(self.work) if h["kind"] == "label"), ["b", "e"])
 
+    def test_a_wanted_preprint_is_fetched_before_any_page_is_opened(self):
+        """The publisher's page of an arXiv DOI is arXiv's own: nothing to log in to, and a tab the user sees jump (2026-12)."""
+        wanted = self.result("w", doi="10.48550/arXiv.2401.00001", wanted="preprint", links=[self.link("/paper.pdf", "preprint")])
+        only = self.result("o", doi="10.48550/arXiv.2401.00002", links=[self.link("/paper.pdf", "preprint")])
+        code, lines, err = self.fetch("--pass", "1", wanted, only)
+        self.assertEqual(self.events("try"), [("w", "preprint", "ok"), ("o", "preprint", "ok")], err)
+        self.assertFalse((self.tmp / "state.json").exists() and "doi.org" in (self.tmp / "state.json").read_text(), "no page opened")
+
     def test_an_arxiv_link_is_fetched_at_its_latest_version(self):
         known = "https://arxiv.org/pdf/2303.11366v2"
         self.scene({"pages": {u: {"viewer": b64(pdf(f"{TITLE}\nWei Liu\narXiv:{u[22:]} [cs.AI]"))}

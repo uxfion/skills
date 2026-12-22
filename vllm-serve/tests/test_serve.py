@@ -142,6 +142,20 @@ class Pieces(unittest.TestCase):
             self.assertIsNone(S.own_cuda(str(Path(d) / "elsewhere" / "bin" / "vllm")))
             self.assertEqual(env["LD_LIBRARY_PATH"].split(":")[0], str(cuda / "lib"))
 
+    def test_a_cuda_12_environment_uses_its_own_runtime(self):
+        """No toolkit in it, but pip's CUDA runtime: FlashInfer preloads CUDA_LIB_PATH/libcudart.so.12, and without the
+        variable /usr/local/cuda's, a second CUDA beside PyTorch's (2026-12, a cu129 build on a CUDA 12.8 system)."""
+        with tempfile.TemporaryDirectory() as d:
+            lib = Path(d) / "vllm" / "lib" / "python3.12" / "site-packages" / "nvidia" / "cuda_runtime" / "lib"
+            vllm = Path(d) / "vllm" / "bin" / "vllm"
+            self.assertIsNone(S.own_runtime(str(vllm)))
+            lib.mkdir(parents=True)
+            (lib / "libcudart.so.12").write_bytes(b"")
+            self.assertEqual((S.own_cuda(str(vllm)), S.own_runtime(str(vllm))), (None, lib))
+            system = {"CUDA_HOME": "/usr/local/cuda", "CUDA_PATH": "/usr/local/cuda", "CUDA_LIB_PATH": "/usr/local/cuda/lib64"}
+            env = S.server_env(system, {"env": {}}, offline=False, runtime=lib)
+            self.assertEqual((env.get("CUDA_HOME"), env.get("CUDA_PATH"), env["CUDA_LIB_PATH"]), (None, None, str(lib)))
+
     def test_unversioned_names_point_into_the_environment(self):
         with tempfile.TemporaryDirectory() as d, Env(XDG_STATE_HOME=str(Path(d) / "state")):
             lib = Path(d) / "cu13" / "lib"
