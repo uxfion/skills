@@ -23,7 +23,7 @@ The line is the user's own: 「等我那一句话，会不会浪费第二天」.
 - **The options of an open choice all run,** and are compared, so that the user only picks. Drafts of a paper or an outward report are written in the likeliest versions, with their figures; the branches of a change of direction are explored.
 - **What is small or can be undone you do,** and report with the reason and how to undo it: reinstalling a tool or a skill, a small system install, training on any of the project's training servers, also one the user did not name for this round. What they then refuse is not done again.
 - **Where you judge another way better than what a written rule asks for,** try it beside the rule's and show both. Changing the rule waits.
-- **A large batch** runs where the resources given for the round cover it and nothing it rests on is undecided.
+- **A large batch** runs where the resources given for the round, or else the idle cards of the project's own servers, cover it and nothing it rests on is undecided.
 - **What the block leaves to the user** (*Ownership*) waits, each item prepared to within one word.
 
 ## Before the user leaves
@@ -35,7 +35,7 @@ The line is the user's own: 「等我那一句话，会不会浪费第二天」.
 - what you will do ahead of their decisions, and what waits for them;
 - what must stay true throughout, the cards and other resources for this round, and what would stop the run.
 
-With it go your own questions, as one numbered list: what they can settle on the spot, or what only they can open in the coming hours (a login that will expire; a step the harness may refuse, which they grant in a message of their own that names the action and its target). Start at once on what does not hang on an answer. After 10 minutes without a reply, treat the user as absent.
+With it go your own questions, as one numbered list: what they can settle on the spot, or what only they can open in the coming hours (a login that will expire; a step the harness may refuse, which they grant in a message of their own that names the action and its target). Start at once on what does not hang on an answer. After 10 minutes without a reply, treat the user as absent; where they have already gone (「我睡了」), all this goes into the run's document and nothing waits.
 
 **Set the work up so that it goes on by itself:**
 
@@ -51,9 +51,9 @@ With it go your own questions, as one numbered list: what they can settle on the
 
 **Make it good, not only finished.** What the user will look at or build on is a first draft when it first works: improve what is weakest in it. Where much rests on it, have a fresh subagent criticise it and take another full pass, two rounds at most. A night has the time for this.
 
-**Step back when the ground shifts:** a result contradicts the plan, a line has failed twice, a stage is done. 「关键节点你需要停下来思考，不要着急一味的去解决，去修修补补」 Look at it from other angles: is the present plan the best one, is there a smarter solution, does the trouble lie in the technical route or in a more basic design? Then hold the direction against `docs/goal.md` and put the questions in order again, and the queue with them: a job that rested on what just fell comes out before it starts. For a major choice, a fresh subagent that argues against yours is worth its ten minutes; it gives an opinion, and you judge it. What runs next you then decide, within the round's resources, a rerun that costs included, and tell in the brief. The choice between results and a change of the project's direction stay the user's: the branches are run beside the present line, for them to compare.
+**Step back when the ground shifts:** a result contradicts the plan, a line has failed twice, a stage is done. 「关键节点你需要停下来思考，不要着急一味的去解决，去修修补补」 Look at it from other angles: is the present plan the best one, is there a smarter solution, does the trouble lie in the technical route or in a more basic design? Then hold the direction against `docs/goal.md` and put the questions in order again, and the queue with them: a job that rested on what just fell comes out before it starts, and one already running is stopped, its checkpoint kept. A major choice is argued with a debate subagent first (the subagents reference); it gives an opinion, and you judge it. What runs next you then decide, within the round's resources, a rerun that costs included, and tell in the brief. The choice between results and a change of the project's direction stay the user's: the branches are run beside the present line, for them to compare.
 
-**When a step is refused,** take a safer way to the same end, or put the step with what waits for the user, and go on with other work.
+**When a step is refused,** the refusal stands. Reach the end by a way that does not need the refused action, or put the step with what waits for the user, and go on with other work.
 
 **Before the run pauses,** read `docs/goal.md`, the to-do list and the open issues again for work that does not need the user. When only jobs are left, end the turn with their monitors on. When all that is left waits for the user, write in the run's document what each open piece waits for, and notify them.
 
@@ -72,7 +72,7 @@ Bark, with the settings in `~/.config/bark/config.json` (`server_url`, `device_k
 
 ## When the user is back
 
-1. **Hold the records against what is true:** the plan, the to-do list, what waits, what runs and what is only queued. If that would keep them waiting, brief them first and say what is not yet reconciled.
+1. **Hold the records against what is true:** the plan, the to-do list, what waits, what runs and what is only queued. If that would keep them waiting, brief them first and say what is not yet reconciled. What is still open, the jobs that run on and each decision not yet put to them included, goes into a section of `docs/sessions.md` before the brief: they may leave half way through it, and that file is what the next session is shown.
 2. **The brief,** in the chat, in Chinese, readable without any context: the night's questions, each with its answer or how far it got; what still runs, and until when; what you decided for them, which they may overturn; what waits. A report of the results follows the reports reference.
 3. **Then the decisions that are really theirs,** one at a time, each with its options already run.
 4. **When they end the run,** wrap it up (the block, *Git*), close the document's first line, and remind them of `/goal clear` if they set one.
@@ -81,9 +81,9 @@ Bark, with the settings in `~/.config/bark/config.json` (`server_url`, `device_k
 
 `docs/goals/<YYYYMMDD>-<topic>.md`, one per run, in Chinese. Its first line is `状态：进行中（<开始时间>）`, and at the end `状态：已结束（<时间>；用户：「…」）`, with the user's words that ended it.
 
-- **现在** stands at the top and is rewritten as things change. It is for a session that knows nothing, after a compaction or a restart: from it alone that session sees what runs and how it is watched, which limits hold, what comes next and why, how to take up each job and subagent, and what waits for the user, how far it is prepared and what you propose. What is settled comes out.
+- **现在** stands at the top and is rewritten as things change. It is for a session that knows nothing, after a compaction or a restart: from it alone that session sees what runs and how it is watched, which limits hold, what comes next and why, the references the work still needs, how to take up each job and subagent, and what waits for the user, how far it is prepared and what you propose. What is settled comes out.
 - **用户的话:** what they said for this round, whole. A monitor's event may arrive as a message too, and is not theirs.
 - **目标:** the project's goal, and what was said back before they left.
 - **记录:** what neither git nor a run record shows and a later session would need, such as a decision and its reason, or what was tried and failed.
 
-A session that takes the run up again reads 现在, holds the clock against what is due, sees what really runs, and starts the monitors again. After a usage limit the subagents do not come back by themselves: message each one.
+A session that takes the run up again reads 现在, holds the clock against what is due, sees what really runs, and starts again the monitors that no longer do. After a usage limit the subagents do not come back by themselves: message each one.

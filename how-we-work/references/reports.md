@@ -105,7 +105,7 @@ A report lives at `reports/<YYYYMMDD>/<task>/`, opens from there with nothing fr
 
 ## Handing over, and after
 
-**Before handing over,** read the source once, for tone as well as content, and check the page with the lightest thing that can show the fault: a search or a parse finds a missing file, an anchor with no target, a class that applies its own name, a row short of cells. Render once, at the very end and where a browser is already on the machine, only what the eye alone can judge: a new layout, a diagram, a scripted control. Say whether it was rendered. Nothing is installed for this. Whether the page looks good is the user's judgement.
+**Before handing over** comes the second round the block asks for: read the source through once, for tone as well as content, and check the page with the lightest thing that can show the fault: a search or a parse finds a missing file, an anchor with no target, a class that applies its own name, a row short of cells. Render once, at the very end and where a browser is already on the machine, only what the eye alone can judge: a new layout, a diagram, a scripted control. Say whether it was rendered. Nothing is installed for this. Whether the page looks good is the user's judgement.
 
 **A page the user has seen is a snapshot.** What is wrong or new decides:
 

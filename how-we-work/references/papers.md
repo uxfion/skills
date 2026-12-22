@@ -8,7 +8,7 @@ trigger: "Writing or changing a manuscript, its figures or tables, a cover lette
 
 The paper goes out under the user's name, to a reviewer who sees the paper and nothing else. So the reader meets one finished piece of work, what it states is what was done, and every change you make stays visible until the user has read it.
 
-From the reports reference, *What the page claims* and *One voice* hold here too, and ids, paths and version labels of the project never enter the manuscript. Citations, and what a sentence says a cited paper showed, follow the literature reference.
+From the reports reference, *What the page claims* and *One voice* hold here too (read those two sections), and ids, paths and version labels of the project never enter the manuscript. Citations, and what a sentence says a cited paper showed, follow the literature reference.
 
 ## One whole
 

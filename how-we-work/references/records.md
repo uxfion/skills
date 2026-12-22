@@ -17,7 +17,7 @@ A later session starts with no memory of this one, and the user comes back to a 
 
 The other files there belong to the references that name them. A project may add fields. These templates are in Chinese; a record that only agents read is kept in English, with the same fields.
 
-**A session that closes, or turns to other work, before its own is done** leaves a section in `docs/sessions.md` on how to take it up; the sync names it to the next session. An unattended run keeps this in its own document.
+**How to take work up again** stands in a section of `docs/sessions.md`, which the sync names to the next session. Work that a session cut off without warning would lose sight of (a survey, a long batch) gets its section when it starts; a session that closes, or turns to other work, before its own is done leaves one. An unattended run keeps this in its own document while it is on.
 
 ## What goes in
 
@@ -50,6 +50,6 @@ While it is being built, an error in it is corrected in place. Once built it is 
 A statement that no longer holds is one of two cases, told apart by whether it was true, or was the decision, when it was written:
 
 - **Out of date: the text stays and says what replaced it.** A document gets the dated line above; an entry gets its pointer. A dated report stays as written, and what was learned later goes into a new one.
-- **It never held: the statement comes out and the correct one stands in its place,** with a dated line under it saying that an earlier statement here was wrong and what showed it, without repeating it. A later session takes the records as true and builds on them, going further wrong with each step. So first list what rested on it (for data or a run, the experiments reference, *When something turns out wrong*), then correct every place that says it or relies on it, in the project's documents and the memory, logs, decisions and frozen specs included. A decision that rested on it is reopened with the user as a new entry. Two things keep the sentence: a report the user has seen, where it is marked (the reports reference, *Handing over, and after*), and the session transcripts and git history.
+- **It never held: the statement comes out and the correct one stands in its place,** with a dated line under it saying that an earlier statement here was wrong and what showed it, without repeating it. A later session takes the records as true and builds on them, going further wrong with each step. So first list what rested on it (for data or a run, the experiments reference, *When something turns out wrong*), then correct every place that says it or relies on it, in the project's documents and the memory, logs, decisions and frozen specs included. A decision that rested on it is reopened with the user as a new entry. Until a rerun has given the right result, the statement is marked in doubt, dated, and corrected once it is there. Three things keep the sentence: a manuscript, whose change is the user's to decide (the papers reference, *Presenting the method*); a report the user has seen, where it is marked (the reports reference, *Handing over, and after*); and the session transcripts and git history.
 
 Say in the chat which case it was and where the text changed.

@@ -4,22 +4,9 @@
 
 ## 现在
 
-- **在做**：第 12 项，拿三件真事走查整套；然后第 13 项（其他 skill 的规则文字）、第 14 项（开着的 how-we-work issue）。
-- **接着做**：后面的一份一份来，重写、辩论、验收、提交都做完，再开下一份；做完一份勾一份。
-  - [x] 1–3. `records`、`layout`、`project-rules`（带上 issue `20261208-how-we-work-session-state`、`20261222-how-we-work-user-words-over-recorded`、`20261208-how-we-work-task-scratch-and-worker-briefs`）
-  - [x] 4. `experiments`
-  - [x] 5. `training-servers`
-  - [x] 6. `reports`
-  - [x] 7. `papers`
-  - [x] 8. `literature`
-  - [x] 9. `adopting`
-  - [x] 10. `maintaining`
-  - [x] 11. `SKILL.md`、`hww.py` 的提示文字
-  - [ ] 12. 走查三件真事（spec 七节）：跑一个实验并写进组会页；一次文献调研；无人值守一夜后交接
-  - [x] 13. 其他 skill 的规则文字，一个 skill 一次（spec 六节第 8 条、待办 B6）
-  - [x] 14. 开着的 how-we-work issue，逐张掂量
-- **每一份怎么做**：动笔前对标尺（`docs/design-principles.md` §1，要读的整篇读过，压缩后重读）；先问它有没有必要是一份参考，再从头写，不打补丁；稍微要紧的和 debate subagent 讨论，它在后台想，main agent 同时动手，不停下来等；写完自己对标尺过一遍，再交给 debate subagent 对标尺验收，它说的核实后由 main agent 取舍；跑两项测试（并排跑），写决定，提交到本地。
-- **这次运行按仓库里的新版做**：`how-we-work/references/unattended.md`，不是装好的旧版；压缩后重读的也是它。用出来的问题记在下面「试用新版 `unattended`」。
+- **14 项都做完、提交在本地**：`records`、`layout`、`project-rules`（撤掉）、`experiments`、`training-servers`、`reports`、`papers`、`literature`、`adopting`、`maintaining`、`SKILL.md` 和脚本文字、三件真事的走查、其他五个 skill 的规则文字、开着的六张 how-we-work issue。决定 D20261222-22 到 -27。
+- **整套又合起来验收过一次**（D20261222-28），记忆里的状态文件也理过了。手上没有不用等用户就能做的事了。
+- **这次运行按仓库里的新版做**：`how-we-work/references/unattended.md`，不是装好的旧版；压缩后重读的也是它。改文字之前重读标尺（`docs/design-principles.md` §1）。
 - **守住的**：不推送、不重装（用户：「先不重装」）；不改设计原则和全局指令；通用块只改指向参考的那几行，内容要改的写进下面「等用户的」；不动其他项目的文件；仓库是公开的，提交前扫一遍个人信息；用户定过的不丢，意思有变的记进「替用户定的」。
 - **断了怎么接**：读这一节，`git log` 看做到哪；debate subagent 不用接，重开一个。
 
@@ -27,6 +14,7 @@
 
 - 推送（公开仓库，要当轮的话）和重装。
 - 通用块一句（「原话记得太多」，你标过「超重要」）：现在是「The user's words are recorded whole beside the decision they led to, voice-input errors corrected, nothing added.」，提议改成「The user's words that settled, required or corrected something are recorded whole beside what they led to, voice-input errors corrected, nothing added; a passing question or a plain yes is not.」中文：促成决定、提出要求或纠正做法的话，整句记在它引出的东西旁边；随口的提问和单纯的「可以」不记。
+- 通用块第二句：会话开头现在读待办，提议加上目标：「reads `docs/goal.md` and the to-do list (`docs/todo.md`)」。理由：平时的会话被待办牵着走，「推着项目往目标走」只写在无人值守一节里。加两个词。
 
 ### 替用户定的
 
@@ -34,6 +22,12 @@
 - **记录的格式移到 `how-we-work/assets/` 九个模板**，新建时复制；参考里不再有条目模板和长示例。
 - **会话状态用 `docs/sessions.md`**，一个会话一节，做完就删：用户在 hc_deduction 点过头的形状。debate subagent 主张改用任务目录里的 `TASK.md`，没采纳：那个目录不进 git，丢了状态就没了，也看不到全貌。
 - **用户的话记什么**：定了事、提了要求、纠正了做法、以后都算数的才记；随口的提问、单纯的「可以」、想过没下文的不记。
+- **`experiments` 加了两节**：探索和确证分开；先管该跑什么（先验尺子、开跑前说清结果会改变什么、没有更好的可跑时空卡重复当前最好的）。依据是两个项目各自补写的规矩，没有用户原话的几句在来源文件里注明了。
+- **通用块给 `training-servers` 单独一行**；块从 2487 词到 2502 词。
+- **`papers` 加一句**：结果还撑不起的说法记成待办里要跑的实验，在那之前正文只写结果撑得起的。
+- **五个 skill 同时派出的都改成最多 8 个**，去掉写死的模型名，一两件时自己做。
+- **`hww.py sync` 多报两种情况**：没做完就停下的会话；会挡住 `AGENTS.md` 的 `CLAUDE.md`。`watch.py` 不再把已退出的僵尸进程当成活着。
+- 每一条都能用 `git revert` 撤回对应的提交。
 
 ## 用户的话
 
@@ -68,12 +62,15 @@
   - 会话状态：两个项目没有规则也各自建了同一种文件，缺的是一个固定的地方。看法：给它一个地方，做完就删。
 - 20:24 分组定下来：用户让我按自己的判断。前三份一起，后面的各自单独做；理由见「在做」。
 - 20:29 三份初稿写完，`how-we-work/assets/` 新增九个记录模板；通用块两行触发条件改了，rev .19。留给第 10、11 步：`maintaining` 写明模板是新文件的来源、格式变了各项目已有的开头也要改；`SKILL.md` 提到 `assets/`。
+- 20:37 第 1–3 份做完并提交（D20261222-22）。`experiments` 的辩论证据核过：一个项目没过的候选里近一半死在没有信号读得出好坏；两个项目的 README 早已不是「一遍读完」的长度。
+- 20:42 第 4、5 份做完并提交（D20261222-23）。
+- 20:47 第 6–11 份做完并提交（D20261222-24、-25）。两张 `watch.py` 的 issue 顺手处理了。
+- 20:50 第 13、14 项做完（D20261222-26）：六张 how-we-work issue 都已处理，等重装后在项目里看到照做再关。第 12 项三个走查在跑。
+- 20:52 第 12 项做完（D20261222-27）。最重的发现：运行结束或会话被掐断时，没有东西把下一个会话带到没做完的事上，已补。
+- 20:56 整套合起来验收，做完并提交（D20261222-28）。规范检查从 24 秒降到 10 秒。
 
 ### 试用新版 `unattended`
 
 - 停下来等：派出 debate subagent 后结束了那一轮，手上明明还有能做的（用户：「你为什么主进程这边不动？」）。*Keep the cards and yourself at work* 写得清楚，是没照做；「只剩任务在跑才结束这一轮」没有歧义。先不改文字，再犯一次再看。
 - 开跑前没把要回答的问题说给用户听，直接动手了。原因：用户把「下一步吧」和「无人值守」写在同一句里，main agent 当成已经说定。20:32 补说。文字同样清楚，先不改。
-- 20:37 第 1–3 份做完并提交（D20261222-22）。`experiments` 的辩论证据核过：一个项目没过的候选里近一半死在没有信号读得出好坏；两个项目的 README 早已不是「一遍读完」的长度。
-- 20:42 第 4、5 份做完并提交（D20261222-23）。
-- 20:47 第 6–11 份做完并提交（D20261222-24、-25）。两张 `watch.py` 的 issue 顺手处理了。
-- 20:50 第 13、14 项做完（D20261222-26）：六张 how-we-work issue 都已处理，等重装后在项目里看到照做再关。第 12 项三个走查在跑。
+- 走查里发现、已经改进新版的：用户一句「我在线了」就结束运行，没做完的事没有落进下一个会话会看的文件；没说资源时用什么；用户已经走了还要不要等 10 分钟；「重新开监控」没说只开已经停掉的。

@@ -14,16 +14,16 @@ Contents: exploring or confirming · what runs next · one line, one directory �
 
 The two need different rigour, and the experiment's README says which it is. In both, the outputs are looked at, data in two roles is checked for a leak, and what is compared runs along one path.
 
-- **Exploring finds where to go:** several routes side by side that differ in kind, one pass each, in the cheapest setup that can still show the difference. The spread of the base is measured once, early: a gain enters the method when it exceeds that spread, and a route that lost one pass is parked, not refuted. Nothing of it is reported as a finding.
+- **Exploring finds where to go:** several routes side by side that differ in kind, one pass each, in the cheapest setup that can still show the difference. The spread of the base (the range of its score over a few seeds) is measured once, early: a gain that exceeds it enters the method for now, to be confirmed with the whole, and a route that lost one pass is parked, not refuted. What exploring found is shown as a direction, with the number of runs behind it, a meeting's page included, and not as a finding.
 - **Confirming shows that something holds:** the method stands still, and all of *What a result may claim* applies, over several seeds and on cases that did not pick the winner; where there are too few cases for that, the claim says so. Repeats belong here, since while the method still changes, each change throws them away.
 
 ## What runs next
 
-**The goal decides, not what is at hand.** Rank the open directions together by what `docs/goal.md` still lacks; while the method still changes, our own ideas come first and repeats last. Before a run, name what its result will change and how each outcome will be read; a run that changes nothing is not started. When the run that matters most is not ready, making it ready is the next job, and one that merely is ready does not take its place.
+**The goal decides, not what is at hand.** Rank the open directions together by what `docs/goal.md` still lacks; while the method still changes, our own ideas come first and repeats last. Before a run, name what its result will change and how each outcome will be read; a run that changes nothing is not started. Where the results are for a page or a meeting, read the reports reference before the runs start: which cases are saved, the random and the failed ones among them, is settled then. When the run that matters most is not ready, making it ready is the next job, and one that merely is ready does not take its place.
 
 - **The measure before the method.** Try a new measure and its pass line on answers you know: the input untouched, a worsened one, a case known to be good. Where doing nothing passes, or the good case fails, repair the measure first, since every verdict made with it falls with it. What the data cannot measure is put to the expert or the user early, while exploring goes on with what can be read.
 - **A doubt whether an idea will work is a reading to take,** where the test is cheap, and not a reason to leave it out.
-- **A run that ends is half the work.** Look, write the verdict and what explains it, search the literature where the result raises a question, bring the line's node in `docs/exploration-tree.md` up to date, and choose again across all open directions, with the reason in its 选择记录.
+- **A run that ends is half the work.** Look, write the verdict and what explains it, search the literature where the result raises a question, bring `docs/exploration-tree.md` up to date, the line's node and the 现在 at its top (a missing record file is copied from the skill's `assets/`), and choose again across all open directions, with the reason in its 选择记录.
 - **The queue is several deep,** so that a card goes from one run to the next. How a long run is launched and watched, on this machine too, is in the training-servers reference (*Launching*, *Watching*).
 - **Where part works and part fails, go on with what works** and park the rest, with what would reopen it. When a whole line has stopped paying, say so first, with the numbers and what the main line still lacks: closing a direction is the user's decision, parking a part is yours.
 
@@ -43,7 +43,7 @@ The two need different rigour, and the experiment's README says which it is. In 
 
 **A run's record,** `runs/<YYYYMMDD-HHMM>.json` or what the project's scripts write, lets anyone say later exactly what ran:
 
-- the command, its start and end, and whatever can change under a comparison: the upstream commit, the config and the data by checksum, the host and GPU; for model calls the model snapshot, the effort and the harness version, since a harness can update itself in the middle of a campaign;
+- the command, its start and end, and whatever can change under a comparison: the commits of upstream and of our own code, the config and the data by checksum, the host and GPU; for model calls the model snapshot, the effort and the harness version, since a harness can update itself in the middle of a campaign;
 - what the run did not do, so that no report presents it as done;
 - where a run is many independent units (a case, a model call), a small record for each;
 - its status: `running`, `done`, `failed` or `interrupted`. Failed and interrupted runs are kept. A run resumed from its checkpoint is the same run and lists each interruption; a host that went down is `interrupted`, never a failure of the method.
@@ -84,7 +84,7 @@ A conclusion says what was checked, and stops there.
 
 - **"This helps" rests on a control,** the same run with only that ingredient removed, beside a few simple references (the released weights, the input unchanged). A result better than expected, or two methods that come out identical, is reported as unexplained until a mechanical cause was looked for.
 - **A difference smaller than the run-to-run spread is a tie.** The spread is measured over seeds or repeats before a verdict is reported; a verdict from one run may rest on the luckiest one. Asked before that, give the number, how many runs it rests on, and that it is open.
-- **A baseline is a method we ran:** public training code, retrained on our data under our protocol. A number from a paper is not a row of the comparison, and a method found in a survey is tried on our data before it is recommended or dismissed.
+- **A baseline is a method we ran:** public training code, retrained on our data under our protocol. A number from a paper is not a row of the comparison, and a method found in a survey is tried on our data before it is called better or ruled out.
 - **Candidates are compared along one path,** the same cases, display, scale and scoring. Any other difference between the arms goes into the README when it is found.
 - **The task the user stated decides.** A stand-in measure may guide the search; it does not pick the winner.
 - **Data in two roles is a leak until checked:** cases that trained a model, stood in a prompt, chose the target or picked the version do not also score the result.
@@ -101,5 +101,5 @@ A conclusion says what was checked, and stops there.
 ## Environment and upstream code
 
 - **Each experiment owns its environment,** fixed once it has run; a new one costs seconds from uv's cache. For GPU software every version is pinned in the first install, the CUDA build by name, one build per environment. An environment is rebuilt where it is needed, never moved or copied, since it holds absolute paths.
-- **Upstream code has two copies.** `repos/<repo>/` is the reference, a full clone kept current with `git pull`; nothing runs there, and nothing is added but the pretrained weights below. An experiment clones its own straight into its directory (`git clone ../../repos/<repo> <repo>`), checks out the commit it needs, names it in the README, and commits its changes in the copy's own git.
+- **Upstream code has two copies.** `repos/<repo>/` is the reference, a full clone kept current with `git pull`; nothing runs there, and nothing is added but the pretrained weights below. An experiment clones its own straight into its directory (`git clone ../../repos/<repo> <repo>`), checks out the commit it needs, names it in the README, and commits its changes in the copy's own git; so may a subagent, since the block's rule on git is about the project's own history.
 - **Weights stay with the code that uses them:** pretrained ones where their repository expects them, reached from an experiment's copy by a hard link; trained ones in their experiment.

@@ -227,12 +227,12 @@ class Help(unittest.TestCase):
 
 
 class Runtime(unittest.TestCase):
-    def test_against_the_fake_service(self):
-        for skill in SKILLS:
-            with self.subTest(skill=skill):   # one skill's broken fixture does not stop the next
-                for cases in getattr(fixture(skill), "CASES", [fixture(skill)]):
-                    with tempfile.TemporaryDirectory() as tmp, cases.env(Path(tmp)) as env:
-                        self.check(skill, cases, Path(tmp), env)
+    """Against the fake service, a test per skill: they share nothing, so main() runs each in a process of its own."""
+
+    def against_the_fake_service(self, skill):
+        for cases in getattr(fixture(skill), "CASES", [fixture(skill)]):
+            with tempfile.TemporaryDirectory() as tmp, cases.env(Path(tmp)) as env:
+                self.check(skill, cases, Path(tmp), env)
 
     def check(self, skill, cases, tmp, env):
         with self.subTest(skill=skill, case="every thing done: stderr empty"):
@@ -265,5 +265,23 @@ class Runtime(unittest.TestCase):
             self.assertEqual(json.loads(done.stderr.splitlines()[-1])["code"], case["code"])
 
 
+for _skill in SKILLS:
+    setattr(Runtime, f"test_{_skill.replace('-', '_')}", lambda self, skill=_skill: self.against_the_fake_service(skill))
+
+
+def main():
+    """Every part at the same time, each part's output whole; with arguments, unittest's own command line."""
+    if len(sys.argv) > 1:
+        return unittest.main()
+    parts = ["Static", "Help", *(f"Runtime.{name}" for name in dir(Runtime) if name.startswith("test_"))]
+    with concurrent.futures.ThreadPoolExecutor(len(parts)) as pool:
+        done = list(pool.map(lambda part: subprocess.run([sys.executable, __file__, part], capture_output=True, text=True), parts))
+    for part, result in zip(parts, done):
+        print(f"== {part}: exit {result.returncode}\n{(result.stdout + result.stderr).strip()}")
+    failed = [part for part, result in zip(parts, done) if result.returncode]
+    print(f"\n{'FAILED: ' + ', '.join(failed) if failed else 'OK'} ({len(parts)} parts)")
+    return 1 if failed else 0
+
+
 if __name__ == "__main__":
-    unittest.main()
+    sys.exit(main())

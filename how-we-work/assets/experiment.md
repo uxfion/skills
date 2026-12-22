@@ -4,7 +4,7 @@
 
 **Conclusion.** <By the criterion below: what held, what did not, what was looked at and what was only generated. While it runs: what is known so far.>
 
-**Next.** <Which earlier judgement this corrects, what the weakest link is now, what should run next.>
+**Reflection.** <Which earlier judgement this corrects, and what the weakest link is now. What runs next is chosen in the exploration tree.>
 
 **Purpose.** The user, <date>: 「<their words>」. <The question, and what each answer changes.>
 

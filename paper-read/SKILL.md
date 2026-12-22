@@ -108,6 +108,7 @@ You are paper-read's reader. <paper-read> is <this skill's directory>. Start eve
 Papers with notes: <citation key · title, one a line>. [Compare with: <the notes the open problems bear on>.]
 [Our open problems (<project>): <each in one or two lines: the problem; why it stands; what is missing; what has been tried, or none; where it is stated>.]
 [Important: <why: the project will rely on it, reproduce it, or compare against it>. Look for later work.]
+[Code: <the clone's path>, at <commit>. Read the paper against it: where each piece lives, the settings the paper leaves unsaid, where the two differ.]
 ```
 
 - **Papers with notes**: `p2z.py search --all-fields 论文笔记 | jq -r '"\(.citationKey) · \(.title)"'`.

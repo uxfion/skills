@@ -26,7 +26,7 @@ By the time to the result, set-up and transfer included: a job goes to a server 
 
 ## GPUs
 
-- **Read `nvidia-smi` with the process owners before every start.** Take idle cards, sampled a few times a minute apart, since a card between two runs of its owner's job looks idle. Other people's jobs come first, and the user's jobs from other projects; leave every process you did not start. Sharing a busy card is the user's call for that run.
+- **Read `nvidia-smi` with the process owners before every start.** Take idle cards, sampled a few times a minute apart, since a card between two runs of its owner's job looks idle. Other people's jobs come first, and the user's jobs from other projects; leave every process you did not start. Sharing a busy card is the user's call for that run; where someone's job lands on the card you are using, move yours at its next checkpoint.
 - **A job that stopped is restarted once its stop is understood.** A fault of its own is repaired. A kill by someone else may be a mistake the first time, and the job is resumed once; killed a second time, they need the card: give it up and go on elsewhere. Every kill goes into the run record: when, which card, what was lost.
 - Where several agents of the project start jobs, the main agent assigns the cards.
 
