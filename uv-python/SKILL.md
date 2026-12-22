@@ -17,14 +17,7 @@ Use `uv` exclusively. Never use pip, pip3, pip-tools, poetry, virtualenv or cond
 
 ## Project (has `pyproject.toml`)
 
-- Init new project: `uv init`
-- Add dep: `uv add <package>`
-- Add dep with extras: `uv add "package[extra]"`
-- Add dev dep: `uv add --dev <package>`
-- Remove dep: `uv remove <package>`
-- Sync env: `uv sync`
-- Run script: `uv run <script>.py`
-- Run module: `uv run -m <module>`
+Dependencies change through `uv add` and `uv remove`, never by hand, and everything runs through `uv run`.
 
 ## Standalone Script (reusable script outside a project)
 
@@ -58,13 +51,3 @@ uv run --no-project - <<'PY'
 <script>
 PY
 ```
-
-## Other Commands
-
-- Run with an extra package ad-hoc: `uv run --with <package> <script>.py`
-- Run a tool temporarily: `uvx <tool>`
-- Install a tool globally: `uv tool install <tool>`
-- Run with specific Python version: `uv run --python 3.10 <script>.py`
-- Install a specific Python version: `uv python install 3.12`
-- Create a virtual environment: `uv venv`
-- Install from requirements.txt: `uv pip install -r requirements.txt`

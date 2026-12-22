@@ -26,7 +26,7 @@ Read `common.md` and every reference first: each of the project's old rules is j
   |---|---|
   | The common block or a reference now says it | Dropped from the project |
   | A fact of this project (its task, data, hosts, paths, dated cases) | The document of its kind: the README, the servers file, `docs/goal.md`, the findings. A fact one kind of work needs every time goes with that kind's rules |
-  | A rule that only this project needs | The rules file or a convention file, as the block's *How a rule grows* gives them and the project-rules reference shows by example. Where it departs from a common rule, it says which and why |
+  | A rule that only this project needs | The rules file or a convention file, as the project-rules reference says, with examples. Where it departs from a common rule, it says which and why |
   | A rule that looks general and that the common rules do not have | Kept as the project's rule, in the place the row above gives, and named in the brief to the user. It reaches the common rules when the skills repository's session reconciles the projects (the maintaining reference), not from inside the project |
   | The user's global instructions, or one of their skills, already say it | Dropped from the project, with what says it named |
   | Overtaken by something the user said later | Dropped, with the later statement named in the accounting |

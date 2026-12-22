@@ -29,31 +29,54 @@ When a rule is added or changed on the user's word, their words go here in the s
 
 ## common block
 
-The block quotes the user only where the words are content of a rule (a question to answer, example messages, the phrases that switch an unattended run). The exchanges it was made from are in `docs/decisions/` and in the archived issue `docs/issues/archive/20261110-how-we-work-fixed.md`.
+The block quotes the user only where the words are content of a rule (example messages, the phrases that switch an unattended run). The exchanges it was made from are in `docs/decisions/` and in the archived issue `docs/issues/archive/20261110-how-we-work-fixed.md`.
 
-### Principles
+### The block as a whole
 
-- **The work is held to the same standard as what it builds … each done by the lightest means that settles it** (D20261130-12; the same sentence in `docs/design-principles.md` §3)
+- **The five sections: Ownership, Before you start, Working with the user, Doing the work, Maintaining the project** (D20261222-8)
+  - 2026-12-22: 「我觉得整个 section 的结构需要设计一下。要给模型、给 harness 建立一个归属感，让它有这个责任」; of the old first headings: 「你就是要你带入到把这个文件作为各个项目的 agents.md。在项目的 agents.md 里，你不会上来就说"how we work"，然后再说"who decides what"，你肯定要把重要的归属问题放在前面去讲」
+  - "You own the outcome" and what it takes: Anthropic's *How the Claude Code team does code review* has "Owning the outcome" (there of the person who ships); the prompt audit asks that an identity line comes with its quality bar.
+  - 2026-12-22: 「我们这么在意、这么去打磨 common 块，实际上它和 claude.md 完全是同一级别的。你就把它当做 claude.md 去看待，然后去全面地优化它」, naming *Rethinking Claude Code best practices*, *Unhobbling agent harnesses* and *A practical guide to shipping with Claude Code* as what to hold it against, with the official docs.
+- **On the way, give a short update when you start a major new part, change your plan or launch something slow** (D20261222-8)
+  - Anthropic's words, *Prompting Claude Opus 5.6*, *Ask for progress updates*.
+- **What stands in it** (D20261222-5)
+  - 2026-12-22, asked whether the block would meet what the official docs ask of an instructions file: 「我想知道，通用快以后会变成 agents.md，是否符合官方最佳实践或者官方文档里面的要求？或者说，它里面的叙述是否是最优的？」; 「实际上就是和CLADUE.md同级别」; of the lean draft: 「可以，用精简稿换掉，记得对照四原则再过一遍」
+
+### Doing the work (*Principles*, then *How the work is done*, until 2026-12-22)
+
+- **Check in proportion** (D20261222-4)
+  - The first three sentences and the second round are from Anthropic's Opus 5.6 guide (`claude.dev/blog/getting-the-most-out-of-opus-5-6`), the evidence with the result from Claude Code's best practices. The user's leaning is under the next entry.
+
+- **Take the simplest approach that meets the task, by the lightest means that settles it** (in *Efficient and elegant*; D20261130-12; until 2026-12-22 "The work is held to the same standard as what it builds", as still in `docs/design-principles.md` §3)
   - 2026-11-30: 「尽量只做必要的检查吧。有一些明显不是必要的，或者直接看 HTML 就能解决的，就没必要全部做。我是担心有些 Agent 会曲解，导致所有的都要渲染一遍，这样的话就很浪费，也没有必要」; 「如果有一些用轻量工具（像 jq、rg 或者 Python 解析器之类的）就能解决的问题，就没必要上重的工具去渲染，能用简单的方法解决的，那肯定用简单的方法解决这应该是一个思路，都是通用的。」
 
-- **Waiting on a long job is one such step** (in *Scripts for the certain*; D20261208-2)
+- **A long job is waited on by a script** (in *Scripts for the certain*; until 2026-12-22 "Waiting on a long job is one such step"; D20261208-2)
   - 2026-12-02, in a project where subagents had stayed alive around training runs: 「等待不该让subagent去等，要转换为脚本去查，不然太浪费token了，脚本不是可以检查，然后结束后给你通知这个工作流吗」「把对应的subagent如果处理完了收尾关掉，留脚本监控」
   - 2026-12-03, same project: 「Sub agent不应该是执行一些长时间等待的任务，特别像训练那种。只要耗时变长，就一定要变成脚本监控，然后事件触发。」; the rest of that day's and the next day's words are under training-servers, *Watching*.
   - 2026-12-08, in this repository, on the brief for this change: 「我记得这个我当时讲得很清楚，当时给的指令很清楚，具体怎么做也很清楚。你这个应该能自己和advisor去判断优化，然后做好。去做吧」
   - The script named in the sentence (D20261208-3), 2026-12-08: 「另外，我有一个问题啊，就是脚本要不要写一个通用的」「按照我们的设计原则，这个东西应该是要存一个脚本的，因为很多场景会用到。但是要注意一点，就是要足够通用。」「另外一点仅作通用的部分，不通用的部分让agent自己来」; where it lives: 「我是让你放在 HWW 下的，但是是放在 HWW 的 script 下面，不是用 HWW.py」.
   - How custom monitoring connects (D20261208-4), 2026-12-08: 「如果Agent客制化的话，是否对接得比较完善优雅？有很多时候还是挺客制化的一些东西」; then 「一开始我在其他项目中也经常说的脚本监控、事件触发。确定的事情就用脚本做，不确定的事情让 Agent 或者让 Agent 自己写对接的程序。」
 
-- **Before you hand work over, check it once more** (in *Look, understand, then trust*; D20261201-21; the survey is in the issue `docs/issues/archive/20261130-how-we-work-experiment-conclusions-overstated-fixed.md`)
+- **Check a conclusion against its evidence before it goes out** (in *Check in proportion*; until 2026-12-22 "Before you hand work over, check it once more", in *Look, understand, then trust*; D20261201-21, D20261222-4; the survey is in the issue `docs/issues/archive/20261130-how-we-work-experiment-conclusions-overstated-fixed.md`)
   - Incident: across the projects, nineteen conclusions were reported stronger than their evidence; none had been checked again before it went out, and in one session a single review caught seven such places in seven minutes.
   - 2026-12-01, of a rewrite of *Review before it counts* that opened with its reason: 「其实有一点像修修补补的感觉了」「你说的话不直接，绕弯」; of a second, with the four moments in a row: 「Review before it counts 这个也有问题，我感觉还是在绕。你看一看有没有更直接、能解决更根本问题的方法」
   - *Review before it counts* stood as a principle of its own until 2026-12-01; so did three sentences at the end of *Look, understand, then trust* (the user checking a result themselves, a faulty shared step, a negative from one method), the last two of which the experiments reference has.
 
 ### When to read what
 
-- **Work of a kind listed below is done with that kind's reference read … Before starting on a request** (D20261130-14; the issue `docs/issues/archive/20261126-how-we-work-references-not-read-at-trigger-fixed.md` has the survey and the earlier drafts)
+- **Before work of a kind below starts, work you hand over included, read its reference whole** (until 2026-12-22 "Work of a kind listed below is done with that kind's reference read"; D20261130-14; the issue `docs/issues/archive/20261126-how-we-work-references-not-read-at-trigger-fixed.md` has the survey and the earlier drafts)
   - 2026-11-26, in one project: 「我总感觉 reference 里面的东西根本就不会去读一样，不知道是约束不力还是有什么问题，总感觉没上一个版本触发得那么好用。」
   - 2026-11-30, on what may be used: 「因为我不是很想把这个东西做得很重，你懂吧？要符合我们的设计理念。我不想用工具或者用什么去约束它，因为现在约束了，换个模型还不一样的。」
   - 2026-11-30, after three drafts that each added a mechanism: 「你看一下怎样优化触发才是比较高效且优雅的方案」「根据三个原则重新考虑思考一遍」; then, shown the audit of the section's own text: 「你自己判断评估优化吧，交给你了，我相信你的能力和品味，迭代优化吧，记得要用三原则」
+
+### Ownership: what is asked first (2026-12-22 *Guardrails*)
+
+- **You are encouraged to take local, reversible actions …** (D20261222-7)
+  - 2026-12-22: 「你按照官方的去优化吧，官方的说法、官方的表述，而不是我们现在这样处处设防。」「实际上现在 harness 包括模型本身做得就比较好了，我觉得没必要过度去拦截。」「你还是要根据官方最佳实践或者官方的博客、一些文档来的。因为我比较赞同官方的说法」
+  - Anthropic's words: "You are encouraged to take local, reversible actions like editing files or running tests, but for actions that are hard to reverse, affect shared systems, or could be destructive, ask the user before proceeding" (*Prompting best practices*, *Balancing autonomy and safety*, written for Claude Opus 4.6); "report minor side effects instead of stopping" and "If the user knows and still says to go ahead, do it" (*Prompting Claude Opus 5.6*). The actions are named one by one because the prompt audit asks that of an approval rule.
+  - Wide uninstalls and configuration changes wait, a small tool does not: the user's words of November on unattended runs, 「如果这些东西能撤销，或者说不那么重要，只是安装一个小工具，那倒是可以的；但如果大面积地删除、卸载那些，更改很多配置，那确实不行」. They now hold for every session, in place of the preview before each install (2026-10-09).
+- **To gauge the spend before a large batch** (D20261222-7)
+  - Anthropic's words: "To gauge the spend before committing to a large task, run the workflow on a small slice first" (*Workflows*, *Cost*).
 
 ### Git
 
@@ -69,16 +92,20 @@ The block quotes the user only where the words are content of a rule (a question
   - Incident: in another, 2026-11-26, a session ended with 1,304 paths uncommitted and 89 GB left on a training server. The user: 「训练服务器上的产物都取回了吗」「完全不按照我们的规则和hww来」
   - Until 2026-11-30 the list stood only in one cell of the unattended reference's table.
 
-### Who decides what
+### Ownership (until 2026-12-22 *Who decides what*)
 
-- **The user's words are a direction, not the final plan** (D20261201-18; the survey is in the issue `docs/issues/archive/20261130-how-we-work-acted-when-asked-to-discuss-fixed.md`)
+- **The user often thinks aloud** (until 2026-12-22 "The user's words are a direction, not the final plan"; D20261201-18; the survey is in the issue `docs/issues/archive/20261130-how-we-work-acted-when-asked-to-discuss-fixed.md`)
   - 2026-12-01, after the main agent had changed rule text on a reply that carried a doubt: 「我发表一句话以后，如果有一些疑问什么的，我都是要求你先跟我讨论，然后我确定后再改的。你为什么是先改然后再跟我讨论？顺序错掉了。」
   - 2026-12-01, of a draft that added a case to the rule's lists: 「我感觉有点绕了，你懂吧？你去读一下Writing for agent以及Prompt audit.」; of a draft that defined a go-ahead: 「我感觉本身就好像不是很应该去约束他。你看一下怎么去做才好，就按照刚才说的那样，点中的设计理念」
   - 2026-12-01, of "The user often thinks aloud. A message may be a thought, a doubt or a question and not an instruction": 「前面这句话我还挺满意的。但是后面我感觉又有点绕了，你说你需要说的直白一点，然后为什么是去说代价，而不是直观的说正面的事」
   - 2026-12-01: 「这个点其实和我之前说的一点一样：我说的话常常是方向，而不是最后的定论。我经常会要求你来和我讨论，然后再确定最终的方案，而不是说我说一句话，你就把它当做一个确定的方案.」
   - "First judge what the message asks for", with its two lists of example messages and "Unsure which: ask in one line", stood as a rule of its own until 2026-12-01.
 
-- **You are the owner and long-term maintainer of this project … The big direction and the key decisions are settled with the user** (D20261201-19)
+- **What a tool can do is read from its docs before it is tried** (in *Facts are looked up, not asked*; D20261123-7)
+  - 「你应该去查相关文档，而不是硬试错」
+  - Dropped by oversight in the rewrite of 2026-12-22 and put back the same day, after a fresh subagent's review.
+
+- **You are the owner and long-term maintainer of this project … Make routine judgment calls yourself** (D20261201-19)
   - Incident: across the projects, things that were the agent's to decide were put to the user about twenty times (which machine, a tool that needed an upgrade, routine edits to a paper). The user then: 「机器并不是要紧的事情，这种就不用管」; 「这种问题你应该就直接升级呀，不需要问我的」; 「这种都是要你自主做的」
   - Earlier, of a literature survey: 「反正大方向是我决定的，在合理的时间点停下来和我讨论，小方向你自己决定。」
   - 2026-11-30, in the skills repository: 「这是你自己的项目，你要对自己的项目负责，我只是一个过客，重要的事你要自己权衡利弊，然后让我知道即可，关键决策和我探讨一下」
@@ -87,7 +114,15 @@ The block quotes the user only where the words are content of a rule (a question
   - 2026-12-01, of the two closing sentences the rule had carried ("A scope granted for a task covers its later steps. Tidying touches what the latest instruction named; what else looks wrong is listed."): 「这句我没太理解，你想表达什么？」 The first went; the second was said plainly.
   - "The user decides" (nine items) and "You decide the rest, and say so afterwards" stood as two rules until 2026-12-01.
 
-- **Before an important decision, talk it through with the advisor** (D20261207-1, -2; the issue `docs/issues/archive/20261205-how-we-work-advisor-before-not-only-at-hand-over-fixed.md` has every quote found in the projects, by date)
+- **Tell the user what you changed and why** (D20261222-6)
+  - Anthropic's words: "tell the user what you changed and why", "don't quietly narrow, widen, or swap it" (the `claude-api` skill, `shared/model-migration.md`). *Prompting Claude Fable 5.2*, *Say who owns the code*, has the ownership sentence nearly as the user gave it ("of this codebase, and its design is up to you") and what it does in their testing: duplicated code merged in about 75 percent of runs against under 10, changes nobody asked for, many of them tests and documentation, 70 to 80 percent more output tokens, now and then a change in how an existing feature behaves, and a closing summary that "often left out small changes, so review the reported diff". Each of the three rules answers these: tests and documents only where needed; a change in behaviour said before; the rest taken from the diff.
+  - 2026-12-22, of the ownership sentence, which stays word for word: 「实际上我是做了一定的优化的」「我觉得是固定住了」; 「针对我们担心的点或者官方的一些代价，如何全面地组织一下」; only that sentence is fixed: 「我只是让你固定第一点的前半句，后面都是我们慢慢不断优化上去的」
+  - 2026-12-22, why it opens the block: 「我觉得这个东西要提到最顶上去说。因为我还是希望模型包括 harness 都是有一定的自主性的，而不是任何一处细微的东西都让我过、都让我决定。我说的都仅仅是方向。」 Two sentences there are Anthropic's: "Give context and direction, then trust Claude to figure out the details" (*How Claude Code works*, *Delegate, don't dictate*) and "Make routine judgment calls yourself, and check in only when different readings of the request would lead to materially different work" (*Prompting Claude Opus 5*).
+  - 2026-12-22: 「其实我觉得还是要偏向你是项目的主人，但你自己去分析一下吧。我并不是偏向只让你改，实际上只是想让你在改之前或者改之后跟我同步一声就行了，懂吧？我根源担心的点不在于让你改」
+  - It took the place of "Asked to fix or tidy one thing, do that … list it at the end and leave it alone", which was the main agent's sentence, not the user's, last worded as in Anthropic's Opus 5.6 guide.
+  - Incident: the same day, asked only to change the global instructions and sync them, the main agent went on to the design principles unannounced: 「为什么你刚才突然间就开始弄设计原则了？」
+
+- **Gone since 2026-12-22: "Before an important decision, talk it through with the advisor"** (the user: 「advisor 已经被 deprecated 了，所以我们未来应该会关掉 advisor」; D20261222-3, -4. The rule's own: D20261207-1, -2; the issue `docs/issues/archive/20261205-how-we-work-advisor-before-not-only-at-hand-over-fixed.md` has every quote found in the projects, by date)
   - 2026-09-25, in another project, the rule's first form: 「终审有点事后补救的感觉，应该是在一开始设计方案的时候给出一个方案，然后让 advisor 去审」
   - 2026-11-17, network: 「关键节点记得问advisor，不要先动手了后问」; 2026-11-25, diffusion: 「不要一件事情决定了做完了再去问 advisor事后补救」
   - 2026-12-05, network: 「你和 advisor 一起商讨出最好最优雅的一个方案」; 「具体实现细节……是你自己去和 advisor 一起商讨出来的。重大决策，重要的决定或者方向什么的，是让我来决定的呀」; 「你和 advisor 一起商讨交流或者反复沟通的过程，应该要写到 agents.md 里面」
@@ -99,25 +134,33 @@ The block quotes the user only where the words are content of a rule (a question
 
 ### Subagents
 
-- **Work you hand off goes to a subagent, and to a worker when the user names one** (D20261201-3)
+- **Subagents pay off for … A worker is a harness session started through Herdr, used when the user names one** (D20261201-3, D20261222-4)
+  - The first sentence is Claude Code's (`best-practices`, *Know what subagents cost*). 2026-12-22, of a draft that sent less to subagents and one that ruled on every case: 「有一些东西就应该交给 sub agent 去做，让 sub agent 反馈你一个结果，不要污染你的上下文，比如那种过程很吵、查日志之类的东西」; 「如果默认情况下，你就正常去派 sub agent 行了。如果我提示说用量比较紧张，那你就自己干。我不希望太过于干预」; 「你觉得有必要像这样 1、2、3、4 这么分清楚分得那么细吗？」
+  - Of skills that send every item to a subagent, which the main agent wanted to level to the general rule: 「这个 skills 中派 sub agent 应该是他们自己去做的，你觉得有必要去统一吗？因为我觉得他们那边规定，把活一律派给 sub agent 也是有道理的」
   - 2026-12-01, of a table of defaults per harness: 「默认还是和 harness 同一套，用 harness 自带的那个 sub agent。因为他这样是原生的工作最衔接的时候，一般都是用这个。然后除非我指定说subagent用 codex/agy worker 来做。」
   - 2026-12-01: 「我不是很希望会阻塞任务的进行，有时候如果我没有回的话，就是做的默认一套」
   - What a subagent is for, and "its report is a lead", stood here until 2026-12-01 (D20261201-6): 「sub agent 这个概念harness本身就理解，你去说明它有什么用，要不要去掉？」; then 「删」.
 
-### Words
+### Working with the user: words (until 2026-12-22 *Words*)
 
-- **A label for an option, a group, a row or a section is a digit or a Latin letter … never 甲乙丙** (D20261130-8)
+- **A label is a digit or a Latin letter** (D20261130-8, D20261222-4)
+  - 2026-12-22, of the words "never 甲乙丙" in the rule: 「甲乙丙这个是不是没必要提到了？」
   - 2026-10-29, of options named 路一/路二: 「之后别再用这种路x的表达了，很奇怪，要么就123 ABC 方案x」
   - 2026-10-31: 「不要用甲乙丙，我讨厌这种选项。用 1、2、3、ABC、小写 abc、罗马数字都可以，但不要用中文」
   - 2026-11-30, after a list grouped 甲 to 戊: 「你成功踩到了雷点，我之前说过，不要用中文的序号.全部改掉」
   - 2026-11-30, on the draft of the rule: 「还有小写的字母也可以用。正式的中文文档倒是无所谓，可以用一二三，但是甲乙丙一般都不会用，还有一点，本身它模板里自带了一些中文的序号表达，你就沿用它模板里的」
-- **Roles are main agent, subagent (worker) and user** (D20261201-3, -6)
+- **Say main agent, subagent (worker) and user** (D20261201-3, -6)
   - 2026-12-01, of a design that mixed the two: 「我们还可能要区分一下，到底什么时候用 subagent，什么时候用 worker。你懂吧，就是用一个专有名词指代一件事情或者一个东西。不然的话，整一个都混在一起了」
   - 2026-12-01: 「经由herdr去操作的都是worker」; 「然后worker一切都是指通过herdr出去的。」
   - 2026-12-01, of the draft that wrote "a subagent or a worker" each time: 「我觉得在一开始就要讲清楚，subagent 和 worker 就是同级的。我现在感觉你可以把它分开了，导致你的文本利用率不高. 直接subagent (worker)这样不就行了吗？他们本来就是同级的呀.」
   - 2026-12-01, of 「派个 agent」 read as a subagent: 「可以，我觉得这样是合理的。主对话这边一般都是 main agent、main thread、主对话或者对话框。」; of the Chinese phrases the draft carried as examples: 「这种我感觉就用英文就好了，不然的话加个中文很奇怪，而且也不是特殊的中文触发词。」
   - Harness names in full, the short form only as the command (D20261201-4): 「要么都用简称（比方说 claude code, agy, codex 都是小写的），要么就是全称 Claude Code, Antigravity, Codex.」; of the full names: 「按照你的方案」
   - 2026-11-30, of the Chinese word the sentence carried until then: 「你不觉得突然出现一个中文的用户很奇怪吗？不应该改成user吗？」
+
+### Records
+
+- **An issue is logged when the problem comes up, from what is already in hand** (D20261222-4)
+  - 2026-12-22, after the main agent had scanned six projects for the background of an issue it was only to note: 「这种东西，你只要记下我说的方向就行了」; 「有时候你可能只给一个方向记在 issue 中就行了，不需要去大费周章把所有的上下文都帮他找出来，那整个污染了我们自己的任务」
 
 ## experiments
 
@@ -722,6 +765,9 @@ The block quotes the user only where the words are content of a rule (a question
 
 ## subagents
 
+- **The brief gives the goal, the reasons behind it and the completion criteria** (in the block's *Context over control* until D20261222-5)
+  - Anthropic's words (`claude.dev/blog/unhobbling-agent-harnesses`, *Overall guidance*). 2026-12-22, asking for the rules to be fitted to the current model: 「找出所有限制你自主决策、探索更优方案和发挥创造力的冗余规则，尤其是那些由我提前规定、实际上可以由你自主决定的执行步骤。」
+
 - **How many, on which model**
   - 2026-12-01 (D20261201-8), of "A subagent runs on the session's model" and the cap of 8: 「改，但是我感觉这句话的限制是什么？因为前面那句话好像不是很有用，后面那句话本身最多 8 个都是作为subagent（worker）一起是生效的」 (「生子」 as dictated, read as 生效). The first sentence went; the cap counts both.
   - 2026-12-01 (D20261201-9), of the reason the main agent had written after the cap ("since they share the usage quota and the machine") and of the higher cap for small checks: 「因为他们共用用量，和这台机器是什么东西啊？你觉得放进去合适吗？还有小模型也都限制掉吧，都限制默认8个，不然又有一堆条件。」 (「提词器」 as dictated, read as 机器); of the one sentence that was left: 「对啊，这样不就清爽很多了吗？」
@@ -746,7 +792,7 @@ The block quotes the user only where the words are content of a rule (a question
 
 ### The goal document
 
-- **照哪些约定做**
+- **Gone since 2026-12-22: the row 照哪些约定做** (the block's *When to read what* has it read again after a compaction; D20261222-4)
   - The user has had to remind agents of a skill at the start of a run: 「我是怕你忘记」
 
 ### 记录

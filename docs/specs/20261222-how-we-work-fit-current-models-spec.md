@@ -1,7 +1,7 @@
 # 规则按当前模型优化：只写结果和约束，做法交给 agent
 
 - **状态**：设计中（2026-12-22）。五步的顺序是用户定的（D20261222-1）；各步的内容没拍板，到那一步先给用户看。
-- **入口**：六节是五步计划，压缩或换会话后先读它，看「进度」一栏。三节是写规则的判据，四节是通用块每一条的去向，五节是各份参考。
+- **入口**：六节是五步计划，压缩或换会话后先读它，看「进度」一栏。三节是写规则的判据，四节是通用块动手之前的分析（定稿以 `common.md` 为准），五节是各份参考。
 - **不用读的**：二节是查到的结构，改某一份之前查它牵连谁时才读。
 - **范围**：全局文件、设计原则、how-we-work、其他 skill 的规则文字、本仓库的记忆。`docs/issues/` 里开着的 issue 不进主线。
 
@@ -73,12 +73,12 @@
 
 ## 四、通用块每一条的去向
 
-目标约 12 KB（估计，不是指标）。试用期间参考资料还是旧的，所以表里要移走的内容，先查旧参考里有没有：有的直接去掉，没有的先留在块里，到第 4 步再移。
+下表是第一稿（rev 2026-12-22）的样子；同日精简后每条的去向见 `archive/20261222/how-we-work-fit-current-models/common-block-lean-ledger.md`（D20261222-5）。试用期间参考资料还是旧的，所以表里要移走的内容，先查旧参考里有没有：有的直接去掉，没有的先留在块里，到第 4 步再移。
 
 | 现在的条目 | 去向 |
 |---|---|
 | 开头、会话开始时的同步 | 留，写短 |
-| Efficient and elegant | 留主干；许可证那句删（设计原则已有） |
+| Efficient and elegant | 留主干；许可证缩成括号里几个字（用户定过，别的项目看不到设计原则） |
 | Context over control | 留 |
 | Scripts for the certain | 留，写短；等长任务用 `watch.py` 那句留 |
 | Look, understand, then trust | 留「先看图再信数字」「问为什么」；「交付前再检查一遍，有 advisor 的和它一起」换成检查量：改了什么查什么，查一次；难撤回的改动、要对外说的结论才多查 |
@@ -92,7 +92,7 @@
 | Facts are looked up | 留；加一句：别的 agent、评审、旧总结的说法都是待核实的线索，不是命令 |
 | What binds | 留一句 |
 | The whole first, then one question | 留要求，删长示例 |
-| Brief by default；Say how long | 并成一条「用户什么时候听到什么」：动手前一两句说打算；换阶段、改计划、启动耗时的事时说一句；要看的都在最后一条里，用完整的句子 |
+| Brief by default；Say how long | 两条：*The user steers by direction*（要看的都在最后一条里，用完整的句子；长文档、方案按方向讲）和 *Before work the user will wait on*（做什么、大概多久）。「换阶段、改计划时说一句」没有写：官方说这类提示语是给直接调用 API 的程序用的 |
 | 对比表的写法 | 留一句，细节在 reports |
 | The main line | 留，写短 |
 | Language by audience | 留；图里文字的细则归 reports（已有） |
@@ -100,11 +100,11 @@
 | Unattended runs | 只留开关的说法和「先读 unattended」 |
 | Subagents | 留（两句） |
 | Records | 留各类记录放哪；「现状重写、历史追加」留一句，其余 records 已有 |
-| When to read what 的开头 | 改成：开始那类活时读，压缩后要用时再读；删「单独一次调用」和「先把会经过的几类都读完」 |
-| When to read what 的十一行 | 留，触发语各自写短（参考开头同改） |
+| When to read what 的开头 | 改成：开始那类活时读，压缩后要用时再读；删「先把会经过的几类都读完」；一次调用读一份留下，因为输出太长会被截断 |
+| When to read what 的十一行 | 留；只改了运行 skill 那一行，其余到第 4 步和参考开头一起改 |
 | Guardrails 六条 | 都留，写短 |
 | Git | 留；「收尾」那条写短 |
-| Documents and memory | 删「做完再用 writing-for-agents 过一遍」；*How a rule grows* 写短，细节在 project-rules |
+| Documents and memory | 「做完再用 writing-for-agents 过一遍」留（用户定的）；*How a rule grows* 写短，细节在 project-rules |
 
 ## 五、各份参考
 
@@ -126,13 +126,13 @@
 
 ## 六、五步计划
 
-改之前的规则在标签 `rules-opus-5.5`；新版持续优化，暂时不打标签。每一步在本仓库里提交一次，写一条决定；规则移动时，用户原话的来源（`docs/how-we-work-sources.md`、`docs/design-principles-sources.md`）跟着移。审查用 `/root/dl/claude-api/latest/shared/prompt-audit.md` ，以及 `/root/dl/claude-guides/` 里的官方指南和 Claude Code 最佳实践。
+改之前的规则在标签 `rules-opus-5.5`；新版持续优化，暂时不打标签。每一步在本仓库里提交一次，写一条决定；规则移动时，用户原话的来源（`docs/how-we-work-sources.md`、`docs/design-principles-sources.md`）跟着移。审查用 `/root/dl/claude-guides/claude-api/shared/prompt-audit.md` ，以及 `/root/dl/claude-guides/` 里的官方指南和 Claude Code 最佳实践。
 
 | 步 | 改什么 | 先给用户看什么 | 做完的标准 | 进度 |
 |---|---|---|---|---|
 | 1 | 全局文件 `~/.claude/CLAUDE.md`（源文件 `agent-instructions/CLAUDE.md`） | 改哪一句、改成什么 | 源文件和生效的那份一致 | ✅ 2026-12-22（D20261222-2） |
 | 2 | 顶层设计：`docs/design-principles.md` 整份，maintaining 里改规则的手续 | 全部改动的预览：原文、改成什么、为什么 | 没有 advisor；对「怎么改规则」只有一种说法 | ✅ 2026-12-22（D20261222-3） |
-| 3 | 通用块 `how-we-work/common.md`，只同步本仓库 | 整份新稿 | 测试通过；被指着的小节名都在；本仓库的 `AGENTS.md` 已更新，其他项目不变 | ⏳ 新稿已写好并过了测试（`how-we-work/common.md`，rev 2026-12-22，暂存未提交），思路 2026-12-22 给了用户，等回话；逐句对照在 `archive/20261222/how-we-work-fit-current-models/common-block-comparison.md`（不入 git） |
+| 3 | 通用块 `how-we-work/common.md`，只同步本仓库 | 整份新稿 | 测试通过；被指着的小节名都在；本仓库的 `AGENTS.md` 已更新，其他项目不变 | ✅ 2026-12-22（D20261222-4）；同日又按 `CLAUDE.md` 的标准精简了一轮（D20261222-5 到 -8，rev 2026-12-22.8），用户定稿：「可以，定稿，先在本仓库试用」；同时改了设计原则第二轮 14 处和审计 10 处；只提交在本地 |
 | 4 | 下面的规则、工作流、偏好 | 会改变规则意思的地方 | 见下 | |
 | 5 | issue | 逐张掂量要不要修 | | |
 
@@ -169,6 +169,22 @@ maintaining 里改规则的手续跟着它改：改动按整张清单给用户�
 7. 推送、重装；先在一个科研项目（建议 ceus）里试实验和无人值守，再同步其余项目，并清掉各项目里被盖过的旧条目和 advisor 的说法。
 8. 其他 skill 的规则文字：paper-fetch、paper-read 默认派 subagent 的几处，paper-fetch 里互相矛盾的一处，统一的个数和模型名（`docs/todo.md` B6）。
 9. 本仓库的记忆：合并讲同一件事的，删状态文件里的历史段落。
+
+**官方文档对照出来的**（2026-12-22；依据和原文在 `archive/20261222/how-we-work-fit-current-models/official/`，A 规则和 skill 怎么写、B 派 subagent 和无人值守、C 检查和评审、D 博客和平台文档）：
+
+- unattended：
+  - 权限弹窗会让整晚的运行停住，现在没写；离开前说明会话在哪种权限模式、哪些操作会被拦。
+  - 用量上限到了会自动续，最多三次；重置在 24 小时以后、会话已退出、电脑睡了半小时以上，都不会续。
+  - 重启后用 `claude --continue`，后台命令不会回来，要重新开 `watch.py wait`。
+  - 后台有命令在跑时 `/goal` 不检查，推进要靠 agent 自己；`/goal` 那行重写后要试一次。
+  - 每项结果带上证据。
+- subagents：同时干活的各管各的文件，要改同一批才开 worktree（只暂存、没提交的改动带不过去）；Explore 和 Plan 读不到 `AGENTS.md`，规则要写进任务说明；每次派之前先跑 `git status` 这一步去掉。
+- adopting：项目留着 `CLAUDE.md` 时，Claude Code 就不读 `AGENTS.md`，要在里面导入 `@AGENTS.md`；`hww.py sync` 加一项检查。
+- project-rules：跑检查的命令是该写进规则文件的，现在却列在「不要写」里。
+- maintaining：两条规则打架时删一条，或写明谁优先；写清楚了还总被漏的规则，不加重语气，绝对不能破的交给钩子或禁止规则（用户否过一次用钩子提醒读参考，先问）。
+- experiments：大花费运行前的评审，由没参与过的 subagent 做。reports：给人看的东西做第二轮。records：设计里写明怎样算完成。
+- skill：how-we-work 和 uv-python 的描述；`paper-fetch/SKILL.md` 的 *Rules* 挪到靠前（压缩后只留开头约 5,000 token，现在它在最后）；超过 100 行的 5 份参考加目录；长示例逐个判断，固定输出格式的留短的，整页照抄的去掉。
+- 要改设置、等用户定的：弹权限确认时推送到手机；`git push` 每次先问；关掉 Claude Code 自带的提交说明（会少掉开头的 git 状态）。
 
 ### 第 5 步：issue
 

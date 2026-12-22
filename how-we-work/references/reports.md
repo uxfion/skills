@@ -1,7 +1,7 @@
 ---
 name: reports
 description: "Showing results to someone: any page that presents the work (a report, a group-meeting page, a talk, a Word file, a page of questions) and the figures and comparison tables in it. The project's file holds the terms of its field, its display pipeline and its own places. A manuscript belongs to `papers`."
-trigger: "Making anything that shows results to someone: a report; a Word file, slides or a talk page for people outside the project; a page of questions for them; and the figures in these"
+trigger: "Making anything that shows results to someone: a report, a page, slides, a Word file, a page of questions for people outside the project, and the figures in these"
 ---
 
 # Reports
@@ -24,14 +24,7 @@ Before the first section the reader sees what the work is and where it stands: t
 
 ## Each section is carried by its main figure
 
-Each question, or each topic, has one main figure. A section goes:
-
-1. The heading states the section's conclusion, with its number where it has one, or asks its question with the conclusion directly below.
-2. The answer, in a sentence or two.
-3. The main figure: the section can be understood from it without the text.
-4. Under it, how to read it (the panels, the colours, the marks) and what it shows (the conclusion, and how far it reaches). On a page spoken over at a meeting these are two short labelled lines, 「怎么看：」 and 「说明什么：」; in a document read alone, the figure's caption says both. A figure without them leaves the reader not knowing what it means.
-5. The supporting figures and tables, numbered. Detail the argument does not need goes into a fold or the appendix.
-6. What the group meeting is to settle, where the page is presented at one, closes the section.
+Each question, or each topic, has one main figure, and the section can be understood from that figure without the text. The conclusion comes first, in the heading or directly below the question it asks, with its number where it has one. The figure says how to read it (the panels, the colours, the marks) and what it shows (the conclusion, and how far it reaches): on a page spoken over at a meeting as two short labelled lines, 「怎么看：」 and 「说明什么：」; in a document read alone, in its caption. Supporting figures and tables are numbered, and detail the argument does not need goes into a fold or the appendix. What a group meeting is to settle closes the section.
 
 A main figure carries its conclusion as its title. It puts the images that show the effect and the numbers that measure it into one figure: a conclusion stated without its effect images does not stand. One colour stands for one group all through it; a reference is marked as a reference and is not ranked; each panel says which direction is better. States are drawn in: solid for what is done or evaluated, dashed for what is under way or planned. A method or a route drawn as a main figure shows each step by a real image where the step has one, with the steps the section is about set off by a tint, since a plain flow chart does not show at a glance what a main figure does.
 
@@ -85,7 +78,7 @@ Where an effect is shown, it is seen at a glance: what is compared stands togeth
 ## Figures
 
 - **Every figure is looked at before its caption is written.** Open each figure you place, sample a few frames of each video, and write down what you see before saying what the figure shows or giving a verdict: without looking, nobody knows whether it is right.
-- **Text inside a figure is English by default** (the common block's rule): its script takes the language option, and a page gets Chinese figures when the user names Chinese for it. Inside means drawn into the image: axes, legends, annotations, labels. The caption and the text around the figure are in the page's language. More specific than the block: on a group-meeting page in Chinese, a schematic (a method overview, a technical route, a data flow) is drawn in Chinese and a plot of data in English, unless the user says otherwise.
+- **Text inside a figure is English by default** (the common block's rule): the script that draws it takes a language option (`--lang en|zh`), a figure made in one language stays when the other is made, and a page gets Chinese figures when the user names Chinese for it. Inside means drawn into the image: axes, legends, annotations, labels. The caption and the text around the figure are in the page's language. More specific than the block: on a group-meeting page in Chinese, a schematic (a method overview, a technical route, a data flow) is drawn in Chinese and a plot of data in English, unless the user says otherwise.
 - **A figure is drawn at its final size and print resolution by the script that draws it,** and stays as drawn, with no enlarging or resampling later in the document tool. The measure is that it looks clear on the page, not that nothing is lost. Every figure at 600 dpi makes a Word file very large; 300 dpi is enough for a printed report. That gives the scale, and the measure decides.
 - **Raster figures on a page or in a Word file are saved as PNG,** since JPG is compressed. The figure format of a manuscript is the manuscript's own matter.
 - **A flow chart runs left to right,** since a vertical one does not fit a page and cannot be seen whole. The user's test for any schematic or flow chart is that the figure alone tells the logic and the principle behind it.
@@ -210,7 +203,7 @@ Hints; judge each against what the tools do now.
 
 - **A page shown in a talk** has to work where it is shown, so it may carry its own stylesheet and local copies of its libraries instead of the CDN ones, and a long one may turn by screens; video and interaction go in where they show the result better.
 - **Word and PowerPoint files** are built by a script kept in the report's folder, and checked in the application their readers will open them with. Nothing is installed for the check: the machine their readers use already has the application.
-- **Questions for people outside** (a supervisor, a clinician, a data provider) are gathered as they come up and, before the meeting, put on one page with pictures, so that each question is shown with its images. The form that has been used: an overview table (the question, whom it is for, what it decides), then for each question why it is asked, what each answer would change, the evidence images, and fixed answers to choose from. Which questions are worth an expert's time, and what is tried before asking, is in the experiments reference of this skill. Like everything that goes to people outside, the page goes through the user (the common block).
+- **Questions for people outside** (a supervisor, a clinician, a data provider) are gathered as they come up and, before the meeting, put on one page with pictures, so that each question is shown with its images. The form that has been used: an overview table (the question, whom it is for, what it decides), then for each question why it is asked, what each answer would change, the evidence images, and fixed answers to choose from. Which questions are worth an expert's time, and what is tried before asking, is in the experiments reference of this skill. Like everything that goes to people outside, the page goes through the user.
 
 ## The folder holds everything the page needs
 
@@ -232,7 +225,7 @@ Then give the user the path; the page reaches them in the chat the way the commo
 ## After hand-over
 
 - **A page the user has seen is a snapshot.** New findings go into a new report in a new task folder, and a reworked version is made as a new file while the old one stays. The exception is a page the user is still presenting from and wants extended: new material is appended as dated sections and what is there stays untouched. A page for another reader (a hospital, a committee) is likewise written anew from the same results, in the same folder.
-- **A page that a later one overtakes** stays as written and gets the dated line at its top that the common block gives any superseded document, naming the page that replaces it.
+- **A page that a later one overtakes** stays as written and gets the dated line at its top that the records reference gives any superseded document, naming the page that replaces it.
 - **A statement on a page the user has seen that turns out never to have held** stays as written and is marked: a red box beside it says that it is wrong and links to the page that corrects it, a box at the top of the old page lists its corrections, and the new page says what it corrects. Everywhere else the false statement is taken out (the records reference of this skill, *Keeping records true*).
 - **When the user asks for a change inside an old page,** the old content goes into a fold and the section opens with the date and the reason.
 - **Each report gets a row in `reports/README.md`:** date, task, the question it answers, the core conclusion, the path. Where an index page stands over several reports (a day's `index.html`), it shows per task the question answered, the core finding, one or two typical images and a link into the report, so that the user can tell which folder did what.

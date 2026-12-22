@@ -6,7 +6,7 @@ trigger: "Setting up a record file, writing an entry whose format no file header
 
 # Records: what an entry holds and how each record stays current
 
-Day to day the format at the top of each record file is enough; those headers are written from this document. Where each record lives is in the layout reference of this skill. The rules of recording that hold in every turn are in the common block in the project's `AGENTS.md` (*Words* and *Records*), and are not repeated here.
+Day to day the format at the top of each record file is enough; those headers are written from this document. Where each record lives is in the layout reference of this skill. The rules of recording that hold in every turn are in the common block in the project's `AGENTS.md` (*Working with the user* and *Records*), and are not repeated here.
 
 ## What the records are for
 
@@ -129,7 +129,7 @@ Two parts:
   | M20260318-2 | 病斑外面发黄的一圈也要算进病斑 | 标注说明已改；已标的 120 张里重标了 80 张（`experiments/20260319-relabel-halo/`） | ◐ | 还有 40 张没重标；重标完请他再抽看 10 张 |
   ```
 
-  状态: ✅ 已做 · ◐ 部分完成 · ⏳ 进行中 · ☐ 未开始 · ⏸ 暂缓; ⚠ marks a point that pulls against the project's goal or a recorded decision. How a point was taken (采纳 / 修改 / 不采纳) is said in 我们做了什么, and one not taken gives the reason there; a point is input to weigh, as the common block says of all feedback. The table is checked against the files when it is updated, not filled from memory. When one person's points come up again (the next meeting, the next round of comments), the table is what is reported from: for each point, what was done and where.
+  状态: ✅ 已做 · ◐ 部分完成 · ⏳ 进行中 · ☐ 未开始 · ⏸ 暂缓; ⚠ marks a point that pulls against the project's goal or a recorded decision. How a point was taken (采纳 / 修改 / 不采纳) is said in 我们做了什么, and one not taken gives the reason there; a point is input to weigh, not an order. The table is checked against the files when it is updated, not filled from memory. When one person's points come up again (the next meeting, the next round of comments), the table is what is reported from: for each point, what was done and where.
 
 ### Issues: `docs/issues/<YYYYMMDD>-<topic>.md`
 
@@ -143,9 +143,9 @@ Fields, in this order:
 # <部分>：<一句话说出问题>
 
 - **来源 · 日期**：谁在什么场合提出或发现的。
-- **背景**：当时在做什么任务、为什么做，当时的状态（git 提交、实验目录、环境），让没在场的人也能还原现场。
+- **背景**：当时在做什么任务、为什么做，当时的状态（git 提交、实验目录、环境）。只写手上已有的，让没在场的人看得懂；要另外去查的，留给处理它的人。
 - **用户原话**：放在「」里；没有就写“无”。
-- **现场**：跑了什么、看到了什么，引 `文件:行号` 和汇总的数字。
+- **现场**：跑了什么、看到了什么，手上有的 `文件:行号` 和数字。
 - **为什么要紧**：它妨碍了什么。
 - **方向**：打算怎么处理。推测的原因标“推测”；提议标“没拍板”，直到用户同意。
 - **状态**：open / 处理中 / 已解决。

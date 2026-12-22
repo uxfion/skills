@@ -119,7 +119,7 @@ A **costly run** below is one that would be expensive to repeat: hours of a card
 
 - **The base first.** What a costly run stands on (the data version, the definition of the target, the tool or deployment it runs through) is settled before the run goes from its small trial to full scale, and when the user asks for the full run while one of these is open, say what is open before starting: work done on a base that later falls is overturned with it. The same holds layer by layer: the data is seen to be right before training, the target before the model, the metric before the figure drawn from it.
 - **What will count is written before the result exists**, in the README (the example's *Settled before the run*): the done-when of the run, naming the observation that would show it false; the control and the simple references; the criterion that separates "helps" from "a tie". A step designed after seeing results is labelled as such (*What a result may claim*).
-- **A small run before the full one** (the common block's guardrail), on real data: one unit end to end, then a few, then all, inside the same experiment directory. A configuration that has already run in that place needs no second small run.
+- **A small run before the full one** (the common block, *Doing the work*), on real data: one unit end to end, then a few, then all, inside the same experiment directory. A configuration that has already run in that place needs no second small run.
 - **The review before a costly run** reads the whole chain once more: prompts or configs, the flow, the scoring. What it is there to find is of this kind: a run record that names the wrong prompt hash, a metric computed only over the cases that had a label.
 
 ## Looking
@@ -166,10 +166,8 @@ A conclusion says what was checked, and stops there.
 
 ## From one run to the next
 
-A run that ends is half the work. After each run: look at sampled outputs before the numbers, write the verdict and its reasoning, bring the line's node in `docs/exploration-tree.md` (or the place where the project tracks its directions) to its present state, then choose the next step across all open directions and record the choice there. Where the result raises a question, search the literature before the next change.
+A run that ends is half the work. It is done when sampled outputs were looked at before the numbers were believed, the verdict and its reasoning are written, and the line's node in `docs/exploration-tree.md` (or the place where the project tracks its directions) shows its present state and the next step, chosen across all open directions. Where the result raises a question, search the literature before the next change.
 
-- **One group of related parameters per round**, old and new on the same cases; with several changed at once nobody can say which one moved the result.
-- **An untried sibling direction comes before a third refinement of the same branch.**
 - **When part works and part fails, go on with what works and park the rest**, recording what would reopen it.
 - **When a line has stopped paying, say so first**, with the numbers, propose closing it with a short summary, and say in the same message what the main line still lacks. Stopping a direction is the user's decision; parking a failing part is yours.
 

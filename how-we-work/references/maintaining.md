@@ -80,6 +80,6 @@ The body of a reference opens on its first rule. A new reference gets its head a
 
 ## Committing and releasing a change
 
-**Before a change is committed**, the main agent reads what it wrote through once, against `docs/design-principles.md`, the measure a skill of this repository is held to, and the two standards its §4 names.
+**Before a change is committed**, the main agent reads what it wrote through once, against the four standards in `docs/design-principles.md`, *The measure*.
 
 After the push and the reinstall, sync every project on the list from here (`hww.py sync` in its directory, then commit its `AGENTS.md` there by path, `git commit -- AGENTS.md`, so that what the project has staged stays staged); a project with a session open is synced the same way, under the rule for its files in *Reconciling the projects*. Then read the projects for what the change overtakes (*Reconciling the projects*) and make those changes from here. The public repository is scanned before a push, as its `AGENTS.md` says; the user's sentences quoted in this repository's records are about how to work and stay whole, with two things kept out before a commit: anything that would locate the user's institution, and any credential. A change to `common.md` moves the `rev` in its begin marker to the day of the change (`rev <YYYY-MM-DD>`, or `<YYYY-MM-DD>.<n>` for a further change on the same day). The skill's test fails while the block's text has changed and the `rev` has not.

@@ -1,7 +1,7 @@
 ---
 name: layout
 description: "Where files and directories live and what they are called, and what holds when one is moved, replaced, archived or deleted. The project's file holds each place where its map differs from the default, with the reason. What an entry of a record looks like belongs to `records`."
-trigger: "Moving, replacing, archiving or deleting a file or directory, or deciding where a new one goes and what it is called"
+trigger: "Moving, replacing, archiving, deleting or naming a file or directory, or deciding where a new one goes"
 ---
 
 # Layout: where things live
@@ -82,7 +82,7 @@ After a move, two things hold:
 
 What happens to the old thing depends on who may still need it.
 
-- **A version the user has seen stays beside the new one**, as the common block's guardrail says. Here is what that takes. It covers what the user judges by comparing: a figure, a prompt, a run's outputs, a review or a proposal they read. The new version gets a name of its own (a version mark on the same name, `overview-v2.png` beside `overview-v1.png`; a new run folder) and the seen one is left exactly as it was. A text document under git has its history instead, and a report is a snapshot (the reports reference). The user compares versions, goes back to an earlier one when the new one does not satisfy, and looks back on earlier explorations.
+- **A version the user has seen stays beside the new one**, as the common block says (*Records*). Here is what that takes. It covers what the user judges by comparing: a figure, a prompt, a run's outputs, a review or a proposal they read. The new version gets a name of its own (a version mark on the same name, `overview-v2.png` beside `overview-v1.png`; a new run folder) and the seen one is left exactly as it was. A text document under git has its history instead, and a report is a snapshot (the reports reference). The user compares versions, goes back to an earlier one when the new one does not satisfy, and looks back on earlier explorations.
 - **What git tracks is changed or removed in git.** Its history is the old version; where a reader would look for the old text, name the commit (`git show <commit>:<path>`).
 - **What git cannot bring back goes to `archive/<YYYYMMDD>/`**, the date being the day it was moved there: files outside git, large outputs, environments, clones, an issue's reference folder when the issue closes, material no longer needed. The archive is the project's recycle bin and its backup: dated, outside git, the place from which what was deleted, moved or rebuilt by mistake is put back. Each dated folder has an `INDEX.md` that lets a later reader put anything back without asking. An example:
 
@@ -99,12 +99,12 @@ What happens to the old thing depends on who may still need it.
   ```
 
   An archived `AGENTS.md` or `CLAUDE.md` is renamed (`AGENTS.archived.md`) so that no harness loads it as rules.
-- **The archive makes a removal reversible; the decision to remove stays where it was.** Moving something into the archive, where a reference of this skill says to (an issue's folder at closing), is not removing it. Removing what this task did not create is the user's decision, and so is emptying the archive: list what is there, say what could still be wanted and where else it can be recovered from, and wait for their word.
+- **The archive makes a removal reversible; the decision to remove stays where it was.** Moving something into the archive, where a reference of this skill says to (an issue's folder at closing), is not removing it. Removing for good what this task did not create and git does not hold is the user's decision, and so is emptying the archive: list what is there, say what could still be wanted and where else it can be recovered from, and wait for their word.
 - **A record that is superseded or wrong stays where it is.** What happens to its text is in the records reference of this skill (*Keeping records true*).
 
 ## Temporary files
 
-The common block's guardrail gives the core: a file that a later step or a later session needs lives in the project. The whole rule goes by who will need the file after this session.
+The common block (*Records*) gives the core: a file that a later step or a later session needs lives in the project. The whole rule goes by who will need the file after this session.
 
 - **Nobody will: the session's scratch directory.** Downloads on their way somewhere, staging copies, one-off scripts, intermediate output that minutes can recreate. It is cleared at milestones.
 - **A resumed session, the user or a later reader will: the project**, in the home of the work it belongs to: the experiment's folder for a run's intermediate results, the issue's reference folder for the material of a design or a review, the git-ignored `research/scratch/` for the progress of a long survey. A session can end at any step, and its scratch directory ends with it.

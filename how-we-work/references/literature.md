@@ -1,7 +1,7 @@
 ---
 name: literature
 description: "Finding what others have published (papers, models and weights, code, datasets, the field's guidelines), and importing, reading, recording and citing a paper. The project's file holds its Zotero collection, its directions and the fields next to them, and the venues that count in its field."
-trigger: "Looking for what others have published (papers, models and weights, code, datasets, the field's guidelines), or importing, reading, recording or citing a paper"
+trigger: "Looking for, importing, reading, recording or citing what others have published: papers, models and weights, code, datasets, guidelines"
 ---
 
 # Literature
@@ -83,7 +83,7 @@ A paper the user sends as an example of a direction is both kinds: read it, then
 
 **A dataset found** is entered in the project's dataset register with its link, size, licence and what it could serve. A small one is downloaded to the project's place for outside data, with a note of its source beside it (link, version, licence, date, checksum). A large one is registered and discussed with the user before any download. Where it needs a registration, an agreement or a signature, record the route: the account and the signature are the user's. One whose licence forbids redistribution is used locally only.
 
-**A survey sent to a subagent** takes its breadth from its brief, because the subagent knows only what the brief tells it. A rule that only the main agent has read does not reach it. Besides naming this document, the brief gives what the subagent cannot work out alone: the question in the user's words, the project's directions and the neighbouring fields to cover, the years, what the library already holds, and what the answer will be used to decide. The subagent hands back the papers worth keeping as identifiers; importing them is the main agent's, so that the library has one writer. Whether the subagent may send agents of its own is the common block's rule (*Subagents*).
+**A survey sent to a subagent** takes its breadth from its brief, because the subagent knows only what the brief tells it. A rule that only the main agent has read does not reach it. Besides naming this document, the brief gives what the subagent cannot work out alone: the question in the user's words, the project's directions and the neighbouring fields to cover, the years, what the library already holds, and what the answer will be used to decide. The subagent hands back the papers worth keeping as identifiers; importing them is the main agent's, so that the library has one writer. Whether the subagent may send agents of its own is in the subagents reference (*The brief*).
 
 **On the web, every agent is the user**: their address, their browser, their institution's login, so a site that sees a crowd blocks the user. Inside the paper skills their own rules apply. For any other searching, yours or a subagent's:
 

@@ -63,5 +63,5 @@ The evaluation is objective, and within that the paper presents the method at it
 ## Where the other rules are
 
 - **A figure you drew** is looked at as a rendered image before the user sees it: the common block (*Look, understand, then trust*) and, in the reports reference of this skill, the rule that every figure is looked at. The file format of a manuscript's figures is the manuscript's own; the format rule in the reports reference is for reports.
-- **A figure the user drew or accepted, redrawn:** the seen version stays beside the new one (the common block, *Guardrails*); the layout reference of this skill has the detail on replacing something the user has seen.
-- **What a reviewer, a co-author or a supervisor said about the manuscript** is recorded, and followed point by point until the text answers it, as the records reference of this skill describes for what others said. Each point is weighed on its merits, like any feedback (the common block, *Who decides what*).
+- **A figure the user drew or accepted, redrawn:** the seen version stays beside the new one (the common block, *Records*); the layout reference of this skill has the detail on replacing something the user has seen.
+- **What a reviewer, a co-author or a supervisor said about the manuscript** is recorded, and followed point by point until the text answers it, as the records reference of this skill describes for what others said. Each point is weighed on its merits.

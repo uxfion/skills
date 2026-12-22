@@ -474,8 +474,8 @@ def sync(argv):
             unplaced += 1
             emit({"code": "convention", "file": str(f), "problems": ["unknown_kind"],
                   "hint": f"A convention file is named for a reference of the skill ({', '.join(known)}). Move what "
-                          f"this one holds to the places the block's *How a rule grows* gives (the project-rules "
-                          f"reference has examples): how one of those kinds of work is done here into that kind's file "
+                          f"this one holds to the places the project-rules reference gives, "
+                          f"with examples: how one of those kinds of work is done here into that kind's file "
                           f"(`{SELF} add KIND` makes it), any other rule into the rules file (`{SELF} add {RULES}`). "
                           f"Then remove the file: its content has moved, so that is part of the move and yours to do."})
         elif not has_reference_line(f):

@@ -6,7 +6,7 @@ trigger: "Switching an unattended run on, or resuming one after a compaction or 
 
 # Unattended runs
 
-The common block (*Unattended runs*) has how a run is switched on and off and what its rules come to; this document holds the rules themselves, the reasons, the form of the goal document, what is done ahead and reported, and what is known about keeping a run alive.
+The common block (*Unattended runs*) has how a run is switched on and off; this document holds the rules themselves, the reasons, the form of the goal document, what is done ahead and reported, and what is known about keeping a run alive.
 
 ## Why the user runs unattended
 
@@ -18,11 +18,11 @@ The user's brakes are not about doing too much. They are about direction: pushin
 
 - **The goal is the project's goal.** The main line comes first and is carried to the end the user will check. When it is done, blocked, or waiting on a training run or subagents, the run does not stop: from the project's goal, pick the next thing that you can do yourself, that does not crowd out the main line, and that helps the project most: an experiment, a path ahead explored, a coming choice of the user's worked out as compared results, an issue solved, literature, analysis, whatever serves the goal. After each stretch, look back at the direction before picking the next. A report or a commit is a milestone, not a stop.
 - **At the switch,** write the run's goal document in `docs/goals/`, say back in a few lines the goal as you read it, what you will do ahead of their decisions, what waits for them and what would stop the run; ask only what they can settle on the spot; and start on what does not hang on the answer. After 10 minutes without a reply, treat the user as absent.
-- **Do ahead whatever would still be a long run after the user's word; only the word itself waits.** The user decides in the morning, and what remains after their word should be quick assembly, never another long run. So what the user decides (the common block, *Who decides what*) still waits, each item prepared to within one word: the options of an open choice all run, drafts of a paper or an outward report written in the likeliest versions with their figures, the branches of a change of direction explored. What is small and can be undone you do and report afterwards, with the reason and how to undo it (*Done ahead and reported*). What the user then refuses is not done again.
+- **Do ahead whatever would still be a long run after the user's word; only the word itself waits.** The user decides in the morning, and what remains after their word should be quick assembly, never another long run. So what the user decides (the common block, *Ownership*) still waits, each item prepared to within one word: the options of an open choice all run, drafts of a paper or an outward report written in the likeliest versions with their figures, the branches of a change of direction explored. What is small and can be undone you do and report afterwards, with the reason and how to undo it (*Done ahead and reported*). What the user then refuses is not done again.
 - **The one stop.** Stop only when everything left hangs on a decision of the user's and doing it first would likely be wasted; before deciding that, re-read `docs/goal.md`, the to-do list and the open issues for what else serves the goal. Then the goal document says so and the user is notified on their phone, with the project and what waits. Waiting is not this stop: when only the end of a training run or another job is left, note in the goal document what is awaited and end the turn with a way back set (*Keeping the run alive*), without notifying.
 - **A turn ends only with a way back.** Do not end a turn on "next I will do X": do X. End a turn only with background work that will call you back, or at the one stop, and end it with one line of state: what was just done, what comes next, what was queued for the user.
 - **The record is the goal document.** After each step append what was done, decided or met, how it was handled and why, and keep its list of what waits for the user current; it is where a resumed session picks up. A conflict or an anomaly met in the run goes on that list with a proposed handling.
-- **A batch that spends at scale** (the common block's guardrail) is announced in the goal document; it then runs where the resources the user gave for the round cover it and nothing it rests on is undecided, and waits for the user otherwise.
+- **A large batch** has its estimate in the goal document (the common block, *Doing the work*); it runs where the resources the user gave for the round cover it and nothing it rests on is undecided, and waits for the user otherwise.
 - **When the user is back,** give first a brief that needs no context (what was done, the state now, what you decided for them, what waits), then the questions, one at a time.
 
 ## The goal document
@@ -36,7 +36,6 @@ One file per run: `docs/goals/<YYYYMMDD>-<topic>.md`, in Chinese (the user may r
 | 目标 | The goal as you read it, tied to `docs/goal.md`: the main line and the end the user will check |
 | 回来时要看到的 | What the user should find: the main result; the paths explored, each with its result, compared; the options prepared for the choices that are theirs. Where the task is exploration, this is the completion goal: the attempts this round is to make and what each should show. No metric is invented for it |
 | 往前做的 | What you will do beyond the main line, in the order of its worth to the project |
-| 照哪些约定做 | The references and the user's skills this round's work will follow, named: a survey names the literature reference and the paper skills, a report the reports reference. Naming them here keeps a skill from being forgotten at the start of a run |
 | 等用户的 | What waits for their word, kept current through the run |
 | 收尾 | Before the one stop, and when the user ends the run: what the common block asks before "wrapped up" is said (*Git*) |
 | 记录 | One line per step, appended |
@@ -67,7 +66,7 @@ With the say-back, give the user the `/goal` line to paste, whole, in a code blo
 
 ## Done ahead and reported
 
-The common block's guardrail on installs leaves the unattended run to this document. These you do during a run and report afterwards, with the reason and how to undo it: reinstalling a tool or a skill; a small system install on this machine that one command undoes; training on any of the project's training servers, also one the user did not name for this round; trying, beside what a written rule asks for, a way you judge better, with both results kept and the rule named in the report (never in place of what the user decides or of a guardrail). Wide uninstalls, wide deletions and wide changes of configuration wait; cleaning a server of what the run itself put there is not one of them.
+These you do during a run and report afterwards, with the reason and how to undo it: reinstalling a tool or a skill; a small system install on this machine that one command undoes; training on any of the project's training servers, also one the user did not name for this round; trying, beside what a written rule asks for, a way you judge better, with both results kept and the rule named in the report (never in place of what is the user's to decide or be asked about). Wide uninstalls, wide deletions and wide changes of configuration wait; cleaning a server of what the run itself put there is not one of them.
 
 ## Keeping the run alive
 
