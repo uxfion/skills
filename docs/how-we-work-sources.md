@@ -724,7 +724,7 @@ The block quotes the user only where the words are content of a rule (example me
 
 ### A task's working files
 
-- **Filed by what is made, not by who makes it** (D20261222-22; the whole exchange is in `docs/issues/20261208-how-we-work-task-scratch-and-worker-briefs.md`)
+- **Filed by what is made, not by who makes it** (D20261222-22; the whole exchange is in `docs/issues/archive/20261208-how-we-work-task-scratch-and-worker-briefs-fixed.md`)
   - 2026-12-08, in another project: 「对，你可以用好scratch这个文件夹。一般来说，都是在当前某一个任务下有一个 scratch，做完以后，该挪到哪或者该放到哪就放到哪。」; 「对，我们不能再接 workers 这种目录了，因为是和 subagent 同级的……我感觉 scratch worker 的工作目录，包括一些 task 的文档之类的，应该是 HWW 那边通用的设计。」
 
 ### Temporary files
@@ -840,7 +840,7 @@ The block quotes the user only where the words are content of a rule (example me
 
 ### A session stopped half way
 
-- **`docs/sessions.md`** (D20261222-22; the whole exchange is in `docs/issues/20261208-how-we-work-session-state.md`)
+- **`docs/sessions.md`** (D20261222-22; the whole exchange is in `docs/issues/archive/20261208-how-we-work-session-state-fixed.md`)
   - 2026-12-08, in another project: 「这个文件存在的意义，就是为了保存一些我可能做了一半关掉、转手做其他的，或者先关掉的状态，记录已经做了什么、没做什么之类的」; 「一个项目的 session 状态，我觉得也应该是 HW 通用的东西」; of finished entries: 「任务完成以后，不要一直留在这个 session 的表格中」
 
 ### From the projects' sessions, read 2026-12-24 (D20261224-4)
@@ -871,7 +871,7 @@ The block quotes the user only where the words are content of a rule (example me
 
 ## subagents
 
-- **A debate subagent argues a key decision** (D20261222-21; the whole of what was said is in the issue `20261222-how-we-work-subagent-in-place-of-advisor.md`)
+- **A debate subagent argues a key decision** (D20261222-21; the whole of what was said is in the issue `docs/issues/archive/20261222-how-we-work-subagent-in-place-of-advisor-fixed.md`)
   - 「如果是一些重大的决策、重要的决定等一切重要的事项，你就直接起个debate subagent，然后让他给出一些不同的观点，甚至他也可以主动和你交流沟通。你也可以和他去沟通，来回讨论辩论几下。」
   - Opinion only: 「别让他直接改文件了。你要让他给一个意见返回给你」
   - The time limit, and that it is the debate subagent's alone: 「比方说超10分钟，你就要提醒他一下」; 「本身默认的 sub agent 是没有时间限制的，只有 debate sub agent 才有时间限制」. 15 minutes since 2026-12-24: 「我觉得讨论限时要不放宽到15分钟?」

@@ -1,5 +1,7 @@
 # how-we-work：会话做到一半关掉或转手时，状态写在哪，没有通用的地方
 
+> 2026-12-24 关闭：做到一半的会话有了固定的地方：`docs/sessions.md`（模板 `how-we-work/assets/sessions.md`，`records` 参考 *How to take work up again*），会话开头的同步会列出它们，做完即删（D20261222-22）。
+
 - **来源 · 日期**：一个临床 AI 研究项目，两个 main agent 会话并行（一个写论文，一个做实验），外加几个 Codex worker · 2026-12-08。
 - **背景**：
   - 写论文的会话收尾时，main agent 自己另起了一个交接文件 `manuscript/<paper>/HANDOFF.md`，用户觉得「还是有点问题的」。
@@ -15,7 +17,7 @@
 - **项目里先怎么做的**（2026-12-08）：
   - 新建 `docs/sessions.md`「会话状态」：记还没做完就关掉、或者转手去做别的会话，main agent 会话和 worker（Codex、AGY 等 Herdr 会话）都记在这里，一个会话一节：`### <日期> · <名称>（main agent / Codex / AGY …）`，下面四条：在做什么；做完了什么（带位置）；没做完的、下一步（按先后）；怎么接着做（会话 id、续跑命令、任务书路径）。
   - **写**：会话要关掉、或者转去做别的而事没做完时；派 worker 时先加一节。**删**：事做完、验收过就删，历史留在 git 里。做完的事不留。
-  - worker 一节写短，细节在它 scratch 里的任务书和进度文件中（见 issue `20261208-how-we-work-task-scratch-and-worker-briefs.md`）。项目要做什么仍在 `docs/todo.md`，定了什么在 `docs/decisions/`，会话状态只写接手需要、它们又不写的。
+  - worker 一节写短，细节在它 scratch 里的任务书和进度文件中（见 issue `20261208-how-we-work-task-scratch-and-worker-briefs-fixed.md`）。项目要做什么仍在 `docs/todo.md`，定了什么在 `docs/decisions/`，会话状态只写接手需要、它们又不写的。
   - 原来的 `docs/codex-sessions.md` 并入，做完的 18 行删掉；交接文件的内容压缩成论文会话一节后删去；README 的 docs 表加了一行；项目的 subagents 约定里登记表一条改为「A worker gets a section in `docs/sessions.md` at dispatch …, deleted when the work is accepted … The same file holds the state of a main agent session closed or set aside before its work is done.」
 - **通用规则现在怎么写的**：
   - 通用块「State lives in files」：「so that a run that stops and resumes finds the judgements already made」，但没说会话状态本身写在哪。
@@ -27,7 +29,7 @@
   - 和 `docs/goals/` 的关系要定：无人值守的运行是一种会话，可以由这里的一节指过去，或者并进来。
   - 通用块的「wrapped up」检查加一条：事没做完就关的会话，先在这里写好自己那一节。
   - subagents 参考写明：派 worker 时在这里加一节，验收后删掉。
-- **状态**：已写进 `records` 参考、`docs/sessions.md` 的模板和同步脚本（D20261222-22，用用户点过头的形状，没用下面草稿的一个会话一个文件），未发布；重装后在一个项目里看到照做，再关。原先：处理中（2026-12-08 调研，和 `archive/20261208-how-we-work-todo-fills-with-done-and-trivial-fixed.md` 一起做）。
+- **状态**：已写进 `records` 参考、`docs/sessions.md` 的模板和同步脚本（D20261222-22，用用户点过头的形状，没用下面草稿的一个会话一个文件），未发布；重装后在一个项目里看到照做，再关。原先：处理中（2026-12-08 调研，和 `20261208-how-we-work-todo-fills-with-done-and-trivial-fixed.md` 一起做）。
 
 ## 调研（2026-12-08）
 

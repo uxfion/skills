@@ -72,7 +72,7 @@
 - 20:52 第 12 项做完（D20261222-27）。最重的发现：运行结束或会话被掐断时，没有东西把下一个会话带到没做完的事上，已补。
 - 20:56 整套合起来验收，做完并提交（D20261222-28）。规范检查从 24 秒降到 10 秒。
 - 21:01 第 5 步头一批做完并提交（D20261222-29）。
-- 12-23 15:18 换了会话接手（用户：「接上一次session中断的地方」）。上次停在问用户通用块「原话」那一句，还没有回答。三组测试在 `97dab18` 上都通过。原先写「剩下的都等用户」不准：`20261211-paper-fetch-p2z-batch-import-notes` 和 `20261218-paper-fetch-shared-session-and-import-notes` 里还有不用用户定的，接着做。
+- 12-23 15:18 换了会话接手（用户：「接上一次session中断的地方」）。上次停在问用户通用块「原话」那一句，还没有回答。三组测试在 `c160e7d` 上都通过。原先写「剩下的都等用户」不准：`20261211-paper-fetch-p2z-batch-import-notes` 和 `20261218-paper-fetch-shared-session-and-import-notes` 里还有不用用户定的，接着做。
 - 12-24 用户要逐份过昨晚改的参考（「一份份跟我过一下吧」），不要直接往下做。第一份 `experiments` 按用户的话又改了一遍（D20261224-2），用户看过简报，定了。`training-servers` 也过完了（D20261224-3）。下一份 `records`，再往后是 `layout`、`project-rules`、`reports`、`papers`、`literature`、`maintaining`、`adopting`。每份先对旧版、标尺和 prompt audit 自己过一遍，再给用户讲：删了什么、加了什么、哪些没有用户的话。
 
 ### 试用新版 `unattended`
