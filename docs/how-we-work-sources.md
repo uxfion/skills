@@ -280,7 +280,7 @@ The block quotes the user only where the words are content of a rule (example me
 - **While the method still changes, our own ideas come first and repeats last**
   - 2026-12, in another project: 「重复实验不要排那么高的优先级，排低一点。最主要是把我们自己的创新点那几个实验做好，而不是这么快去做重复实验。因为我们的创新点或者整个论文方法可能都还会变动，现在做重复实验是没有用的。」
 - **A card goes from one run to the next, and the cards are watched too** (training-servers, *Watching*)
-  - 2026-12-08, in another project, of a card that stood idle: 「这种为什么你没有监控到？你看要不要优化一下」「而且万一他卡在那一晚上，你就一晚上不动吗？」
+  - 2026-12-08, in another project, of a card that stood idle: 「这种为什么你没有监控到？你看要不要优化一下」「而且万一他卡在那一晚上，你就一晚上不动吗？」「当显存占用低于多少、显卡利用率低于多少时，你需要自己去处理。因为这是个事件，你需要看一下 watch 脚本里面，要不要优化一下」; 2026-12-14 「监控那几张卡的利用率低于多少，或者显存低于多少，就会有一个事件提醒，最多 3 次。这样你才不会漏掉呀」. Built into `watch.py` as the `gpus` item (D20261224-9); low memory by itself is reported only where a spec asks for it, since in two weeks of real use nearly every such reminder ended in an exemption.
 
 ### From one run to the next (inside *What runs*)
 
@@ -933,6 +933,8 @@ The block quotes the user only where the words are content of a rule (example me
 
 ### Before the user leaves
 
+- **A guard outside the session tells the user when the run stands still** (D20261224-10): the user, 2026-12-24, of the nights an agent died unseen, chose one push to the phone per standstill, and no added retries: 「也不是用刻意去，出错了就重试，因为本身 Claude Code 都有这些机制的」
+- **`watch.py wait` is the same in Claude Code and Codex, and nothing piles up behind a long turn** (D20261224-11, -12): 2026-12-24 「我是希望两者是统一的」; 2026-12-24 「监控脚本好像对 Codex 不太支持，它就连续一直发各种通知，干扰了主进程的工作」; 2026-12-09, diffusion, under some sixty queued events: 「关掉监视器，这种通知现在没意义了，不要让它打扰到你工作」
 - **What you say back has the four parts**
   - Incident: the one time the say-back was done well, the user widened the scope within two minutes.
 

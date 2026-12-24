@@ -34,7 +34,7 @@ The line is the user's own: 「等我那一句话，会不会浪费第二天」.
 
 With it go your own questions, as one numbered list: what they can settle on the spot, or what only they can open in the coming hours (a login that will expire; a step the harness may refuse, which they grant in a message of their own that names the action and its target). Start at once on what does not hang on an answer. After 10 minutes without a reply, treat the user as absent; where they have already gone (「我睡了」), all this goes into the run's document and nothing waits.
 
-**Set the work up so that it goes on by itself:** the queue several deep on the machine that runs it, what the user needs in the morning first (the training-servers reference, *Launching*, *Watching*), and `watch.py wait` on it as a background command of the main agent, since a monitor that only writes a log wakes nobody. Where the harness starts no turn when a background command ends, the project keeps a relay that delivers the event (`watch.py -h`); send one test event through it before the user leaves.
+**Set the work up so that it goes on by itself:** the queue several deep on the machine that runs it, what the user needs in the morning first (the training-servers reference, *Launching*, *Watching*), and `watch.py wait` on it as a background command of the main agent, since a monitor that only writes a log wakes nobody. Start `watch.py guard` on the run's document too: a session that dies cannot say so itself, and the guard, which runs outside it, pushes to the user's phone when nothing has moved for half an hour.
 
 ## While they are away
 
@@ -81,4 +81,4 @@ Bark, with the settings in `~/.config/bark/config.json` (`server_url`, `device_k
 - **目标:** the project's goal, and what was said back before they left.
 - **记录:** what neither git nor a run record shows and a later session would need, such as a decision and its reason, or what was tried and failed.
 
-A session that takes the run up again reads 现在, says in its first message that the run is on, holds the clock against what is due, sees what really runs, and starts again the monitors that no longer do. After a usage limit the subagents do not come back by themselves: message each one.
+A session that takes the run up again reads 现在, says in its first message that the run is on, holds the clock against what is due, sees what really runs, starts the guard anew, and starts again the monitors that no longer do. After a usage limit the subagents do not come back by themselves: message each one.

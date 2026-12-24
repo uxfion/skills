@@ -5,11 +5,12 @@
 # ///
 """watch: waits on long jobs, here or on a host reached over ssh, and returns when one has something for an agent.
 
-While a long job runs, no agent's turn is spent on it: `watch.py wait`, run as a background command of the main
-agent, returns only on an event, and its return is what calls the agent back (where the harness does not call an
-agent back when a background command ends, the project keeps a relay that delivers what wait printed). A wait in a
-subagent's session keeps that subagent alive: a subagent that launches a job writes its spec, sees `items` answer,
-hands the spec's path back and ends.
+While a long job runs, no agent's turn is spent on it: `watch.py wait`, run as a background command of the main agent,
+returns only on an event, and that calls the agent back. It is run the same way in Claude Code, which calls the agent
+back when a background command ends, and in Codex, which does not: there wait hands the events to the session itself.
+In another harness that does neither the project keeps a relay: one message to the session, then it ends, since one
+that loops piles up messages behind a long turn. A wait in a subagent's session keeps that subagent alive: a subagent
+that launches a job writes its spec, sees `items` answer, hands the spec's path back and ends.
 
 The script makes only the observations that need no judgement. The rest is the agent's, per job: what the job leaves
 to be seen (its driver writes a done marker, a failure marker with the failing step and its log's last lines, a pid
@@ -19,10 +20,11 @@ until on each item that a finished or failed unit makes meaningless, so that one
 this job needs, as a check command; and what to do with an event.
 
 The flow: write the spec beside the job and name its path in the job's README; run `items` until every item answers;
-before relying on the route back for the first time in a session, send one test event through it (`wait -h`); wait;
-on return (exit 1, which a harness may label as failed), read each record, in what wait printed or in X.events.jsonl,
-act, and wait again over the specs of the jobs still running (a finished job's spec is
-left out: nothing else ends a wait). After a restart or a compaction, read each X.events.jsonl first.
+before relying on the route back for the first time in a session, send one test event through it (`wait -h`); wait; on
+return (exit 1, which a harness may label as failed), read each record, in what wait printed or in X.events.jsonl,
+act, and wait again over the specs of the jobs still running (a finished job's spec is left out: nothing else ends a
+wait). A new job joins at any time: a spec of its own under a second wait, or its items added to a spec that is waited
+on, which is read again each round. After a restart or a compaction, read each X.events.jsonl first.
 
 A spec is a JSON file in the project, in the directory of the job it watches (also when the job runs on a host):
 {"interval": 60, "timeout": 60, "watch": [ITEM, ...]}. Each item has a "name" (unique in its spec), an optional
@@ -43,14 +45,18 @@ Paths may hold the globs *, ? and [...].
   "exits": PID | PIDFILE   the process is gone (a pid file is read again each round)
   "free": PATH, "below": GIB
                            free space on PATH's disk under GIB
+  "gpus": [INDEX, ...] | "all"
+                           cards that need a look, by nvidia-smi: under 20 % busy for 10 minutes, empty or with its
+                           memory still held (a hung job, a server without work); under 50 % busy on average over 30
+                           minutes (underfed); no longer listed. The same finding comes three times at most, 15
+                           minutes apart. With "memory": PERCENT also a card that computes with less than that of its
+                           memory in use over 30 minutes. Name every card the project may use now, those without a
+                           job too: every marker can read finished while a card stands empty
   "check": COMMAND         a shell command (run by sh on "host" in the login's home directory, or here in the
                            spec's directory): exit 0 with stdout other than the stdout last reported is an event,
                            its last 20 lines the event's tail (stderr is shown only when the check is broken), so a
                            check that prints what it found (the hundreds of a count, the pid on a card) reports
                            each new finding; 1 is quiet; any other status or a timeout means the check is broken
-
-Cards that stand idle, though every marker reads finished, as such a check (a mean over 20 seconds; no state kept):
-  nvidia-smi dmon -s u -c 20 | awk '!/^#/{s[$1]+=$2;n[$1]++} END{for(g in s) if(s[g]/n[g]<10) print "card "g" idle"}' | sort | grep .
 
 A condition longer than a line, or one only this job has, goes into a small program beside the spec that "check"
 calls: it looks once, prints what it found, exits 0 or 1, and keeps no state of its own (the watcher remembers what it
@@ -67,28 +73,45 @@ more for each check it runs); a timeout counts as a failure.
 
 An event about the job is reported once: a new file (by path and time), new lines, a stall (again after each further
 quiet time), a pid gone (again for another pid), space falling under the floor (again after it rose), a check that
-exits 0 with new output (again, with the same output, after it was 1). What the watcher cannot see is reported on every wait until it can:
-a host that failed three rounds in a row (unreachable), a check that is broken, a path that does not exist (broken).
+exits 0 with new output (again, with the same output, after it was 1); a card three times at most (gone for an hour,
+it starts again). What the watcher cannot see is reported on every wait until it can: a host that failed three rounds
+in a row (unreachable), a check that is broken, a path that does not exist, nvidia-smi without an answer three rounds
+in a row (broken).
 Beside each spec X.json: X.events.jsonl, every event appended before it is printed, and X.state.json, what was
-reported and when each stalls item last changed, so that a new wait goes on where the last one stopped.
+reported, when each stalls item last changed and how busy the cards were, so that a new wait goes on where the last
+one stopped.
 
 Exit codes, every word: 0 done (stderr empty); 1 something is yours to act on: stdout's lines say what, and stderr
 ends with {"summary": ...}; 2 the command cannot go on (a spec it cannot read or that breaks the form above, a spec
 another wait holds, an error of its own): stderr's last line is {code, hint, ...}.
+
+A training run on a host, whose driver writes DONE or FAILED_<step>, run.pid and logs, and the project's cards:
+  {"watch": [
+    {"name": "run ended", "host": "gpu1", "appears": "/data/proj/exp1/DONE"},
+    {"name": "a step failed", "host": "gpu1", "appears": "/data/proj/exp1/FAILED_*"},
+    {"name": "driver", "host": "gpu1", "exits": "/data/proj/exp1/run.pid", "until": "/data/proj/exp1/DONE"},
+    {"name": "log", "host": "gpu1", "stalls": "/data/proj/exp1/logs/*.log", "quiet": 2400, "until": "/data/proj/exp1/DONE"}]}
+  {"watch": [{"name": "cards", "host": "gpu1", "gpus": [0, 1]}, {"name": "local card", "gpus": "all"}]}
 
 Examples:
   watch.py items runs/watch.json
   watch.py wait runs/watch.json ../other-line/runs/watch.json    # as a background command of the main agent
 """
 import argparse
+import base64
 import contextlib
 import fcntl
+import functools
 import glob
+import hashlib
 import json
 import math
 import os
 import re
 import shlex
+import shutil
+import socket
+import struct
 import subprocess
 import sys
 import time
@@ -96,18 +119,26 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 SELF = Path(__file__).name
-# word: (script, what it does). Both words run here, in watch.py.
+# word: (script, what it does). All of them run here, in watch.py.
 WORDS = {
     "wait": (None, "wait until a round sees events in the specs; print and record them, then exit 1"),
     "items": (None, "look once: each item's present state, and whether it answers; writes nothing"),
+    "guard": (None, "push to the user's phone when an unattended run stands still; runs outside the session"),
 }
 OK, ACT, CANNOT = 0, 1, 2
-KINDS = ("appears", "grows", "stalls", "exits", "free", "check")
-KEYS = {"name", "host", "until", "quiet", "below", "after", *KINDS}
+KINDS = ("appears", "grows", "stalls", "exits", "free", "gpus", "check")
+KEYS = {"name", "host", "until", "quiet", "below", "after", "memory", *KINDS}
 CHECK_LINES = 20   # the output of a check kept: what identifies its finding, and the event's tail
 FAILS_BEFORE_UNREACHABLE = 3
 END = "END-OF-PROBE"   # the probe's last line: a reply without it was cut short, and counts as a failed round
 TAIL_LINES, TAIL_BYTES, PATHS_SHOWN = 20, 4096, 5
+IDLE_UTIL, IDLE_FOR, EMPTY_MEMORY = 20, 600, 30   # percent, seconds, percent
+FED_UTIL, FED_OVER = 50, 1800
+LOOKED_AWAY = 300   # a card not seen for this long: what it did meanwhile is unknown, and its count starts again
+REMINDERS, REMIND_EVERY, FORGET_AFTER = 3, 900, 3600   # a finding gone for FORGET_AFTER starts again at one
+# three looks a second apart, since one falls easily between two batches; a driver that hangs ends the first look
+GPU_LOOKS = ("for s in 1 2 3; do timeout 15 nvidia-smi --query-gpu=index,utilization.gpu,memory.used,memory.total "
+             "--format=csv,noheader,nounits || exit 1; [ $s = 3 ] || sleep 1; done")
 HINTS = {
     "appeared": "Read the file: act on what it says, then wait again.",
     "grew": "Read the new lines: act on them, then wait again.",
@@ -115,6 +146,9 @@ HINTS = {
     "exited": "The process is gone and its until has not appeared: read its log, find why, then decide.",
     "low_space": "Free space before the job fills the disk, or stop what fills it.",
     "fired": "The check's condition holds: act on it.",
+    "cards": "Empty: give it the queue's next run. Memory held: a hung job, or a server without work; look at its "
+             "process. Underfed: a larger batch, more loader workers, or a second job beside it. Another person's job: "
+             "leave it.",
     "broken": "This item cannot be seen: fix the spec or the path, then wait again.",
     "unreachable": "Nothing on this host can be seen: try it yourself; if it stays down, report it.",
 }
@@ -184,7 +218,9 @@ class Spec:
         self.shown = str(path)
         if not self.path.is_file():
             raise Stop("file_not_found", "Name a spec file (watch.py -h has the form).", spec=self.shown)
+        self.unread = None
         try:
+            self.changed = os.stat(self.path).st_mtime_ns
             data = json.loads(self.path.read_text(encoding="utf-8"))
         except (OSError, UnicodeDecodeError, json.JSONDecodeError) as e:
             raise Stop("bad_spec", "The spec is not readable JSON.", spec=self.shown, detail=str(e))
@@ -239,10 +275,18 @@ class Spec:
         elif kind == "exits":
             if isinstance(value, bool) or not (isinstance(value, int) and value > 0 or isinstance(value, str) and value):
                 self.bad(f"{name}: exits takes a pid or a pid file")
+        elif kind == "gpus":
+            if value != "all" and not (isinstance(value, list) and value and len(set(map(str, value))) == len(value)
+                                       and all(isinstance(x, int) and not isinstance(x, bool) and x >= 0 for x in value)):
+                self.bad(f'{name}: gpus takes a list of card indices, or "all"')
+            if "memory" in item and (isinstance(item["memory"], bool) or not isinstance(item["memory"], (int, float))
+                                     or not 0 < item["memory"] <= 100):
+                self.bad(f"{name}: memory is a percentage")
         elif not isinstance(value, str) or not value:
             self.bad(f"{name}: {kind} takes one {'command' if kind == 'check' else 'path'}")
-        if "quiet" in item and kind != "stalls" or "below" in item and kind != "free" or "after" in item and kind != "grows":
-            self.bad(f"{name}: quiet goes with stalls, below with free, after with grows")
+        if "quiet" in item and kind != "stalls" or "below" in item and kind != "free" or "after" in item and kind != "grows" \
+                or "memory" in item and kind != "gpus":
+            self.bad(f"{name}: quiet goes with stalls, below with free, after with grows, memory with gpus")
         if "after" in item and (isinstance(item["after"], bool) or not isinstance(item["after"], int) or item["after"] < 0):
             self.bad(f"{name}: after is a number of lines")
         if "until" in item and not texts(item["until"]):
@@ -286,6 +330,13 @@ def facts_local(spec, item):
             out["gib"] = vfs.f_bavail * vfs.f_frsize / 2**30   # what df calls available
         except OSError:
             out["gib"] = None
+    elif kind == "gpus":
+        try:
+            done = subprocess.run(["sh", "-c", GPU_LOOKS], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                  stderr=subprocess.STDOUT, text=True, timeout=spec.timeout)
+            read_cards(out, done.stdout.splitlines())
+        except subprocess.TimeoutExpired:
+            read_cards(out, ["timed out"])
     elif kind == "check":
         try:
             done = subprocess.run(["sh", "-c", value], cwd=spec.dir, stdin=subprocess.DEVNULL, capture_output=True,
@@ -296,6 +347,18 @@ def facts_local(spec, item):
             out["status"], out["out"], out["err"] = "timeout", [], []
     out["until"] = any(glob.glob(spec.local(u)) for u in listed(item.get("until", [])))
     return out
+
+
+def read_cards(out, lines):
+    """GPU_LOOKS' lines into out["cards"], {index: [(percent busy, percent of memory used), ...]}, and out["err"],
+    the last line that is no card's: why there is none."""
+    out["cards"], out["err"] = {}, []
+    for line in lines:
+        try:
+            index, busy, used, total = (float(x) for x in line.split(","))
+            out["cards"].setdefault(int(index), []).append((busy, 100 * used / total))
+        except (ValueError, ZeroDivisionError):
+            out["err"] = [line] if line.strip() else out["err"]
 
 
 def stat(path):
@@ -362,6 +425,8 @@ def probe_script(items):
         elif kind == "free":
             q = shlex.quote(value)
             lines.append(f'k=$(df -Pk {q} 2>/dev/null | awk "NR==2 {{print \\$4}}"); printf "F\\t{i}\\t%s\\n" "${{k:--}}"')
+        elif kind == "gpus":
+            lines.append(f"( {GPU_LOOKS} ) 2>&1 </dev/null | while IFS= read -r l; do printf 'N\\t{i}\\t%s\\n' \"$l\"; done")
         elif kind == "check":
             seconds = max(1, math.ceil(item.get("_timeout", 60)))
             # stdout into o, stderr into e, without a file on the host: fd 3 is the probe's output, fd 4 e's pipe
@@ -397,6 +462,8 @@ def facts_remote(host, items, timeout):
             out[i]["files"] = []
         elif item["kind"] == "check":
             out[i].update(out=[], err=[])
+        elif item["kind"] == "gpus":
+            read_cards(out[i], [line.split("\t", 2)[2] for line in done.stdout.splitlines() if line.startswith(f"N\t{i}\t")])
     for line in done.stdout.splitlines():
         f = line.split("\t", 2) if line[:2] in ("O\t", "E\t") else line.split("\t")
         if len(f) < 3 or not f[1].isdigit() or int(f[1]) >= len(items):
@@ -534,6 +601,16 @@ def judge(spec, item, f, st, t):
             return None
         return {"code": "low_space", **base, "detail": f"{f['gib']:.1f} GiB free under {item['value']}, floor "
                                                          f"{item['below']} GiB"}
+    if kind == "gpus":
+        if f["until"]:
+            st.clear()
+            return None
+        st["failed"] = 0 if f["cards"] else st.get("failed", 0) + 1
+        if st["failed"]:   # one look that fails is no news, as with a host
+            return {"code": "broken", **base, "detail": "nvidia-smi shows no card", "tail": f["err"]} \
+                if st["failed"] >= FAILS_BEFORE_UNREACHABLE else None
+        lines = cards_to_look_at(item, f["cards"], st, t, max(LOOKED_AWAY, 3 * spec.interval))
+        return {"code": "cards", **base, "tail": lines} if lines else None
     if kind == "check":
         if f["until"]:
             return None
@@ -547,6 +624,45 @@ def judge(spec, item, f, st, t):
         st["reported"] = f["out"]
         return {"code": "fired", **base, "tail": f["out"]}
     return None
+
+
+def cards_to_look_at(item, cards, st, t, looked_away):
+    """A line for each card whose finding is due for a reminder; `st` keeps the cards' looks and what was said."""
+    found, looks = {}, st.setdefault("looks", {})
+    mean = lambda xs: sum(xs) / len(xs)
+    for card in sorted(cards) if item["value"] == "all" else item["value"]:
+        if card not in cards:
+            found[card, "missing"] = "nvidia-smi no longer lists it"
+            continue
+        past = looks.get(str(card), [])
+        if past and t - past[-1][0] > looked_away:
+            past = []
+        busy, memory = zip(*cards[card])
+        past = [p for p in past if t - p[0] <= FED_OVER + looked_away] + [[t, max(busy), mean(busy), max(memory)]]
+        looks[str(card)] = past
+        seen, held = t - past[0][0], past[-1][3]
+        lately = [p for p in past if t - p[0] <= IDLE_FOR]
+        longer = [p for p in past if t - p[0] <= FED_OVER]
+        if seen >= IDLE_FOR and all(p[1] < IDLE_UTIL for p in lately):
+            since = next((p[0] for p in reversed(past) if p[1] >= IDLE_UTIL), past[0][0])
+            kind = "empty" if held < EMPTY_MEMORY else "idle, memory held"
+            found[card, kind] = f"{kind}: nothing computed for {(t - since) / 60:.0f} min, {held:.0f} % of its memory held"
+        # the last minutes count on their own too: a job that has just started is not blamed for the wait before it
+        elif seen >= FED_OVER and mean([p[2] for p in longer]) < FED_UTIL and mean([p[2] for p in lately]) < FED_UTIL:
+            found[card, "underfed"] = f"underfed: {mean([p[2] for p in longer]):.0f} % busy over {FED_OVER / 60:.0f} min, " \
+                                      f"{held:.0f} % of its memory held"
+        elif seen >= FED_OVER and mean([p[3] for p in longer]) < item.get("memory", 0):
+            found[card, "memory"] = f"room left: {mean([p[3] for p in longer]):.0f} % of its memory held over " \
+                                    f"{FED_OVER / 60:.0f} min, {mean([p[2] for p in longer]):.0f} % busy"
+    said = st["said"] = {k: v for k, v in st.get("said", {}).items() if t - v["last"] <= FORGET_AFTER}
+    lines = []
+    for (card, kind), text in found.items():
+        record = said.setdefault(f"{card} {kind}", {"first": t, "times": 0})
+        record["last"] = t
+        if record["times"] < REMINDERS and t >= record["first"] + record["times"] * REMIND_EVERY:
+            record["times"] += 1
+            lines.append(f"card {card} {text} (reminder {record['times']} of {REMINDERS})")
+    return lines
 
 
 def finish(event, spec, item):
@@ -602,9 +718,13 @@ def save(spec, state):
 
 WAIT = """wait until a round sees events in the specs; print and record them, then exit 1
 
-Each event is one JSON line, its code one of appeared, grew, stalled, exited, low_space, fired, broken, unreachable
-(watch.py -h says when each comes), with spec, name, host, at, hint, and where it applies count, paths or path,
-detail, and tail (the file's last lines). Two waits on one spec at once: the second exits 2.
+Each event is one JSON line, its code one of appeared, grew, stalled, exited, low_space, cards, fired, broken,
+unreachable (watch.py -h says when each comes), with spec, name, host, at, hint, and where it applies count, paths or
+path, detail, and tail (the file's last lines). Two waits on one spec at once: the second exits 2.
+
+In Codex (CODEX_THREAD_ID) the events, without their tails, also go into the session as a tool's output: into the turn
+that runs, or a new one. A session that is not on Codex's local server (one started with -c, say) gets them as a
+queued message, read after its turn. The summary says which: delivered.
 
 Exit codes: 1 events printed (stderr ends with {"summary": ...}); 2 a spec it cannot read or that breaks the form,
 a spec another wait holds, an error of its own (stderr's last line {code, hint, ...}). It never exits 0.
@@ -623,6 +743,109 @@ def wait(argv):
     p.add_argument("specs", metavar="SPEC", nargs="+", help="spec files (watch.py -h has the form)")
     args = p.parse_intermixed_args(argv)
     specs = specs_of(args.specs)
+    began = time.time()
+    try:
+        events = wait_for(specs)
+    except Exception as e:
+        if time.time() - began > 60:   # before that the agent still sees the command end
+            to_codex(f"`watch.py wait` ended by an error, and nothing is watched now: {type(e).__name__}: {e}")
+        raise
+    counts = {}
+    for event in events:
+        emit(event)
+        counts[event["code"]] = counts.get(event["code"], 0) + 1
+    again = shlex.join([SELF, "wait", *(spec.shown for spec in specs)])
+    way = to_codex("\n".join([
+        f"From a monitor, not from the user. Act on each event (its tail is in X.events.jsonl beside the spec), then run "
+        f"`{again}` in the background again, without the specs of finished jobs.",
+        *(json.dumps({k: v for k, v in event.items() if k != "tail"}, ensure_ascii=False) for event in events)]))
+    emit({"summary": counts, **({"delivered": way} if way else {})}, sys.stderr)
+    return ACT
+
+
+def to_codex(text):
+    """Hands the text to the Codex session this command runs in, and says how; None outside Codex."""
+    thread = os.environ.get("CODEX_THREAD_ID")
+    if not thread or harness() == "claude":
+        return None
+    try:
+        codex_turn(thread, text)
+        return "into the session"
+    except Exception:   # not on the local server, or a server that speaks otherwise: the documented command is left
+        pass
+    for attempt in range(3):
+        time.sleep(3 * attempt)
+        try:
+            done = subprocess.run(["codex", "queue", "--thread", thread, "--message", text], stdin=subprocess.DEVNULL,
+                                  capture_output=True, text=True, timeout=60)
+            if done.returncode == 0:
+                return "queued for after its turn"
+            why = (done.stderr.strip().splitlines() or [f"exit {done.returncode}"])[-1]
+        except (OSError, subprocess.TimeoutExpired) as e:
+            why = type(e).__name__
+    return f"not delivered: {why}"
+
+
+def harness():
+    """The nearest of the processes above this one that is a harness: one may have been started from the other, and
+    then its environment holds the variables of both."""
+    pid = os.getppid()
+    while pid > 1:
+        try:
+            name = Path(f"/proc/{pid}/comm").read_text().strip()
+            if name in ("claude", "codex"):
+                return name
+            pid = int(Path(f"/proc/{pid}/stat").read_text().rpartition(")")[2].split()[1])
+        except (OSError, ValueError, IndexError):
+            break
+    return None
+
+
+def codex_turn(thread, text):
+    """turn/start with a tool's output, on Codex's local app server (learn.chatgpt.com/docs/app-server.md): JSON-RPC in
+    WebSocket frames over its Unix socket. An idle session starts a turn on it, a busy one takes it into its turn."""
+    home = os.environ.get("CODEX_HOME") or Path.home() / ".codex"
+    with socket.socket(socket.AF_UNIX) as s:
+        s.settimeout(20)
+        s.connect(os.path.realpath(Path(home, "app-server-control", "app-server-control.sock")))
+        s.sendall(b"GET / HTTP/1.1\r\nHost: localhost\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
+                  b"Sec-WebSocket-Version: 13\r\nSec-WebSocket-Key: " + base64.b64encode(os.urandom(16)) + b"\r\n\r\n")
+        with s.makefile("rb") as replies:
+            if b" 101 " not in replies.readline():
+                raise ValueError("no websocket")
+            while replies.readline().strip():
+                pass
+
+            def send(message):
+                data, mask = json.dumps(message).encode(), os.urandom(4)
+                size = struct.pack(">BH", 0xFE, len(data)) if len(data) < 65536 else struct.pack(">BQ", 0xFF, len(data))
+                s.sendall(b"\x81" + size + mask + bytes(b ^ mask[i % 4] for i, b in enumerate(data)))
+
+            def receive():
+                data = b""
+                while True:
+                    first, size = struct.unpack(">BB", replies.read(2))
+                    size = struct.unpack(">H", replies.read(2))[0] if size == 126 else \
+                        struct.unpack(">Q", replies.read(8))[0] if size == 127 else size
+                    part = replies.read(size)
+                    if first & 15 < 3:   # text and its continuations; pings are left alone, the exchange is short
+                        data += part
+                        if first & 128:
+                            return json.loads(data)
+
+            def call(number, method, params):
+                send({"id": number, "method": method, "params": params})
+                while (reply := receive()).get("id") != number or "method" in reply:
+                    pass
+                return reply["result"]   # an error has none: the thread is not loaded here
+
+            call(1, "initialize", {"clientInfo": {"name": "watch", "title": "watch.py", "version": "1"}})
+            send({"method": "initialized"})
+            call(2, "turn/start", {"threadId": thread, "input": [], "toolOutput": {"name": "watch", "output": text}})
+
+
+def wait_for(specs):
+    """The events of the first round that has any, recorded and acknowledged."""
     with contextlib.ExitStack() as stack:
         for spec in specs:
             fh = stack.enter_context(open(spec.events_path, "a", encoding="utf-8"))
@@ -634,11 +857,14 @@ def wait(argv):
                            spec=spec.shown)
             spec.events = fh
         states = [load_state(spec) for spec in specs]
-        interval = min(spec.interval for spec in specs)
         fails = {}
         while True:
             t = time.time()
+            specs = [reread(spec) for spec in specs]
             events = round_events(specs, states, fails, t)
+            events += [(spec, {}, {"code": "broken", "spec": spec.shown, "name": "the spec itself", "host": "local",
+                                   "at": now(), "detail": spec.unread["detail"]})
+                       for spec in specs if spec.unread and spec.unread["rounds"] == FAILS_BEFORE_UNREACHABLE]
             # recorded before acknowledged, acknowledged before printed: a wait killed at any point loses no event
             done = [(spec, finish(event, spec, item)) for spec, item, event in events]
             for spec, event in done:
@@ -647,23 +873,34 @@ def wait(argv):
             for spec, state in zip(specs, states):
                 save(spec, state)
             if done:
-                for _, event in done:
-                    emit(event)
-                counts = {}
-                for _, event in done:
-                    counts[event["code"]] = counts.get(event["code"], 0) + 1
-                emit({"summary": counts}, sys.stderr)
-                return ACT
-            time.sleep(max(0.0, interval - (time.time() - t)))
+                return [event for _, event in done]
+            time.sleep(max(0.0, min(spec.interval for spec in specs) - (time.time() - t)))
+
+
+def reread(spec):
+    """The spec as its file is now, so that a job is added to a wait by adding its items. One that cannot be read, half
+    written perhaps, leaves the last good one at work, and is an event once it stays so."""
+    try:
+        changed = os.stat(spec.path).st_mtime_ns
+        if changed == spec.changed:
+            return spec
+        new = Spec(spec.path)
+        new.shown, new.events = spec.shown, spec.events
+        return new
+    except (OSError, Stop) as e:
+        why = e.line.get("detail") or e.line["hint"] if isinstance(e, Stop) else type(e).__name__
+        spec.unread = {"rounds": (spec.unread or {"rounds": 0})["rounds"] + 1, "detail": why}
+        return spec
 
 
 ITEMS = """look once: each item's present state, and whether it answers; writes nothing
 
 Use it after writing a spec and before relying on it: an item that does not answer would never report. One JSON line
 per item: code ok or not_answering, spec, name, host, kind, until (whether it exists), and the item's present facts
-(files, lines, files and newest for stalls, pid and alive, gib, status). Not answering: its host cannot be read, a
-pid gone or a pid file without a pid while its until is absent, a stalls item that matches no file, a grows file or
-a free path that does not exist, a check that exits other than 0 or 1. An appears item with no file yet answers.
+(files, lines, files and newest for stalls, pid and alive, gib, status). Not answering: its host cannot be read, a pid
+gone or a pid file without a pid while its until is absent, a stalls item that matches no file, a grows file or a free
+path that does not exist, a check that exits other than 0 or 1, a card nvidia-smi does not list. An appears item with
+no file yet answers.
 
 Exit codes: 0 every item answers; 1 some do not (stderr ends with {"summary": ...}); 2 a spec it cannot read or that
 breaks the form (stderr's last line {code, hint, ...}).
@@ -696,6 +933,8 @@ def items(argv):
                 shown = {k: v for k, v in f.items() if k not in ("until", "err")}
                 if "files" in shown:
                     shown["files"] = len(shown["files"])
+                if "cards" in shown:   # the last of the three looks
+                    shown["cards"] = {c: f"{x[-1][0]:.0f} % busy, {x[-1][1]:.0f} % of memory" for c, x in f["cards"].items()}
                 if shown.get("gib") is not None:
                     shown["gib"] = round(shown["gib"], 1)
                 line.update(shown)
@@ -723,12 +962,194 @@ def silent_why(item, f):
         return f"no file {item['value']}"
     if kind == "free" and f["gib"] is None:
         return f"no path {item['value']}"
+    if kind == "gpus" and not f["cards"]:
+        return "nvidia-smi shows no card" + (f": {f['err'][0]}" if f["err"] else "")
+    if kind == "gpus" and item["value"] != "all" and (gone := [c for c in item["value"] if c not in f["cards"]]):
+        return f"nvidia-smi lists no card {', '.join(map(str, gone))}"
     if kind == "check" and f["status"] not in (0, 1):
         return f"the check exits {f['status']}" + (f": {' / '.join(f['err'])}" if f.get("err") else "")
     return None
 
 
-WORD_RUNS = {"wait": wait, "items": items}
+GUARD = """push to the user's phone when an unattended run stands still; runs outside the session
+
+RUN is the run's document (docs/goals/), whose first line says 进行中 while the run is on. A session that is killed
+takes its waits with it, and a turn that fails on the service or the login may have no turn after it: nothing inside
+the session can tell the user. The guard is a systemd user service of its own. Every minute it looks for a sign of
+life: the harness's session files of this project change (the agent or a subagent works), or a `watch.py wait` on a
+spec of this project runs and the agent has moved since its last event. After 30 minutes without one it pushes once
+through Bark (~/.config/bark/config.json: server_url, device_key), and again only when the run has moved in between.
+
+Start it when the run starts, and again in the session that takes the run up: the new guard replaces the old one. The
+first start pushes a message too, and fails where that push does. It ends by itself once the document's first line no
+longer says 进行中, and with the machine. Each push leaves a line in `journalctl --user -u UNIT`.
+
+Exit codes: 0 the guard is on (one line: code guarding, unit, sessions, hint); 2 there is no guard (stderr's last line
+{code, hint, ...}).
+
+Examples:
+  watch.py guard docs/goals/20261224-main-line.md
+  watch.py guard --sessions "$HOME/.other-harness/sessions/*.db*" docs/goals/20261224-main-line.md
+"""
+
+
+def guard(argv):
+    first, _, rest = GUARD.strip().partition("\n")
+    p = Parser(prog=f"{SELF} guard", description=first, epilog=rest.strip(),
+               formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("run", metavar="RUN", help="the run's document")
+    p.add_argument("--sessions", metavar="GLOB", action="append",
+                   help="files that change while the agent works; Claude Code's and Codex's are found without it")
+    p.add_argument("--after", metavar="SECONDS", type=float, default=1800, help="how long without a sign (default 1800)")
+    p.add_argument("--every", metavar="SECONDS", type=float, default=60, help="time between looks (default 60)")
+    p.add_argument("--here", action="store_true", help="guard in this process, as the service does")
+    p.add_argument("--no-test", action="store_true", help="push nothing at the start")
+    args = p.parse_intermixed_args(argv)
+    doc = Path(args.run).resolve()
+    if not run_is_on(doc):
+        raise Stop("not_on", "Start it on the document of a run that is on: its first line says 进行中.", run=args.run)
+    root = next((d for d in doc.parents if (d / ".git").exists()), doc.parent)
+    sessions = [os.path.abspath(g) for g in args.sessions or sessions_here()]
+    if not last_moved(sessions, root):
+        raise Stop("no_sessions", "Name the files this harness writes while the agent works: --sessions GLOB.",
+                   sessions=sessions)
+    bark()
+    if args.here:
+        return stand_guard(doc, root, sessions, args)
+    if not shutil.which("systemd-run"):
+        raise Stop("no_systemd", "Without a service manager a guard would die with the session: go on without one, and "
+                                 "tell the user.")
+    unit = f"watch-guard-{re.sub(r'[^A-Za-z0-9]+', '-', root.name)}-{hashlib.sha256(str(root).encode()).hexdigest()[:8]}"
+    on = subprocess.run(["systemctl", "--user", "is-active", "--quiet", unit]).returncode == 0
+    if on:
+        subprocess.run(["systemctl", "--user", "stop", unit])
+    # the interpreter itself: the environment uv made for this call may be gone while the guard still runs
+    done = subprocess.run(["systemd-run", "--user", "--collect", "--quiet", "--service-type=notify", f"--unit={unit}",
+                           os.path.realpath(sys.executable), str(Path(__file__).resolve()), "guard", "--here",
+                           *(["--no-test"] if on else []), f"--after={args.after}", f"--every={args.every}",
+                           *(f"--sessions={g}" for g in sessions), str(doc)], capture_output=True, text=True)
+    if done.returncode != 0:
+        raise Stop("not_started", "No guard is on. Most likely its first push failed: the same call with --here says why.",
+                   unit=unit, detail=(done.stderr.strip().splitlines() or [""])[-1])
+    emit({"code": "guarding", "run": args.run, "unit": unit, "sessions": sessions,
+          "hint": f"It ends with the run; systemctl --user stop {unit} ends it now."})
+    return OK
+
+
+def stand_guard(doc, root, sessions, args):
+    if not args.no_test and (why := push(f"{root.name}：无人值守开始", "要是停住了没人接，会推到这里。")):
+        raise Stop("push_failed", "Repair the Bark settings or the connection, then start the guard again.", detail=why)
+    if address := os.environ.get("NOTIFY_SOCKET"):   # tells systemd-run that the start is done
+        with socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as s:
+            s.sendto(b"READY=1", "\0" + address[1:] if address[0] == "@" else address)
+    alive_at = looked = seen = time.time()
+    told = None   # the standstill the user knows of, by when it began
+    while True:
+        time.sleep(args.every)
+        t = time.time()
+        on = run_is_on(doc)
+        if on is False or on is None and t - seen > args.after:   # a file being saved or synced is unreadable for a moment
+            return OK
+        seen = seen if on is None else t
+        moved = last_moved(sessions, root)
+        if t - looked > args.every + LOOKED_AWAY or waited_for(root, moved):   # the machine slept, or a wait is on
+            alive_at = t
+        alive_at, looked = max(alive_at, moved), t
+        if t - alive_at >= args.after and told != alive_at:
+            since = datetime.fromtimestamp(alive_at, BEIJING).strftime("%H:%M")
+            why = push(f"{root.name}：无人值守停住了",
+                       f"{since} 起没有动静，也没有监控在等。打开会话看一眼，说一声「继续」。")
+            told = told if why else alive_at   # one that failed is tried again at the next look
+            emit({"code": "push_failed" if why else "pushed", "at": now(), "since": since, "detail": why})
+
+
+def run_is_on(doc):
+    """Whether the document's first line says so; None when it cannot be read."""
+    try:
+        with open(doc, encoding="utf-8") as fh:
+            line = fh.readline().strip()
+    except (OSError, UnicodeDecodeError):
+        return None
+    return "进行中" in line if line else None
+
+
+def sessions_here():
+    """Globs of the session files of the harness this command was called from."""
+    out, env = [], os.environ
+    if sid := env.get("CLAUDE_CODE_SESSION_ID"):
+        home = Path(env.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
+        out += [f"{glob.escape(str(f.parent))}/**/*.jsonl" for f in home.glob(f"projects/*/{sid}.jsonl")]
+    if env.get("CODEX_THREAD_ID"):
+        home = env.get("CODEX_HOME") or str(Path.home() / ".codex")
+        out.append(f"{glob.escape(home)}/sessions/**/rollout-*.jsonl")
+    return out
+
+
+def last_moved(sessions, root):
+    """When a session file of this project last changed, or 0."""
+    newest = 0
+    for f in (f for g in sessions for f in glob.iglob(g, recursive=True)):
+        try:
+            changed = os.stat(f).st_mtime
+            if changed > newest and (not os.path.basename(f).startswith("rollout-") or rollout_of(f, root)):
+                newest = changed
+        except (OSError, ValueError, KeyError, TypeError):   # gone, or its first line is not written yet
+            continue
+    return newest
+
+
+@functools.lru_cache(maxsize=None)
+def rollout_of(path, root):
+    """Codex keeps the sessions of all projects together; the first line of each names its directory."""
+    with open(path, encoding="utf-8") as fh:
+        return Path(json.loads(fh.readline())["payload"]["cwd"]).resolve().is_relative_to(root)
+
+
+def waited_for(root, moved):
+    """Whether a wait on this project's specs runs whose last event the agent has answered: the wait of a relay that
+    loops is there again at once, whether or not the agent took up what it delivered."""
+    for proc in Path("/proc").glob("[0-9]*"):
+        try:
+            argv, cwd = (proc / "cmdline").read_bytes().decode("utf-8", "replace").split("\0"), os.readlink(proc / "cwd")
+        except OSError:
+            continue
+        at = next((i for i, a in enumerate(argv[:-1]) if os.path.basename(a) == SELF and argv[i + 1] == "wait"), None)
+        specs = [Path(cwd, a) for a in argv[at + 2:] if a and a[0] != "-"] if at is not None else []
+        if any(p.resolve().is_relative_to(root) for p in specs):
+            files = [stat(f"{str(p).removesuffix('.json')}.events.jsonl") for p in specs]
+            events = [st.st_mtime for st in files if st and st.st_size]   # empty: made when the wait began
+            if max(events, default=0) <= moved:
+                return True
+    return False
+
+
+def bark():
+    path = Path.home() / ".config" / "bark" / "config.json"
+    try:
+        settings = json.loads(path.read_text(encoding="utf-8"))
+        return settings["server_url"].rstrip("/") + "/push", settings["device_key"]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+        raise Stop("no_bark", f"{path} needs server_url and device_key: ask the user for them.", detail=type(e).__name__)
+
+
+def push(title, body):
+    """None once Bark took it, else why not, in words that hold neither the key nor the request."""
+    import urllib.error, urllib.request   # here, since it takes 0.1 s, and every other call goes without it
+    try:
+        url, key = bark()
+        data = json.dumps({"device_key": key, "title": title, "body": body, "group": "how-we-work"}).encode()
+        request = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json; charset=utf-8"})
+        with urllib.request.urlopen(request, timeout=20):
+            return None
+    except urllib.error.HTTPError as e:
+        return f"http {e.code}"
+    except Stop as e:
+        return e.line["code"]
+    except Exception as e:
+        return type(getattr(e, "reason", e)).__name__
+
+
+WORD_RUNS = {"wait": wait, "items": items, "guard": guard}
 
 
 def listing():

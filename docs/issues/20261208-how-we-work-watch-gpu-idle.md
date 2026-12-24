@@ -25,4 +25,4 @@
   - A：`watch.py` 加一种 spec 键，例如 `"gpu": {"host": ..., "index": [..], "idle_util": 20, "for": 600, "underfed_util": 50, "over": 1800}`，在已有的 ssh 轮次里顺带跑一次 `nvidia-smi`，报「空 / 疑似卡死 / 吃不满」三种事件；豁免沿用 `until`。
   - B：不改 `watch.py`，在 training-servers 参考 *Watching* 里写明：有任务在跑时，main agent 的等待里必须有一个覆盖全部在用卡的利用率 check，并给出上面那个小程序作为范例。
   - 两者都要配一句：worker 交回 spec 时报一次开训后的实测利用率。
-- **状态**：已处理，未发布（D20261222-25）：training-servers 参考 *Watching* 要求等待里有一条覆盖在用的卡的检查，`watch.py -h` 给了一行现成的（20 秒平均，低于 10% 就报）；「吃不满」由起训后看头几步来抓（*Launching*）。重装后看一次真的夜跑，再关。
+- **状态**：12-24 按方向 A 做进 `watch.py`（D20261224-9），未发布：spec 里写一条 `"gpus"`，报空着、占着显存不算、吃不满、卡不见了，同一件事最多三次。重装后看一次真的夜跑，再关；到时 diffusion 自己的 `docs/tools/gpu_watch` 换不换成它，由那个项目定（它多一个带截止时间的豁免文件）。此前（D20261222-25）：training-servers 参考 *Watching* 要求等待里有一条覆盖在用的卡的检查，`watch.py -h` 给了一行现成的（20 秒平均，低于 10% 就报）；「吃不满」由起训后看头几步来抓（*Launching*）。重装后看一次真的夜跑，再关。

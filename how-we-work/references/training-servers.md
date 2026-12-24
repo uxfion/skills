@@ -44,7 +44,7 @@ Training on a free card of the project's servers is yours to start: say what run
 
 By `~/.agents/skills/how-we-work/scripts/watch.py` (`-h` has the spec, the events and the flow), while the foreground stays on the main line. An output the plan names for a look is an event too, since only a look catches a run that drifts while it still advances.
 
-**The cards are watched too,** every one the project may use now, those without a job included (`watch.py -h` has the line): every marker can read "finished" while a card is empty all night. An idle one gets the next run of the queue.
+**The cards are watched too,** by a `gpus` item that names every one the project may use now, those without a job included: every marker can read "finished" while a card is empty all night. An empty one gets the next run of the queue.
 
 While the job runs, a message to the user carries a line of its state: what runs, how far it is, when it should finish.
 

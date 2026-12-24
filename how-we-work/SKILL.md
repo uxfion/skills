@@ -11,7 +11,7 @@ One set of rules for how the user and their agents work on a project, kept here 
 - `references/` holds one file per kind of work or moment. Each opens with a head saying what it covers (`description`) and when it is read (`trigger`); the block carries the triggers and gives the installed path, so a project's agent reads a reference directly.
 - `assets/` holds the forms: the record files, an experiment's README and a survey. A new file starts as a copy of its form; the reference of its kind says which goes where.
 - `scripts/hww.py` keeps a project in step with the skill: `sync` brings the block up to date, puts the convention files and the head of the rules file in form, and names the sessions that stopped half way, `add` makes a convention file, or the project's rules file (`add rules`). `hww.py -h` has the rest.
-- `scripts/watch.py` waits on long jobs for the projects' agents and returns on an event (the block's *Scripts for the certain*); `watch.py -h` has the rest.
+- `scripts/watch.py` waits on long jobs for the projects' agents and returns on an event (the block's *Scripts for the certain*), and guards an unattended run from outside its session; `watch.py -h` has the rest.
 
 What only one project needs stays in that project: in its rules file (`docs/rules.md`), in its `docs/conventions/` and in its documents. A project's `AGENTS.md` holds its title and the block, nothing else.
 
