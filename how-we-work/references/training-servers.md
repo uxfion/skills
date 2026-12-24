@@ -26,7 +26,7 @@ By the time to the result, set-up and transfer included: a job goes to a server 
 
 ## GPUs
 
-- **Read `nvidia-smi` with the process owners before every start.** Take idle cards, sampled a few times a minute apart, since a card between two runs of its owner's job looks idle. In choosing a card, other people's jobs come first, and so do the user's from other projects; leave every process you did not start. Starting on a busy card is the user's call for that run.
+- **Read `nvidia-smi` with the process owners before every start.** Take idle cards, sampled a few times a minute apart, since a card between two runs of its owner's job looks idle. In choosing a card, other people's jobs come first, and so do the user's from other projects; leave every process that is not this project's, and stop what its earlier sessions left behind. Starting on a busy card is the user's call for that run.
 - **Where someone's job lands on the card you are using,** move yours to a free card at its next checkpoint. Where none is free, stay and run on.
 - **On a borrowed server its owner comes first,** and the line above does not hold. Watch for the person, not only the card: a login or a shell of theirs is the sign. Look at what they are doing; where they are about to use the card, free it at once with the checkpoint kept, and tell the user. Come back when nobody needs it. `docs/servers.md` says which servers are borrowed, which cards and hours are ours, and when they go back.
 - **A job that stopped is restarted once its stop is understood.** A fault of its own is repaired. A kill by someone else may be a mistake the first time, and the job is resumed once; killed a second time, they need the card: give it up and go on elsewhere. Every kill goes into the run record: when, which card, what was lost.
@@ -52,7 +52,7 @@ While the job runs, a message to the user carries a line of its state: what runs
 
 **What would cost a rerun to lose comes back while the job runs:** checkpoints, weights and logs, by the driver, with incremental `rsync`, at each checkpoint or every half hour or so. When the job ends, in this order:
 
-1. **Fetch** everything into the experiment's directory, and nowhere else: code changes, configs, logs, outputs, weights.
+1. **Fetch** the code changes, configs, logs, outputs and weights into the experiment's directory, or the place on the storage server that the project's file names. What can be downloaded or rebuilt stays behind.
 2. **Check** it here: the weights' checksums against the remote, and a local run that shows the result works. A matching size or an exit code of 0 is not the check.
 3. **Clean** the server only after that: what this run put there and nothing else. What other runs of the project still use stays until the last of them is checked. A project in development may say in its own file that it keeps data, weights and environments there; fetching and checking happen all the same.
 

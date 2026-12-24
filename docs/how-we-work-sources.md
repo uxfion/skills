@@ -91,6 +91,7 @@ The block quotes the user only where the words are content of a rule (example me
   - Incident: in one project, 2026-11-27, `git status` piped through a filter hid 46 untracked experiment directories, and the user was twice told the tree was clean. The user: 「我刚才去git status看了一下，为什么工作空间有那么多未提交的？」「我记得我在compact之前问你有没有收尾干净，你说已经收尾完毕了」
   - Incident: in another, 2026-11-26, a session ended with 1,304 paths uncommitted and 89 GB left on a training server. The user: 「训练服务器上的产物都取回了吗」「完全不按照我们的规则和hww来」
   - Until 2026-11-30 the list stood only in one cell of the unattended reference's table.
+  - What still runs, and whether the session can be closed (D20261224-5): in the month before 2026-12-24 the user had to ask it themselves in four projects and all three harnesses. 2026-12-24, in this repository: 「你记录好了吗？我是否可以换一个session继续工作？」
 
 ### Ownership (until 2026-12-22 *Who decides what*)
 
@@ -291,7 +292,7 @@ The block quotes the user only where the words are content of a rule (example me
 ### From the projects' sessions, read 2026-12-24 (D20261224-4)
 
 - The user picks, the agent runs ahead: 2026-12-08 「这不应该你自己就能确定直接能跑的吗？空下来就跑呀，为什么还要等我确认？」 (two runs were ready and waited for a yes); 2026-11-25 「你需要真正等实验跑出来或者跑一段时间看一下效果才去看……你不应该为了你的担忧而不去做什么事情」; 2026-12-15 「卡空着就是浪费啊」.
-- Order by worth: 2026-12-14, in two projects, 「肯定是重要的实验、创新点的实验，或者说特别有意义的实验排在前面」.
+- Order by worth: 2026-12-14, in two projects, 「肯定是重要的实验、创新点的实验，或者说特别有意义的实验排在前面」. What settles the method before ablations (D20261224-6): 2026-12-08, diffusion, after four ablations had taken four cards, 「主要是方法，基座，以及我们的模型要定下来，表现要好」, 「消融你可以先停，倒不是那么重要吧」, 「对比实验你也可以排后面去一点」.
 - The queue in one place, and new ideas: 2026-12-18 「哪些实验没做、哪些实验要做，整个排队都很清楚。另外，我的那种想法之类的，进来以后，你立马就能整理安排」, then 「也不是盲目地就直接去安排。你肯定是一开始先去调研好、整理好」.
 - Stop and think after a batch: 2026-12-21, in two projects, 「现在是不是要停下来，彻底整理反思一下了，而不是一味的往前推进……我总感觉我们在做无用功」, and 「有一些xhigh必须跑的实验可以跑完它，不然停下来反思没有实验支撑的」.
 - What tests the method: 2026-12-13 「不要刻意被开发集所影响了，只要没有进入到我们的训练/prompt中，都不用刻意去区分开发集。只有进入到训练集或者prompt中的才会被排除测试」. Said in hc_deduction, of whether outcomes of its development set may be used to audit a signal: that project's rule. 2026-12-24, of the shared rules themselves: 「本身开发的过程中，也没必要觉得开发过、看过就不能进入测试集或者训练集了。就是你不要过度」; 「我之前就一直觉得，你说开发的时候看过一些，就把它剥离出来了，完全没必要开发的。只要训练的时候，训练集和测试集分开就好了呀」; 「我觉得你之前开发期那种做法完全是不对的，那整个都要撤掉」; 「实际上就是很简单呀，测试集和训练集嘛然后有必要的话，有一个验证集。都不知道你开发集从哪里冒出来了」. Everything that set cases aside for having been looked at was taken out.
@@ -321,6 +322,7 @@ The block quotes the user only where the words are content of a rule (example me
   - 「就直接用两张卡吧，竞争」
   - Later: 「卡1空出来了，只用卡1，腾出卡0，不要竞争了」
   - 2026-12-24, of someone's job landing on the card we use, the user chose moving to a free card or else staying, over always giving way (D20261224-3).
+  - What the project's own earlier sessions left running is stopped without asking (D20261224-7): 2026-12-13, hc_deduction, 「旧项目遗留下的 OCR 你应该关掉……这也是属于你的职责」, and of the same question put to the user again, 「这种不需要问我，答案是肯定的」.
 - **Launching**
   - Incident: a session restart once deleted the driver of a running campaign.
   - 2026-12-08, in another project, of two runs that used 19% and 27% of their cards: 「显卡显存，利用率等要提上去，包括训练的效率等等，你自己要优化的」
@@ -332,6 +334,7 @@ The block quotes the user only where the words are content of a rule (example me
 - **Fetch**
   - 「所有在外部服务器上训练的，训练完毕后都要及时取回本机，代码、权重等包括所有内容，因为训练服务器不是我一个人在用，而且硬盘上的文件会被定期清除」
   - 「因为我们主项目都是在这边，就不要有太多的衍生物或者分叉版本，这样的话管起来非常糟糕。训练完毕后，全部内容就取回我们这个项目目录，然后整理归档记录好」
+  - Later, 2026-12-16, diffusion, narrowing "everything" and "nowhere else" (D20261224-7): 「按照我们的规范取回数据服务器或本机」; 「缓存就没必要取回吧，我指的是重要的要保存的内容，那些可重新下载的完全没必要」; 「有用的需要保存的之后可能会用到复查或者重新训练的任何有用的信息才取回，像uv Python环境 hf那些直接下载或重建的没必要取回。」
 - **Clean**
   - 「确定所有内容都保存在本地且能推理后，再清除训练服务器上的内容」
   - A project still in development may keep things on the server: 「我们这个项目由于还在开发阶段，后面还有逐渐改动，新增…只需要及时取回本机就可以了。记住。」
@@ -477,6 +480,7 @@ The block quotes the user only where the words are content of a rule (example me
 
 - **The look is described here in words**
   - 「不是把样式提取出来，而是口述出来，用人类的语言描述出来。」
+  - Until 2026-12-24 an example page stood beside the words (in the reference, then in `assets/`). Its table style contradicted the text, two projects copied it and were sent back (2026-11-30); it was mended then, and taken out on 2026-12-24 (D20261224-6).
   - The background is white, always: 「一定是白色的，我就不喜欢黑色背景。」
 
 ### What the tools were seen to do
@@ -760,6 +764,7 @@ The block quotes the user only where the words are content of a rule (example me
 - **It holds direction only**
   - 「goal不应该去表达的是整个项目的目标方向，或者说实现的最终目标吗？」
   - Incident: an agent once kept a "current position" section here and updated it unasked: 「为什么会把记录项目的方向当前进展记入 goal？当前进展是记入 goal 的吗？不太合适吧」
+  - The whole project's only (D20261224-8): 2026-12-21, diffusion, of the file of quotes beside the goal, 「这种需要记录到goal-user-words吗？这不是纯噪声吗」; 2026-12-24, 「我说的有时候并不是项目的方向，只是一个实验的方向，你自己要判断好」, 「各种乱七八糟的东西，甚至包括“无人值守”里面的内容，这些不应该是项目的目标或方向，你却都记进去了」.
 
 ### Decisions: `docs/decisions/<YYYYMM>.md`
 
@@ -935,6 +940,10 @@ The block quotes the user only where the words are content of a rule (example me
 
 - Is the run on: 2026-12-08 「现在无人值守的状态应该是开启的吧？」; 2026-12-11 「是不是最近有无人值守计划还在进行？」; 2026-12-24, when a run still marked as on made the agent hurry past the user, who was going through the work with it: 「我还以为无人值守已经结束了，所以你会自己那么着急去推进」, 「我现在是有人在的地方，我要验收一下你做的东西的」.
 - A usage limit near: 2026-12-18, in two projects, 「现在正在跑的，你就让他跑完吧。跑完就不要再派新的了。要确保GPU空下来后后续训练能正常切换上去」; 2026-12-11 「这是逐步收尾的一个提示，而不是说立刻就停掉」.
+- Only the weekly limit winds a run down (D20261224-8): 2026-12-13, diffusion, 「注意用量可能不太够了，当然我指的是 5 小时限制。有一些不那么重要的任务可以用 opus subagent……5h限制是可以自己恢复的」.
+- Which cards: 2026-12-13, hc_deduction, 「我在一开始无人值守的时候不是讲过了吗？你能用哪些显卡，很明确的呀」. Where they named none, the project's cards are free to use.
+- What they send while the run is on does not stop it: 2026-12-11, hc_deduction, 「你别被我打断了，你继续你的主任务」; 2026-12-13 「我怎么感觉你现在是停下来在等我了」. So nothing is asked when they are back; the run follows their pace over the results and ends on their word.
+- Not every word of theirs: 2026-12-22, in this repository, 「它会把我所有的话都记下来，包括一些乱七八糟的，或者我问的一些不是决策的、不重要的原话都记下来了」.
 
 ## maintaining
 

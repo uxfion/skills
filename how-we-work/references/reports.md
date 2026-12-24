@@ -20,7 +20,7 @@ Contents: the reader's questions · what stands where · what the page claims ·
 
 ## What stands where
 
-Every page has a title that states its task or question, with a line above it (眉题: topic · date · what the page is), and a long one a bar at the top to jump by; the example page (*Making the page*) shows both. Then, in this order, with a reason you could give where you leave one out:
+Every page has a title that states its task or question, with a line above it (眉题: topic · date · what the page is), and a long one a bar at the top to jump by. Then, in this order, with a reason you could give where you leave one out:
 
 | Part | What it holds |
 |---|---|
@@ -80,10 +80,10 @@ The presenter is the user, and the page does not set the user and the agent apar
 
 **The text and the page are written by hand,** since they are the writer's own analysis; a script never outputs an HTML page. Scripts do what may have to be redone: figures, tables, numbers. They sit beside the page and write their numbers to a file next to them, so that every number can be followed to its source. A Word or PowerPoint file is built by a script from text written by hand.
 
-**An HTML page** uses Tailwind from its CDN, and Mermaid from its CDN for the diagrams it draws reliably (structure, flow, sequence). `~/.agents/skills/how-we-work/assets/report-example.html` shows one way a group-meeting page has gone, with a style block that works: an example, not a mould.
+**An HTML page** uses Tailwind from its CDN, and Mermaid from its CDN for the diagrams it draws reliably (structure, flow, sequence).
 
 - The background is white, always. No font family is set, only sizes and line heights: a named font missing on the reader's machine falls back to one that is hard to read.
-- The look is that of a printable academic page, not of a slide deck or a product page: one restrained accent colour (deep teal or steel blue) for headings, rules and boxes, thin light-grey lines, space; the content some 1150 to 1440 px wide, body text 16 to 17 px, a main figure at full width. Callout boxes keep one meaning per colour, as in the example page; amber is a caution, red a warning. A grid image opens its full-size file on click, and a key region has enlarged crops beside it.
+- The look is that of a printable academic page, not of a slide deck or a product page: one restrained accent colour (deep teal or steel blue) for headings, rules and boxes, thin light-grey lines, space; the content some 1150 to 1440 px wide, body text 16 to 17 px, a main figure at full width. Callout boxes keep one meaning per colour: blue is an answer, green how to read a figure and what it shows, teal what the reader is to decide, amber a caution, red a warning. A grid image opens its full-size file on click, and a key region has enlarged crops beside it.
 - Two faults seen to break a page; judge them against what the tools do now. A class named like a Tailwind utility (`.grid{@apply grid …}`; `.flex`, `.table`, `.hidden`, `.block`, `.container` too) makes the CDN compiler drop the whole style block. Mermaid needs quotes round node text with punctuation (`A["…"]`), writes a dotted edge's label `-.->|"…"|`, and fails on a semicolon in a sequence message.
 
 **Other media.**

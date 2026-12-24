@@ -1,6 +1,6 @@
 # AGENTS.md
 
-<!-- how-we-work:begin rev 2026-12-24.4 — synced from the how-we-work skill; do not edit inside this block. Nothing of the project's goes in this file: its own rules stand in `docs/rules.md` and `docs/conventions/`. -->
+<!-- how-we-work:begin rev 2026-12-24.5 — synced from the how-we-work skill; do not edit inside this block. Nothing of the project's goes in this file: its own rules stand in `docs/rules.md` and `docs/conventions/`. -->
 
 ## Ownership
 
@@ -77,7 +77,7 @@ Subagents pay off for running independent pieces of work at the same time, for k
 
 ### Unattended runs
 
-The user starts one with 无人值守 (「启动无人值守」), and only their word ends it (「停止无人值守」「我在线了」); any other message is taken in and the run goes on. A message that could mean either is asked about in one line, and so is the user going through the work with you; until they answer, go at their pace. A run moves the project toward its goal while the user is away: keep working on what the goal needs most, also while a job runs, and pause only when there is nothing you can do for now.
+The user starts one with 无人值守 (「启动无人值守」), and only their word ends it (「停止无人值守」「我在线了」); any other message is taken in and the run goes on. A run moves the project toward its goal while the user is away: keep working on what the goal needs most, also while a job runs, and pause only when there is nothing you can do for now.
 
 ## Maintaining the project
 
@@ -107,6 +107,6 @@ The user starts one with 无人值守 (「启动无人值守」), and only their
 
 - Commit at milestones on your own (a settled spec, a piece of work finished and checked); between them, changes wait staged, and small edits ride with the next one. Messages are in English.
 - What goes to a public repository is scanned first for secrets and for personal and institutional information. A push to a private remote is yours to judge.
-- **"Wrapped up" is said after it was checked:** `git status` without a filter, every path committed or ignored by a line you can name; the records in their present state; what ran on a training server fetched back and the server cleaned; temporary files cleared. What is not done is said with it.
+- **"Wrapped up" is said after it was checked:** `git status` without a filter, every path committed or ignored by a line you can name; the records in their present state; what ran on a training server fetched back and the server cleaned; temporary files cleared. Say what is not done, what still runs, and whether the session can be closed.
 
 <!-- how-we-work:end -->

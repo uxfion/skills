@@ -16,15 +16,4 @@
 
 <结论一句话；倾向哪个、为什么；什么情况下要重新选。>
 
-<!-- 结论是「没有」时，把查过什么摆出来（写完删掉这段例子）。例：
-
-**没有能直接用于田间茶叶病斑分割的公开权重。** 相邻领域有 2 个能下载的，可以作为迁移的起点。
-
-| 查的方向 | 查询词 | 在哪查 | 查到什么 |
-|---|---|---|---|
-| 本任务：田间茶叶病斑分割 | `tea leaf disease lesion segmentation field images`；`茶叶 病斑 分割` | Google Scholar、papers.cool、GitHub、Hugging Face | 方法论文 4 篇；权重和数据都不公开 |
-| 相邻：其他作物的叶片病斑 | `plant leaf lesion segmentation pretrained weights` | 同上 | LeafLesionNet：权重可下载（<文件列表的网址>，412 MB），有训练入口 `train.py` |
-| 相邻：通用分割模型在农业图像上的微调 | `segmentation foundation model agriculture fine-tuning` | Google Scholar、Hugging Face | AgriSeg-ft：权重可下载（<网址>，1.2 GB）；论文写「代码即将公开」，仓库里只有推理脚本 |
-
-时间范围：<起止年份>。没查的：中文数据库、专利。
--->
+<结论是「没有」时，附一张表：查了哪些方向、用了什么查询词、在哪查、各查到什么；没有就删这一行。>
