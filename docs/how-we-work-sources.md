@@ -877,6 +877,7 @@ The block quotes the user only where the words are content of a rule (example me
 
 - **A debate subagent argues a key decision** (D20261222-21; the whole of what was said is in the issue `docs/issues/archive/20261222-how-we-work-subagent-in-place-of-advisor-fixed.md`)
   - 「如果是一些重大的决策、重要的决定等一切重要的事项，你就直接起个debate subagent，然后让他给出一些不同的观点，甚至他也可以主动和你交流沟通。你也可以和他去沟通，来回讨论辩论几下。」
+  - Not only the major ones (D20261225-2): 2026-12-25, 「就是那种小问题，不是特别重大到让我去做决定的那些问题，自己多和debate subagent多讨论多探讨几次就好了，是能商量探讨出来的，因为他是从不同角度、从根本上去考虑问题」; 「如果是重要的，那就多来回几轮」; of "more rounds the more it matters": 「也不是说越重要来回越多嘛，就是我们中间那一档是重要的，就是和 debate 讨论」, then, of the wording that began "What matters but is not theirs to decide": 「我感觉还是上一版好」. Until then the block sent only what "would take long to undo" to it.
   - Opinion only: 「别让他直接改文件了。你要让他给一个意见返回给你」
   - The time limit, and that it is the debate subagent's alone: 「比方说超10分钟，你就要提醒他一下」; 「本身默认的 sub agent 是没有时间限制的，只有 debate sub agent 才有时间限制」. 15 minutes since 2026-12-24: 「我觉得讨论限时要不放宽到15分钟?」
   - A fresh one: 「为什么你是用旧的那个 sub agent 而不是新开？」
@@ -936,10 +937,12 @@ The block quotes the user only where the words are content of a rule (example me
 - **`/goal` and `/loop`:** 「go 和 loop 现在也慢慢地融合进模型或者 harness 都内置了，不需要显式去设置」
 - **The block's sentence** went through four versions: 「你现在描述的是一个很笼统的概念…这东西应该有一个名词去讲它，而不是描述什么什么」; 「你看一下到底是什么问题，从全局的角度看」; 「你看一下这句话是不是在绕？」; 「可以，换上这句」
 
-### The lighter form (D20261224-15)
+### The lighter form (D20261224-15, D20261225-1)
 
 - **「你自己推进」「我会不在一段时间」**
   - 2026-12-24, in the skills repository: 「我会不在一段时间，你自己推进，回头向我汇报。其实，这种时候也是类似无人值守的情况，但没有那么严格，就是我让你自己主动地向前推进。其实也适用于我们这种无人值守的，你看怎么设计一下比较合适？」
+  - 2026-12-25, of the first wording, which covered only "the work in hand and what follows from it": 「我希望你有更高的自主性，而不是说手头事务忙完就好了，还是有点像无人值守一样，把能做的都做好，然后等我到，让我给你简报你做了什么就好了，或者让我做重要的选择或者判断，或者给什么方向之类的」
+  - 2026-12-25, how the two differ: 「无人值守，那确实是跑一整晚的，所以要稍微严格一点。一般都是我组会前几天，我让你无人值守开始跑起来，特别是前一天……现在这种轻量版本的无人值守，实际上就是比较随意，让你自己往前推进。目标实际上还是整个项目的目标，就是负担不会那么重而已」
   - Said before in the projects, with no name for it: 「我会不在一段时间，你自己能先做的先做起来」 (11-05); 「我1h后回来」 (11-10); 「你自己推进项目，并优化」 (12-02); 「因为马上我就不在了，你整体自己盯好」 (12-08).
 
 ### Before the user leaves

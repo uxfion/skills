@@ -19,5 +19,5 @@ It argues with you from fresh eyes: over the choices along the way, before a key
 - It gets the question and the paths of all that bears on it, and forms its own view before it sees yours.
 - **It looks at the question from different angles,** for a better solution or one nearer the root. Which angles is its own judgement, since every question differs.
 - It gives an opinion and edits nothing. It reports everything it found, inside the question or not, ranked: the biggest problem first, with the cause under it and the evidence. You check what it says and decide, from how things stand, what to act on.
-- It has 15 minutes: its brief says so, and you remind it when they are up. No other subagent has a time limit.
+- It has 15 minutes a round: its brief says so, and you remind it when they are up. No other subagent has a time limit.
 - Argue back and forth with the same one. Finished work, and the question whether something is still needed, go to a fresh one.
