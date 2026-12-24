@@ -286,8 +286,8 @@ The block quotes the user only where the words are content of a rule (example me
 - Order by worth: 2026-12-14, in two projects, 「肯定是重要的实验、创新点的实验，或者说特别有意义的实验排在前面」.
 - The queue in one place, and new ideas: 2026-12-18 「哪些实验没做、哪些实验要做，整个排队都很清楚。另外，我的那种想法之类的，进来以后，你立马就能整理安排」, then 「也不是盲目地就直接去安排。你肯定是一开始先去调研好、整理好」.
 - Stop and think after a batch: 2026-12-21, in two projects, 「现在是不是要停下来，彻底整理反思一下了，而不是一味的往前推进……我总感觉我们在做无用功」, and 「有一些xhigh必须跑的实验可以跑完它，不然停下来反思没有实验支撑的」.
-- What tests the method: 2026-12-12 「不要刻意被开发集所影响了，只要没有进入到我们的训练/prompt中，都不用刻意去区分开发集。只有进入到训练集或者prompt中的才会被排除测试」. Until 2026-12-24 cases that had picked the version were excluded too.
-- Contributions: 2026-12-16 「一方面，全面学习借鉴新的主流范式；另一方面，结合本身任务的痛点和难点」; 2026-12-15 「不要被我们之前的一些决定约束住，可以推翻之前的决策」.
+- What tests the method: 2026-12-13 「不要刻意被开发集所影响了，只要没有进入到我们的训练/prompt中，都不用刻意去区分开发集。只有进入到训练集或者prompt中的才会被排除测试」. Said in hc_deduction, of whether outcomes of its development set may be used to audit a signal: that project's rule. 2026-12-24, of the shared rules themselves: 「本身开发的过程中，也没必要觉得开发过、看过就不能进入测试集或者训练集了。就是你不要过度」; 「我之前就一直觉得，你说开发的时候看过一些，就把它剥离出来了，完全没必要开发的。只要训练的时候，训练集和测试集分开就好了呀」; 「我觉得你之前开发期那种做法完全是不对的，那整个都要撤掉」; 「实际上就是很简单呀，测试集和训练集嘛然后有必要的话，有一个验证集。都不知道你开发集从哪里冒出来了」. Everything that set cases aside for having been looked at was taken out.
+- Contributions: 2026-12-16 「一方面，全面学习借鉴新的主流范式；另一方面，结合本身任务的痛点和难点」; 2026-12-16 「不要被我们之前的一些决定约束住，可以推翻之前的决策」.
 - The README: 「只凭文件看懂」 read as too extreme, 2026-12-24 「有时候你不要太过于极端，迟早是要有均衡一点的」; 2026-11-25 「任务的话，我也不会去看你跑实验里面的那些文字之类的」.
 
 ## training-servers
@@ -513,8 +513,9 @@ The block quotes the user only where the words are content of a rule (example me
 
 ### From the projects' sessions, read 2026-12-24 (D20261224-4)
 
-- A page of text: 2026-12-15 「这个一点都不直观，我看到的是成片的文字，都没有主图或者什么」 (each conclusion had carried its limits in the text).
-- Answering on the page: 2026-12-15 「导出以后，就变成一个文本或者其他你能读的形式，我可以复制给你」; 「如果我不太确定，就留下我自己的看法，回头我们再讨论」.
+- A page of text: 2026-12-15 「这个一点都不直观，我看到的是成片的文字，都没有主图或者什么」 (hc_deduction; each conclusion had carried its limits in the text); 2026-11-27, there too, 「汇报html还要继续优化，不直观」; 2026-12-16, in diffusion, 「报告我感觉还不是很直观」.
+- An address to open: 2026-12-15, in diffusion, naming the form a page of hc_deduction had come in, 「给我浏览器打开的地址……类似这个」.
+- Answering on the page (diffusion only; not in the rules yet, `docs/issues/20261224-how-we-work-decision-page.md`): 2026-12-15 「有一些要我做的决策，你可以直接嵌入到 HTML 里面，这样的话让我选择点就行了。到时候有一个导出的按钮，就可以全部导出我做的一些决策」; 「导出以后，就变成一个文本或者其他你能读的形式，我可以复制给你」; 「如果我不太确定，就留下我自己的看法，回头我们再讨论」.
 
 ## literature
 
@@ -610,6 +611,8 @@ The block quotes the user only where the words are content of a rule (example me
 
 ### From the projects' sessions, read 2026-12-24 (D20261224-4)
 
+- Into the library without asking (hc_deduction): 2026-12-18, asked whether a closely related paper should go in, 「肯定要入库的呀，你这还用问我吗？这种强相关的论文」; 2026-12-11 「我们入库的标准是重要的、真正对我们有用的，或者说影响力很高的」, 「不是所有的杂七杂八的论文、很垃圾的论文、低水平论文都入库」. Until 2026-12-24 a search of the agent's own ended with papers proposed for import.
+- Read through only what matters most (hc_deduction): 2026-12-11 「重要的，特别特别重要，影响力高的的才会精读」, 「我看题目和摘要一眼就能排除掉的」.
 - Sift first, and how recent: 2026-12-11 「不是所有的论文都要看的，你要看一下摘要啊」; 「你为什么要去看那种很老的2023年的？那时候没有提出Agent/RSI吧？」.
 
 ## papers
@@ -653,6 +656,9 @@ The block quotes the user only where the words are content of a rule (example me
 
 ### Red until read
 
+- **Marked sparingly**
+  - 2026-12-24: 「标红那个，你其实稍微收敛一点，因为有时候我感觉你大片都是红色，就根本没意义」 (one manuscript had 77 marked passages in a draft the user had not read)
+
 - **Every change to the manuscript shows as a change until the user has read it**
   - The user has had to ask for this repeatedly: 「这些修改需要标红。方便我审阅。」
 - **The red comes off only when the user says they have read those changes properly**
@@ -662,7 +668,9 @@ The block quotes the user only where the words are content of a rule (example me
 
 ### From the projects' sessions, read 2026-12-24 (D20261224-4)
 
-- The measure: 2026-12-14 「参考同系列同级别论文来」, 「有差距你就补齐，同级别创新、叙述、工作量」; 2026-12-02 「先把相关的创新点，我们的优势，解决临床什么痛点，临床问题想清楚」. Results before claims: 2026-12-20 「现在论文主张什么这么要紧吗？我觉得是不是得先把实验或者创新点候选全部做好」.
+- The measure, in hc_deduction and diffusion: 2026-12-14 「参考同系列同级别论文来」, 「有差距你就补齐，同级别创新、叙述、工作量」; 2026-12-02 「先把相关的创新点，我们的优势，解决临床什么痛点，临床问题想清楚」.
+- A draft for the finished work: 2026-12-02, diffusion, 「要把我们项目作为一个整体去论述论文的，而不是我们这周做的实验」; 2026-12-08, hc_deduction, 「论文不是按照我们实验的进度、中间的某一个过程或当前的情况去写的，而是根据我们的目标、未来会达成的成果，或者说整个项目的目标来写的」. That no number is put in before it was obtained is the main agent's addition.
+- Running before writing: 2026-12-08, diffusion, 「你现在论文应该不用那么早去写吧，先把实验做完」; 2026-12-14, hc_deduction, 「先把实验都先完成，文章可以不用那么快写」; 2026-12-21, there too, 「现在论文主张什么这么要紧吗？我觉得是不是得先把实验或者创新点候选全部做好」.
 
 ## layout
 
@@ -719,6 +727,8 @@ The block quotes the user only where the words are content of a rule (example me
 ### From the projects' sessions, read 2026-12-24 (D20261224-4)
 
 - Renames and moves: 2026-12-05 「也不是说所有的改名、挪动之类的一定要给我看，你又过头了。新增一种类型，是一个比较抽象、高层的东西，你确实需要让我知道一下；但是如果是普通的改名或者移动之类的，你就不应该所有的东西都让我看」.
+- Someone else's data: 2026-12-16, of two colleagues' folders, 「注意别人的数据只读，你要用的话复制到我们项目下或者数据服务器docker对应下」; 「原目录不要动，你要用的话复制整理到我们项目下」.
+- Old material goes to the archive: 2026-12-15 「旧的没用的东西不应该进archive么」.
 
 ## records
 
@@ -851,7 +861,7 @@ The block quotes the user only where the words are content of a rule (example me
 - **A debate subagent argues a key decision** (D20261222-21; the whole of what was said is in the issue `20261222-how-we-work-subagent-in-place-of-advisor.md`)
   - 「如果是一些重大的决策、重要的决定等一切重要的事项，你就直接起个debate subagent，然后让他给出一些不同的观点，甚至他也可以主动和你交流沟通。你也可以和他去沟通，来回讨论辩论几下。」
   - Opinion only: 「别让他直接改文件了。你要让他给一个意见返回给你」
-  - The time limit, and that it is the debate subagent's alone: 「比方说超10分钟，你就要提醒他一下」; 「本身默认的 sub agent 是没有时间限制的，只有 debate sub agent 才有时间限制」
+  - The time limit, and that it is the debate subagent's alone: 「比方说超10分钟，你就要提醒他一下」; 「本身默认的 sub agent 是没有时间限制的，只有 debate sub agent 才有时间限制」. 15 minutes since 2026-12-24: 「我觉得讨论限时要不放宽到15分钟?」
   - A fresh one: 「为什么你是用旧的那个 sub agent 而不是新开？」
   - It also checks finished work: 「有时候验收或者做完一个重要的东西，也可能会让他去检查一下。我想知道他现在返回的意见是怎样排列的，有没有一个优先级？」 (2026-12-22)
   - Ranked, not filtered: 「就是要抓最大的问题」; when that had been written as leaving small things out: 「我让你排优先级，而不是说把一些东西直接屏蔽掉。屏蔽也不应该是由 debate sub agent 来屏蔽，而是由 main agent 根据实际情况自己来选择的。」 (2026-12-22)
@@ -874,7 +884,7 @@ The block quotes the user only where the words are content of a rule (example me
 ### From the projects' sessions, read 2026-12-24 (D20261224-4)
 
 - No subagent waits, and what one leaves behind: some ten times between 2026-12-02 and 2026-12-21, last 「我记得我在 HWW 中很明确地规定了，等待是用脚本监控事件触发，然后挂在 main agent 下面的，而不是挂在 sub agent 下」. Two causes seen in the sessions: a waiting loop that matched its own command line and never ended (the main agent answered twice from the agent list that nothing was waiting), and briefs that did not carry the rule.
-- What does not go to the user: 2026-12-17 「一些决策我不想细致看，你和advisor一起多讨论决定」; 2026-12-18 「这点你不是能和advisor讨论出来的吗？为什么还要我决定？而且我们方向都定了呀」; 2026-12-21 「这个问题你为什么不和advisor讨论呢？」. The advisor is now the debate subagent. 2026-12-24, of the choices along the way in experiments, which the draft had left to the main agent alone: 「平常取舍的话，就是和debate sub agent去讨论。你要让他从不同角度/思路去考虑」.
+- What does not go to the user: 2026-12-17 「一些决策我不想细致看，你和advisor一起多讨论决定」; 2026-12-18 「这点你不是能和advisor讨论出来的吗？为什么还要我决定？而且我们方向都定了呀」; 2026-12-21 「这个问题你为什么不和advisor讨论呢？」. The advisor is now the debate subagent. 2026-12-24, of the choices along the way in experiments, which the draft had left to the main agent alone: 「平常取舍的话，就是和debate sub agent去讨论。你要让他从不同角度/思路去考虑」. When that had been written as a list of angles, with a way of another kind required: 「也不要约束得太死，因为每个问题还不一样。反正你让他从不同角度考虑一下这个问题，有什么更优解或者更根本的解法之类的。我说的只是一个方向，不是绝对啊」.
 
 ## unattended
 
@@ -954,6 +964,15 @@ The block quotes the user only where the words are content of a rule (example me
   - Shown the conflict with "lands only on their yes" and the proposal (what they said is carried out and reported, what they have not said is shown first): 「可以改」
   - The guard (D20261208-6), the same day: 「只由我讲的话，现在是不是已经变成我讲的话再加你和 advisor 商讨出来的那个方案？」; shown that the report would mark their words and the additions apart, and an added requirement go to them first: 「可以」
   - The wording (D20261208-7): shown a version with three branches, 「你看一下，这样是不是有点绕，还是说这样是比较最优的方案？和Advisor讨论过了吗？」; shown a fourth, 「我还是不满意，你按照我们的设计原则过一遍」. The pass found that who decides what already stands in the block (*Who decides what*), and that the paragraph had given it a second home; the change came down to the scope words.
+
+### From going through the rewritten files with the user, 2026-12-24 (D20261224-4)
+
+- Start from what happened: 「因为我真实的使用场景才是有用的，对你整个提升有用的，而不是说仅仅根据标尺来，要根据实际情况来」.
+- A direction, not a list: 「也不要约束得太死，因为每个问题还不一样……我说的只是一个方向，不是绝对啊」.
+- One project's matter stays there: 「你要知道 HWW 是整一套系统，它适配于各个项目，而不是某一个项目。你不要把某一个项目独有的东西给加进来」.
+- A rejected practice goes everywhere: 「为什么每次都会冒出来，每次都这么做？我觉得我已经讲过很多遍了，开发集没必要」. It stood in the first version of the rules, in a template's example, in the design principles and in two projects' own files.
+- What they are shown: 「改动点个头，你给我看一下改动是什么样。你什么都不给我看，标的信息都不给我，我怎么点头啊？」; 「你主要没讲清背景，我根本就不知道你在讲什么」.
+- The main line: 「我们主干的东西不要落下，不要被零零散散的东西给打碎了进度」; 「有一些翻新过程中本身就涉及到的 issue，你可以顺带解决」.
 
 ## project-rules (a reference until 2026-12-22; its rules now stand in the head the script writes into `docs/rules.md`, D20261222-22)
 

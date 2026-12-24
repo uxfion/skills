@@ -28,8 +28,9 @@ By the time to the result, set-up and transfer included: a job goes to a server 
 
 - **Read `nvidia-smi` with the process owners before every start.** Take idle cards, sampled a few times a minute apart, since a card between two runs of its owner's job looks idle. In choosing a card, other people's jobs come first, and so do the user's from other projects; leave every process you did not start. Starting on a busy card is the user's call for that run.
 - **Where someone's job lands on the card you are using,** move yours to a free card at its next checkpoint. Where none is free, stay and run on.
+- **On a borrowed server its owner comes first,** and the line above does not hold. Watch for the person, not only the card: a login or a shell of theirs is the sign. Look at what they are doing; where they are about to use the card, free it at once with the checkpoint kept, and tell the user. Come back when nobody needs it. `docs/servers.md` says which servers are borrowed, which cards and hours are ours, and when they go back.
 - **A job that stopped is restarted once its stop is understood.** A fault of its own is repaired. A kill by someone else may be a mistake the first time, and the job is resumed once; killed a second time, they need the card: give it up and go on elsewhere. Every kill goes into the run record: when, which card, what was lost.
-- Where several agents of the project start jobs, the main agent assigns the cards.
+- Where several agents of the project start jobs, the main agent assigns the cards. One queue feeds them all: a run, or a model service, goes to whichever card has room, and is not tied to the card it was first written for.
 
 ## Launching
 
@@ -44,7 +45,7 @@ Training on a free card of the project's servers is yours to start: say what run
 
 By `~/.agents/skills/how-we-work/scripts/watch.py` (`-h` has the spec and the flow), while the foreground stays on the main line. An event is what changes what you or the user would do: the job ended or died, the loss is NaN, nothing has advanced for a stretch, the disk is filling, the card was taken, and each output the plan names for a look, since only a look catches a run that drifts while it still advances.
 
-**The cards are watched too, not only the jobs:** one `check` over every card in use reports a card that stands idle, or that holds memory and computes nothing (`watch.py -h` has the line). Every marker can read "finished" while a card is empty all night.
+**The cards are watched too, not only the jobs:** one `check` over every card the project may use now, those without a job included, reports a card that stands idle, or that holds memory and computes nothing (`watch.py -h` has the line). Every marker can read "finished" while a card is empty all night. The answer to such a report is the next run of the queue on that card (the experiments reference, *What runs*).
 
 While the job runs, a message to the user carries a line of its state: what runs, how far it is, when it should finish.
 
@@ -65,7 +66,7 @@ Done when the local check has passed, `docs/servers.md` shows what is still on t
 
 | Alias | Storage root | Hardware | Network and tools | Notes |
 |---|---|---|---|---|
-| `<alias>` | `<storage-root>` (user, <date>: 「<原话>」) | <GPUs, memory, cores> | <what is reachable and how fast, which tools> (<date>) | <who else uses it, which GPUs are usually busy, free disk> (<date>) |
+| `<alias>` | `<storage-root>` (user, <date>: 「<原话>」) | <GPUs, memory, cores> | <what is reachable and how fast, which tools> (<date>) | <ours or borrowed, and until when; who else uses it, which GPUs are usually busy, free disk> (<date>) |
 
 ## What lives on the hosts
 

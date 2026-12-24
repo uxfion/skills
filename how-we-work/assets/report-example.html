@@ -33,7 +33,7 @@
 <nav class="topbar"><b>组会 · 11-10</b><a href="#q1">漏分</a><a href="#q2">换相机</a><a href="#next">下一步</a></nav>
 <p class="eyebrow">组会汇报 · 铸件气孔分割 · 2026 年 11 月 10 日</p>
 <h1>从铸件表面照片里分出气孔，小气孔也要找到</h1>
-<p class="scope">14 例照片来自同一台相机，其中 6 例也用于挑选损失权重；对照人工标注逐例目视检查，未经质检员复核。
+<p class="scope">14 例照片来自同一台相机；对照人工标注逐例目视检查，未经质检员复核。
   每节先给答案，再给主图和数字。</p>
 
 <figure><img src="figures/first_screen.png" alt="One worked case: input photo, our output, reference outline"></figure>
@@ -54,7 +54,7 @@
   加上边界损失、其余设置不变，漏分少了 3 例。剩下的 2 例，气孔都小于 1 mm。</div>
 <figure><img src="figures/q1_main.png" alt="Q1: four cases as input, old output, new output, reference; missed pores per loss"></figure>
 <div class="howto"><b>怎么看：</b>左边每行一例：原图、只用 Dice、加边界损失、人工标注（叠在原图上），红圈是小气孔；
-  右边是 14 例里漏分的例数。<br><b>说明什么：</b>新损失补上了 3 例漏分；14 例中 6 例参与了调权重，各跑一次，只看方向。</div>
+  右边是 14 例里漏分的例数。<br><b>说明什么：</b>新损失补上了 3 例漏分；各跑一次，只看方向。</div>
 <table>
   <caption>表 1-1 · 两种损失在 14 例上的结果（同一评分脚本 <code>eval_dice.py</code>）</caption>
   <tr><th>方法</th><th>Dice ↑</th><th>漏分例数 ↓</th></tr>

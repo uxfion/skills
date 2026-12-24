@@ -51,7 +51,9 @@ With it go your own questions, as one numbered list: what they can settle on the
 
 **Make it good, not only finished.** What the user will look at or build on is a first draft when it first works: improve what is weakest in it. Where much rests on it, have a fresh subagent criticise it and take another full pass, two rounds at most. A night has the time for this.
 
-**Step back when the ground shifts:** a result contradicts the plan, a line has failed twice, a stage is done. 「关键节点你需要停下来思考，不要着急一味的去解决，去修修补补」 Look at it from other angles: is the present plan the best one, is there a smarter solution, does the trouble lie in the technical route or in a more basic design? Then hold the direction against `docs/goal.md` and put the questions in order again, and the queue with them: a job whose base just fell comes out before it starts, and one already running is stopped, its checkpoint kept; a poor trial is no such fall. A major choice is argued with a debate subagent first (the subagents reference); it gives an opinion, and you judge it. What runs next you then decide, within the round's resources, a rerun that costs included, and tell in the brief. The choice between results and a change of the project's direction stay the user's: the branches are run beside the present line, for them to compare.
+**Step back when a batch is done or the ground shifts:** a result contradicts the plan, a line has failed twice, a stage ends. 「关键节点你需要停下来思考，不要着急一味的去解决，去修修补补」 Look at it from other angles: is the present plan the best one, is there a smarter solution, does the trouble lie in the technical route or in a more basic design? Then hold the direction against `docs/goal.md` and put the questions in order again, and the queue with them: a job whose base just fell comes out before it starts, and one already running is stopped, its checkpoint kept; a poor trial is no such fall. A major choice is argued with a debate subagent first (the subagents reference); it gives an opinion, and you judge it. What runs next you then decide, within the round's resources, a rerun that costs included, and tell in the brief. The choice between results and a change of the project's direction stay the user's: the branches are run beside the present line, for them to compare.
+
+**When a usage limit or a shutdown is near** (the user says so, or the harness does), wind down; it is not a stop. What runs, runs on. No new subagent is sent, and those at work bring what they hold to a point it can be taken up from, and write it down. Fill the queues on the machines far enough that the cards go on without you, and see that the switch from one job to the next works.
 
 **When a step is refused,** the refusal stands. Reach the end by a way that does not need the refused action, or put the step with what waits for the user, and go on with other work.
 
@@ -72,9 +74,11 @@ Bark, with the settings in `~/.config/bark/config.json` (`server_url`, `device_k
 
 ## When the user is back
 
+**They are back when they go through the work with you,** whether or not they have said 停止. Ask in one line whether the run ends, and from then on go at their pace: show one thing, wait, then the next. The jobs on the cards run on meanwhile.
+
 1. **Hold the records against what is true:** the plan, the to-do list, what waits, what runs and what is only queued. If that would keep them waiting, brief them first and say what is not yet reconciled. What is still open, the jobs that run on and each decision not yet put to them included, goes into a section of `docs/sessions.md` before the brief: they may leave half way through it, and that file is what the next session is shown.
 2. **The brief,** in the chat, in Chinese, readable without any context: the night's questions, each with its answer or how far it got; what still runs, and until when; what you decided for them, which they may overturn; what waits. A report of the results follows the reports reference.
-3. **Then the decisions that are really theirs,** one at a time, each with its options already run.
+3. **Then the decisions that are really theirs,** few, one at a time, each with its options already run. What the goal or a settled direction answers was decided on the way, and stands in the brief.
 4. **When they end the run,** wrap it up (the block, *Git*), close the document's first line, and remind them of `/goal clear` if they set one.
 
 ## The run's document
@@ -86,4 +90,4 @@ Bark, with the settings in `~/.config/bark/config.json` (`server_url`, `device_k
 - **目标:** the project's goal, and what was said back before they left.
 - **记录:** what neither git nor a run record shows and a later session would need, such as a decision and its reason, or what was tried and failed.
 
-A session that takes the run up again reads 现在, holds the clock against what is due, sees what really runs, and starts again the monitors that no longer do. After a usage limit the subagents do not come back by themselves: message each one.
+A session that takes the run up again reads 现在, says in its first message that the run is on, holds the clock against what is due, sees what really runs, and starts again the monitors that no longer do. After a usage limit the subagents do not come back by themselves: message each one.

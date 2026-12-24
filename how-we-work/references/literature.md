@@ -28,10 +28,10 @@ The user's paper skills do the work on papers, and each one's `SKILL.md` governs
 
 **The kind of question decides.**
 
-- **A question about the field is searched wide:** "has anyone done this", "is there a public model for it", "what should our baseline be". List the neighbouring fields first (the project's file names them; for medical imaging: other modalities, other anatomy, the general form of the problem outside medicine, foundation models), and search each direction at the survey level as well as at the level of the exact task. The last five years, older work where the field still builds on it; top venues and representative work first. A decision the user made for the project is no limit on what the survey looks for. Sources to start from: papers.cool; Google Scholar and the publishers, at the pace and by the routes of paper-fetch (*Reaching a page*); Hugging Face (`hf`), GitHub (`gh`), the field's guidelines and handbooks for a question of practice.
+- **A question about the field is searched wide:** "has anyone done this", "is there a public model for it", "what should our baseline be". List the neighbouring fields first (the project's file names them; for medical imaging: other modalities, other anatomy, the general form of the problem outside medicine, foundation models), and search each direction at the survey level as well as at the level of the exact task. The last five years, older work where the field still builds on it, and only the last year or two where the field turns over that fast (agents, large models); top venues and representative work first. A decision the user made for the project is no limit on what the survey looks for. Sources to start from: papers.cool; Google Scholar and the publishers, at the pace and by the routes of paper-fetch (*Reaching a page*); Hugging Face (`hf`), GitHub (`gh`), the field's guidelines and handbooks for a question of practice.
 - **A question about named things keeps their size.** Find the papers the user means, read those deeply and skim what surrounds them; the amount of material at hand does not set the size of the task.
 - **A paper sent as an example of a direction is both:** read it, then look for its neighbours.
-- **A question asked in passing (「查一下」) is answered in the chat,** however wide the search. The survey file and the imports belong to a survey the user asked for; where the answer deserves one, offer it.
+- **A question asked in passing (「查一下」) is answered in the chat,** however wide the search. The survey file belongs to a survey the user asked for; where the answer deserves one, offer it.
 
 **"Nothing exists" has to show its search.** One that covers only the exact task finds nothing where one across the neighbouring fields finds downloadable weights. So the answer carries each direction, its queries, where they were run, what each found, the years, and what was left unsearched; the survey template has the table.
 
@@ -54,13 +54,14 @@ The user's paper skills do the work on papers, and each one's `SKILL.md` governs
 
 ## What goes into the library
 
-- **A paper goes in when the project has a use for it;** what is useless or out of date stays out. It needs no code to go in: that is the bar for a baseline.
-- **What a survey found useful goes in.** The request for a survey is also the request to add the useful papers it finds, which paper-to-zotero's *Authorization* asks for; they go in through that skill, and your report lists them. A search you began on your own ends with the useful ones proposed for import.
+- **A paper closely related to the project's work goes in without asking,** one met outside a survey too. The user wants it there, and that is the request paper-to-zotero's *Authorization* asks for; it goes in through that skill, and your report lists what went in. Work of wide influence in the field goes in as well. The miscellaneous, the weak and the out of date stay out.
+- **It needs no code to go in:** that is the bar for a baseline.
 - **The collection** is named in the project's `docs/conventions/literature.md`. Where it is not, see whether the project's papers already sit in one, ask at the first import if that does not settle it, and write it there (`hww.py add literature` makes the file).
 - **A dataset** is registered with its link, size, licence and what it could serve. A small one is downloaded to the project's place for outside data, with a note beside it (link, version, licence, date, checksum); a large one is discussed first. Where it needs a registration or a signature, record the route: the account and the signature are the user's. One whose licence forbids redistribution is used locally only.
 
 ## Reading
 
+- **Sift before reading.** Title and abstract rule most papers out at a glance; reading through is for the few that matter most.
 - **Full text is the evidence.** What rests on an abstract is a direction to look in, and is labelled so. A paper that a recommendation or a decision rests on has been read in full. Whether a paper is read through or looked up, and how a fact in its note is checked, is paper-read's; a survey report or a finding never stands in for the note or the paper, and where they disagree, the note, checked against the PDF, is right.
 - **A paper the project will build on, whose code is public, is read against its code,** cloned into `repos/` first. The aim is to know how they built it: where each piece of the method lives, by path and line; the settings the paper leaves unsaid; every place where paper and code differ; what the release lacks; what we can borrow, as it is, re-implemented or as a setting. What the code shows about the paper goes into its note; a reader subagent, where one is sent, is told why the paper matters to the project, and the clone's path and commit.
 

@@ -15,8 +15,9 @@ From the reports reference, *What the page claims* and *One voice* hold here too
 **The body shows one whole, not the running record of experiments and revisions.** Abstract, introduction, contributions, method, results, captions and discussion tell one argument, and every rewrite, and every option you put to the user, is written for that argument. This is a way of reading the paper, not a check of each decision against the full text.
 
 - **A claim that recurs reads the same everywhere.** When one place changes, bring the others along in the same piece of work, the supplement, the cover letter and the response to reviewers included, and name them in your report.
-- **A claim the results do not carry yet is a gap,** and goes to the to-do list as the run that would fill it; until then the text claims only what the results carry.
-- Sentences are plain and literal, at the level of a top venue, and tell the paper's story well.
+- **A draft is written for the finished work,** from the project's goal and not from how far the experiments are this week: the tables and figures the paper will need stand in it, empty where the result is not in. Each gap goes to the to-do list as the run that fills it, and where running and writing compete for time, running comes first. Before the paper goes out every claim has its result; a number that was not obtained is never put in.
+- **Its measure is the papers of the same journal or level.** Read several, hold ours against them in innovation, in how the story is told and in the amount of work, and fill the gaps. The story starts from the clinical or technical problem that the work solves.
+- **Sentences are plain and literal,** at the level of a top venue, and tell that story well.
 
 ## Not defensive
 
@@ -30,8 +31,8 @@ A defensive sentence is said in advance for fear of what a reviewer might ask, a
 The evaluation is objective, and within that the paper presents the method at its best.
 
 - **Never:** nothing is fabricated, and the way of evaluating is not tuned so that the method wins. A change to it is made because it judges more objectively, and is tried on a case or two before the full run.
-- **Yours to do:** among presentations that are all true (which of several valid variants, references or related metrics is reported, in which order results appear) write the one that favours the method most, and tell the user in a line which you chose and what the others were. A variant is a candidate only when the method and settings the paper states produce it. What an experiment fixed before its result existed is not among the things chosen here, and what came in after the results were seen is labelled so (the experiments reference, *What a result may claim*). A weakness is said once, lightly, as a limit or a next step.
-- **Reported first, decided by the user:** a finding materially unfavourable to the method, and any place where what the paper states and what the code or the data did disagree. Put it to them before any text changes, with the ways out (correct the text, or rerun as the paper states), the numbers each touches and what the paper would then say. An agent never settles a discrepancy on its own, in either direction; the records say what was actually done, and what the user decided.
+- **Yours to do:** among presentations that are all true (which of several valid variants, references or related metrics is reported, in which order results appear) write the one that favours the method most, and tell the user in a line which you chose and what the others were. A variant is a candidate only when the method and settings the paper states produce it. A subgroup or a metric picked because its result looked good is said to be picked so (the experiments reference, *What a result may claim*). A weakness is said once, lightly, as a limit or a next step.
+- **Reported first, decided by the user:** a finding materially unfavourable to the method, and any place where what the paper states and what the code or the data did disagree. Put it to them before any text changes, with the ways out (correct the text, or rerun as the paper states), the numbers each touches and what the paper would then say. A number copied wrong, where the traced output leaves one answer, you correct in red and report. Any other discrepancy is not settled by an agent on its own, in either direction; the records say what was actually done, and what the user decided.
 
 ## Facts
 
@@ -42,11 +43,11 @@ The evaluation is objective, and within that the paper presents the method at it
 
 ## Red until read
 
-**Every change to the manuscript shows as a change until the user has read it.** Red means that they have not read this properly yet. In a LaTeX source a revision macro (`\rev{…}`) prints its content red from the first edit on, with a switch in the preamble that turns the colour off.
+**What changed is red until the user has read it,** so that their eye goes to it. Mark sparingly: the words that changed, not the paragraph around them. Where a page would be mostly red the colour shows nothing: a passage written anew, or a draft they have never seen, is named in your report instead. In a LaTeX source a revision macro (`\rev{…}`) prints its content red, with a switch in the preamble that turns the colour off.
 
 - **The red comes off only when the user says they have read those changes properly.** 「大致看了一遍」 is not that. A commit does not wait for the review: unread changes are committed red.
 - **A deletion leaves nothing red on the page,** so name each one and its place in your report.
 - **A figure the user drew or accepted, when redrawn,** stands beside the one they have seen.
 - **A copy for someone else** is built with the colour switched off and the marks still in the source; afterwards the working state, red on, is restored.
 - **A sentence that goes to the user as a question** is shown as a change: where it is, the original and the proposal, the Chinese of each, the changed words marked, the reason, then the options.
-- **In an unattended run,** the versions prepared for a choice of the user's stand side by side, each red, none chosen.
+- **In an unattended run,** the versions prepared for a choice of the user's stand side by side, each named, none chosen.

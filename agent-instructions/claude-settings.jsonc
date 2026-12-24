@@ -1,5 +1,8 @@
 // 各台机器、各个账号共用的设置，说明见 claude-settings.md
 {
+  // 聊天记录保留 10 年，默认 30 天就清掉
+  "cleanupPeriodDays": 3650,
+
   "skillOverrides": {
 
     // Office：用 anthropics/skills

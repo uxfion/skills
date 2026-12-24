@@ -1,5 +1,7 @@
 # <YYYYMMDD>-<topic>
 
+<A small trial needs only the Status, the Conclusion and its row under Runs, a line or two each. Delete this line.>
+
 **Status.** <exploring / confirming> · <planned / running / done / parked>, <date>. <A known defect in the data, marked: what it affects, and whether every arm alike.>
 
 **Conclusion.** <By the criterion below: what held, what did not, what was looked at and what was only generated. While it runs: what is known so far.>
@@ -8,7 +10,7 @@
 
 **Purpose.** The user, <date>: 「<their words>」. <The question, and why it is worth asking.>
 
-**Conditions.** <Upstream code and its commit · data and its version, cases for training and held out · environment · parameters, by file.>
+**Conditions.** <Upstream code and its commit · data and its version, cases for training, for testing, and for validation where there are any · environment · parameters, by file.>
 
 **Running.** <Where, and the commands to train, evaluate and resume.>
 

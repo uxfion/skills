@@ -30,7 +30,7 @@ For a new project, and for a kind of thing an older project has no home for yet.
 | Papers, their texts and notes | the user's Zotero library | outside |
 | A task's working files | `scratch/` in the home of what the task makes (below) | no |
 | The project's own method or product, the code several experiments use | a package at the root, named for what it is | yes |
-| The project's data | `data/`, with a README that describes it | the README only |
+| The project's data | `data/`, with a README that describes it. Data that belongs to someone else is only read where it lies; what the project uses of it is copied here or to the project's place on the storage server | the README only |
 | Upstream code, a full clone kept read-only | `repos/<repo>/` | no |
 | Model weights | pretrained: where the upstream code expects them; trained here: in their experiment | no |
 | What was replaced or removed and git cannot bring back | `archive/<YYYYMMDD>/` with an `INDEX.md` | no |
@@ -54,12 +54,12 @@ A folder whose name and whose parent's README do not tell what is inside gets a 
 
 - **A version the user has seen stays as it was, beside the new one,** which gets a name of its own: a figure, a prompt, a run's outputs, a proposal they read. They compare, and go back when the new one does not satisfy. A text under git has its history instead (here this is narrower than the block), and a dated report is a snapshot.
 - **What git tracks is changed and removed in git.** Where a reader would look for the old text, name the commit (`git show <commit>:<path>`).
-- **What git cannot bring back goes to `archive/<YYYYMMDD>/`,** under the day it is moved: untracked files, large outputs, environments, clones, a closed issue's reference folder. The archive is the project's backup and its recycle bin. The day's `INDEX.md` has a line for each thing: what it is, where it was, why it was moved, how to put it back. An `AGENTS.md` or `CLAUDE.md` is renamed there (`AGENTS.archived.md`), so that no harness loads it as rules.
+- **What git cannot bring back goes to `archive/<YYYYMMDD>/`,** under the day it is moved: untracked files, large outputs, environments, clones, a closed issue's reference folder, old material nobody needs any more. The archive is the project's backup and its recycle bin. The day's `INDEX.md` has a line for each thing: what it is, where it was, why it was moved, how to put it back. An `AGENTS.md` or `CLAUDE.md` is renamed there (`AGENTS.archived.md`), so that no harness loads it as rules.
 - **Removing for good is the user's decision,** where this task did not make the thing and git does not hold it; so is emptying the archive. List what is there, what could still be wanted and where else it can be had.
 - **A record that is out of date or wrong stays where it is;** its text is handled by the records reference, *Keeping records true*.
 
 ## Changing the map
 
-A top-level directory that the default map does not have, a kind of thing moved, an older project brought onto the default map: the user decides, on a rough preview of the map before and after, what goes where. Such a directory needs content that no home covers. On their yes, the README's map changes with it.
+A top-level directory that the default map does not have, a kind of thing moved, an older project brought onto the default map: the user decides, on a rough preview of the map before and after, what goes where. Such a directory needs content that no home covers. On their yes, the README's map changes with it. A rename or a move within the map is yours: do it, and say it in a line.
 
 After a move, every live pointer leads to the new place: links and paths in rules, READMEs, records, scripts, memory and frozen specs. The check is a search for the old path that finds snapshots only; a dated report, a log entry and a spec's body keep the paths they were written with, and the README has a table from old path to new.

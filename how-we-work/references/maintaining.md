@@ -6,10 +6,17 @@ Read this in the skills repository, before proposing or making a change to the b
 
 **A rule each new project should not have to learn again:** a principle, or a standing practice of the user and their agents that would hold in any of their projects.
 
+- **Start from what happened.** Before a rule is written or changed, read what the user said about its subject in the projects' sessions, and what the agent had just done. They often say both sides at different times (run more; stop and think), and the rule holds both. Their word gives a direction: write it as one, not as a list of what must be done. The measure then checks the wording.
 - **Weigh the principle behind a remark,** the first time and the fifth alike. Often it is in the rules already, and the case shows a sentence that does not reach far enough: that sentence is widened where it stands. What was said under a momentary constraint (a usage limit, one deadline) is for that moment, and an answer to a question of yours is not by itself a rule.
 - **Rules come from what went well too:** what was done and what made it work, so that it can be done again.
-- **Where it goes:** into the block what every turn needs, since it is in context every turn; into a reference what one kind of work needs; into the head of a template what whoever writes that file needs. A lesson about one project's data, method or tools stays in that project, however costly it was. What the harness or a common tool was seen to do may stand in a reference as a hint.
+- **Where it goes:** into the block what every turn needs, since it is in context every turn; into a reference what one kind of work needs; into the head of a template what whoever writes that file needs. What was said or learned about one project's data, method or tools stays in that project, however costly it was: these rules are for all of them. What the harness or a common tool was seen to do may stand in a reference as a hint.
+- **A rule that exists and is still broken needs its cause found,** not a second sentence. It may be that the projects read an older version, that a brief did not carry it, or that a template's example teaches the opposite, since agents copy an example more than the rule beside it.
+- **A practice the user rejects goes everywhere it stands:** the design principles, the references, the templates and their examples, the memory, and at the next reconciliation the projects' own files. One copy left brings it back.
 - **Two rules that pull against each other are written to the same concreteness.** A long rule about how to ask outweighs half a sentence saying "decide the routine yourself".
+
+## Putting a change to the user
+
+One file at a time, in the chat, for someone who has not seen the text: what the file is for, what stays, what changes with the before and the after in Chinese, and for each change what happened, in which project. They answer from what they see there. Once they agree it is committed, and the next file follows. What turns up beside the main line is noted and waits for its end; an issue that the file itself touches is settled with it.
 
 ## Where things stand
 

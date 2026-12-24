@@ -26,7 +26,7 @@ The parts in their order. Where you leave one out, have a reason you could give.
 |---|---|---|
 | Navigation | a long page | a bar fixed at the top, one short name per section |
 | Eyebrow (眉题), title | every page | topic · date · what the page is (组会汇报, 技术报告); the task or the question in one sentence |
-| Scope | every page | the data, and whether it also served to choose the method; the model; how the comparison was run; whose readings the judgements are |
+| Scope | every page | the data; the model; how the comparison was run; whose readings the judgements are |
 | First screen | every page | the result at once: one worked case with input, output and reference side by side, or the conclusion of the whole as one figure; three or four key numbers, each with what it measures. A result the user chose to show stands here |
 | Answer table | a page answering questions put to it | a row per question: where it came from (the meeting, its date), the answer in one sentence, its section, its state (done, partly done, on hold) as a coloured chip |
 | A section per question or topic | every page | below |
@@ -45,6 +45,7 @@ The parts in their order. Where you leave one out, have a reason you could give.
 ## What the page claims
 
 - **A claim is no stronger than its evidence, and its boundary is said once,** short and neutral, where it bears: in the scope line, in a clause of what a figure shows ("one seed, n = 20: the direction only"), in a note under a table; a limit of the work stands beside the step that addresses it. Every true fact stays on the page, an unfavourable result included; a limit repeated through it reads as the page taking itself apart. States are named in neutral words: 已验证 / 部分验证 / 未实现 / 候选. What a result may claim is in the experiments reference.
+- **Qualifications do not crowd out the figure.** Subsets, sensitivity analyses and lesser limits go into a fold under the figure they qualify, on a status page for the user too.
 - **What was tried is shown as far as it answers the reader's questions.** At a meeting that is every direction since the last one, the failed ones with real images, the reason and the next step, and each decision with the question behind it and the options weighed; where the newest results fall short, the effects shown at earlier meetings are shown again. A document read alone is one finished whole, its design choices each with the reason; the history of attempts stays in the records.
 - **Results are shown generously, with good examples.** A picked case is labelled as picked, and randomly drawn cases stand beside it where the page speaks of the average. Each kind of failure the reader should know of has its case.
 - **A question for the user goes to them in the chat,** with the page as its evidence: a list of pending decisions at the end of a report goes unanswered. On a page made for going through decisions with them, each stands beside its evidence, with its background, options and recommendation.
@@ -96,7 +97,7 @@ The presenter is the user, and the page does not set the user and the agent apar
 
 ## The folder
 
-A report lives at `reports/<YYYYMMDD>/<task>/`, opens from there with nothing from outside but the CDN, and reaches the user as a path, not an archive.
+A report lives at `reports/<YYYYMMDD>/<task>/`, opens from there with nothing from outside but the CDN, and reaches the user as an address their browser opens (from WSL: `file://wsl.localhost/<distribution>/<path>`), not an archive.
 
 - Every image and video it shows is copied into its own `figures/`, grouped by task or case and linked relatively, with a README saying which path or script each came from. In git: the page, the scripts, small manifests.
 - What is derived from a page lives in the same folder, with its build script. A converted file (Word, a talk page) keeps the page's order and argument, its captions and stills adapted to the medium; a page for another reader is written anew from the same results.
