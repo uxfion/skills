@@ -6,26 +6,25 @@ trigger: "Working on an experiment, a look at its code, data, runs or results in
 
 # Experiments
 
-An experiment is worth its cost when its result changes something: a decision, a sentence of the paper, the next step. It is finished when three who come after you find what they need in its files: the user, who decides from the result; a later session, which goes on without your memory; a supervisor or reviewer, who asks how a number was obtained.
+The user decides from results: they come back, look at what has run, and pick. So what is worth trying runs before they ask for it, and no card stands empty while something in the queue could use it. A worry that something will not work is a line in the README, not a reason to hold it back: start it, and judge once it has run a while.
 
-Contents: exploring or confirming · what runs next · one line, one directory · before a costly run · looking · an expert's reference · what a result may claim · when something turns out wrong · environment and upstream code.
+An experiment's README gives an agent who was not there the picture quickly: what was done, what came out, what it means. For a small trial a line or two is enough.
 
-## Exploring or confirming
+Contents: what runs · one line, one directory · before a costly run · looking · an expert's reference · what a result may claim · when something turns out wrong · environment and upstream code.
 
-The two need different rigour, and the experiment's README says which it is. In both, the outputs are looked at, data in two roles is checked for a leak, and what is compared runs along one path.
+## What runs
 
-- **Exploring finds where to go:** several routes side by side that differ in kind, one pass each, in the cheapest setup that can still show the difference. The spread of the base (the range of its score over a few seeds) is measured once, early: a gain that exceeds it enters the method for now, to be confirmed with the whole, and a route that lost one pass is parked, not refuted. What exploring found is shown as a direction, with the number of runs behind it, a meeting's page included, and not as a finding.
-- **Confirming shows that something holds:** the method stands still, and all of *What a result may claim* applies, over several seeds and on cases that did not pick the winner; where there are too few cases for that, the claim says so. Repeats belong here, since while the method still changes, each change throws them away.
-
-## What runs next
-
-**The goal decides, not what is at hand.** Rank the open directions together by what `docs/goal.md` still lacks; while the method still changes, our own ideas come first and repeats last. Before a run, name what its result will change and how each outcome will be read; a run that changes nothing is not started. Where the results are for a page or a meeting, read the reports reference before the runs start: which cases are saved, the random and the failed ones among them, is settled then. When the run that matters most is not ready, making it ready is the next job, and one that merely is ready does not take its place.
-
-- **The measure before the method.** Try a new measure and its pass line on answers you know: the input untouched, a worsened one, a case known to be good. Where doing nothing passes, or the good case fails, repair the measure first, since every verdict made with it falls with it. What the data cannot measure is put to the expert or the user early, while exploring goes on with what can be read.
-- **A doubt whether an idea will work is a reading to take,** where the test is cheap, and not a reason to leave it out.
-- **A run that ends is half the work.** Look, write the verdict and what explains it, search the literature where the result raises a question, bring `docs/exploration-tree.md` up to date, the line's node and the 现在 at its top (a missing record file is copied from the skill's `assets/`), and choose again across all open directions, with the reason in its 选择记录.
-- **The queue is several deep,** so that a card goes from one run to the next. How a long run is launched and watched, on this machine too, is in the training-servers reference (*Launching*, *Watching*).
-- **Where part works and part fails, go on with what works** and park the rest, with what would reopen it. When a whole line has stopped paying, say so first, with the numbers and what the main line still lacks: closing a direction is the user's decision, parking a part is yours.
+- **Order by worth.** Our own ideas, what the last meeting asked for and what the paper cannot do without come first; lesser runs come after them, and repeats last while the method still changes. A free card takes the highest in the queue that can run on it now: what waits for an answer or for another run is passed over, not waited for.
+- **The next run is ready while this one runs,** its line in the README, its config and its check included, so that no card waits for paperwork. How runs are queued, launched and watched, on this machine too, is in the training-servers reference (*Launching*, *Watching*).
+- **Routes that differ in kind run side by side,** so that the user only has to pick.
+- **A small trial first, then the full run.** The trial shows whether the chain works and whether there is a sign of an effect. Where it looks poor, find the cause (a bug, too little training or data, a wrong setting), mend it and go on. An idea that matters, our own above all, is not dropped on a poor trial: it is run at full length, however long that takes on the project's cards. A lesser one may be parked, with the reason.
+- **Who chooses.** The choices along the way (which route goes on, what is parked, what runs next) you settle with a debate subagent that looks at them from different sides (the subagents reference), from the images and the numbers together, and tell the user in a line. The cards run on while you argue, and a mere setting needs no debate. For the large ones (which idea becomes a contribution, which base model) you lay the candidates' results side by side and the user picks; while they are away, go on with the one you judge best and keep the others' results.
+- **A run that ends is half the work.** Look, write the verdict and what explains it, search the literature where the result raises a question, and bring `docs/exploration-tree.md` up to date, the line's node and the 现在 at its top.
+- **After a batch, stop and think before the next is chosen.** Hold the results against `docs/goal.md`: what brought it nearer, what was work for nothing, what the weakest link is now, and whether the trouble lies deeper than what the runs vary. Runs already planned that the thinking needs go on meanwhile. Then choose again across all open directions, with the reason in the tree's 选择记录.
+- **What has run, what runs and what comes next, in order, is seen in one place:** the exploration tree and its queue (a missing record file is copied from the skill's `assets/`). An idea of the user's goes in the day it comes; look into it, and give it its place once it proves worth trying.
+- **A contribution answers a difficulty that this task and its neighbours really have.** Look for it from both sides: the difficulty, and what the mainstream elsewhere now does (other fields, large models), taken over and fitted to our problem. Earlier decisions of the project do not limit the search.
+- **Where a method works on some cases or steps and fails on others, go on with what works** and park the rest, with what would reopen it. When a whole line has stopped paying, say so first, with the numbers and what the main line still lacks: closing a direction is the user's decision, parking a part is yours.
+- **Results for a page or a meeting:** read the reports reference before the runs start, since which cases are saved, the random and the failed ones among them, is settled then.
 
 ## One line of work, one directory
 
@@ -33,7 +32,7 @@ The two need different rigour, and the experiment's README says which it is. In 
 
 | In it | What | In git |
 |---|---|---|
-| `README.md` | the whole of the experiment in one read, for an agent that was not there: English, the user's words in Chinese. Copied from `~/.agents/skills/how-we-work/assets/experiment.md` when the line starts, and kept to how things now stand | yes |
+| `README.md` | the experiment at a glance, for an agent that was not there: English, the user's words in Chinese. Copied from `~/.agents/skills/how-we-work/assets/experiment.md` when the line starts, and kept to how things now stand | yes |
 | `NOTES.md` | the dated notes of the work, where there are any | yes |
 | code, configs, `pyproject.toml`, `uv.lock` | the experiment's own | yes |
 | `<repo>/` | its own copy of upstream code (below) | no |
@@ -58,17 +57,17 @@ A finished run is never overwritten: a repeat is a new run beside it, and change
 
 One that would be expensive to repeat: hours of a card, money or quota, an expert's or the user's time.
 
-- **The base first.** The data version, the target's definition and the tool it goes through are settled before the full run, since work on a base that later falls is overturned with it. While one of them is open, say so, also when the user asks for the full run.
-- **What will count is written before the result exists,** in the README: when it is done and what would show it false; the control and the simple references; what separates "helps" from "a tie". When exploring, what would send you on with the idea and what would park it is enough.
-- **A fresh subagent reads the chain once,** for a confirming run or a large batch, against that README: prompts or configs, the flow, the scoring. What it finds is what the author no longer sees: a record naming the wrong prompt, a metric computed only over the cases that had a label.
+- **The base first.** The data has been looked at and is right before anything is trained on it, and the target's definition and the tool the run goes through are settled, since work on a base that later falls is overturned with it. A fault that would overturn the result holds back what rests on it, and is said, also when the user asks for the full run. Anything less is marked at the top of the README, and the run starts.
+- **What you want to see is in the README before the run,** with the control and the simple references it is set against. A line is enough while exploring; a confirming run also says what counts as better, what as a tie, and what would show it false.
+- **A fresh subagent reads the chain before a large batch,** while the small trial runs: prompts or configs, the flow, the scoring. What it finds is what the author no longer sees: a record naming the wrong prompt, a metric computed only over the cases that had a label.
 
 ## Looking
 
-**The outputs are looked at to understand them,** before the numbers and before the next change. Tuning parameters does not repair a wrong understanding: the same mistake comes back on the next case. When you cannot say why the last result came out as it did, that is the next thing to find out.
+**The outputs are looked at to understand them,** before the numbers and before the next change. Tuning parameters does not repair a wrong understanding: the same mistake comes back on the next case. When you cannot say why the last result came out as it did (what was drawn wrong, what had been defined, which rule of the domain was missed), find that out before changing the same thing again; the other routes run on meanwhile.
 
 - **Before a step runs over everything,** look at what it does on the way: crops, seeds, masks, contact sheets.
 - **The diagnosis is yours,** from the images, and not a list of failure types for the user to point at. Where their eye and the numbers disagree, check the evaluation first (inputs, reference, alignment), and say what you see, also when it does not support them.
-- **Failures are grouped before they are fixed.** A kind that recurs is repaired in the general flow; the few left over, which share no cause, get parameters of their own in the config.
+- **Failures are grouped before they are fixed.** A kind that recurs is repaired in the general flow; the few left over, which share no cause, are located by eye and get parameters of their own in the config.
 
 ## With an expert's reference
 
@@ -80,15 +79,17 @@ One that would be expensive to repeat: hours of a card, money or quota, an exper
 
 ## What a result may claim
 
-A conclusion says what was checked, and stops there.
+These rules are about what is said of a result, not about what may run.
+
+While exploring, a result is told as a direction, with the runs and cases behind it, a meeting's page included. A conclusion that the paper or the next stage of the project will rest on is confirmed first: the method stands still, the control has run, and where the scores are close enough for chance to decide, the runs are repeated with other seeds. Where more runs cannot be had, the conclusion says how many it rests on.
 
 - **"This helps" rests on a control,** the same run with only that ingredient removed, beside a few simple references (the released weights, the input unchanged). A result better than expected, or two methods that come out identical, is reported as unexplained until a mechanical cause was looked for.
-- **A difference smaller than the run-to-run spread is a tie.** The spread is measured over seeds or repeats before a verdict is reported; a verdict from one run may rest on the luckiest one. Asked before that, give the number, how many runs it rests on, and that it is open.
+- **Two close scores from one run each are told as close,** not as a win.
 - **A baseline is a method we ran:** public training code, retrained on our data under our protocol. A number from a paper is not a row of the comparison, and a method found in a survey is tried on our data before it is called better or ruled out.
 - **Candidates are compared along one path,** the same cases, display, scale and scoring. Any other difference between the arms goes into the README when it is found.
 - **The task the user stated decides.** A stand-in measure may guide the search; it does not pick the winner.
-- **Data in two roles is a leak until checked:** cases that trained a model, stood in a prompt, chose the target or picked the version do not also score the result.
-- **A negative names what was tested** and on which dimension it failed. A cheap stand-in that fails is inconclusive.
+- **What entered the training set or a prompt does not test the method.** Every other case may, those looked at or scored during development included; they need no separate treatment. For the paper's main table, where cases that were never used are at hand, run them as well; it is no condition.
+- **A negative names what was tested,** how far it was run and on which dimension it failed. A trial or a cheap stand-in that fails is inconclusive.
 - **What was added after seeing results is labelled post hoc** and kept apart from what was fixed before.
 - **Picked cases show how, not how often;** small samples get counts, not percentages. What was not run, or not looked at, is said.
 

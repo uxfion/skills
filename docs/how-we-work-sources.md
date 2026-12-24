@@ -236,7 +236,7 @@ The block quotes the user only where the words are content of a rule (example me
 
 - **"This ingredient helps" rests on a control**
   - Incident: in one project the first model's "the extra input helps" was levelled by a control with the same loss and without that input.
-- **A difference smaller than the run-to-run spread is a tie**
+- **Two close scores from one run each are told as close**
   - Incident: in one project the verdicts whose interval had excluded zero all came from the single most favourable run. Three per arm was one project's practice; the number is not the user's.
 - **A baseline is a method we ran**
   - 「我们考虑 baseline 肯定是要有代码可以复训的」
@@ -258,21 +258,37 @@ The block quotes the user only where the words are content of a rule (example me
   - After one display bug was repaired: 「之前探索出来的其他信号呢，是不是有些一样遇到这个问题，导致渲染的不好，然后被排除。你自己全部检查一遍，再渲染，防止漏了。」
   - Incident: a family of signals rejected long before turned out to be among the best.
 
-### Exploring or confirming, and what runs next (D20261222-23)
+### What runs (D20261222-23, written anew D20261224-2)
 
+- **Routes run side by side, so that the user only has to pick; a doubt is noted and the run starts**
+  - 2026-12-24, of a draft that let a run start only when its result would change something: 「很多时候我需要你提前做好很多实验，第二天我只要挑选就好了。因为我怕你因为一点点担忧就什么都不跑，那肯定是最忌讳的。」
+- **An idea that matters is run in full before it is judged**
+  - 2026-12-24, of a draft that parked a route after one cheap trial: 「那些重要的东西、真的有创新的东西，肯定是真的要去跑过才知道的……实际上它试跑表现可能不是很好，但真正跑起来还是有用的，你懂吗？不要被试跑给直接都打回去了。」
+- **What goes into the method is your judgement, from the images and the numbers together**
+  - 2026-12-24: 「有时候指标并不准确，可能还是要自己去视觉评估」. A rule to repair the measure first came out the same day: 「怀疑指标，这个我感觉有必要写吗？」
+- **Other seeds, and cases that played no part in the choice, only where a conclusion rests on them** (*What a result may claim*)
+  - 2026-12-24: 「多个种子是什么情况？有必要这么强调吗？我怎么感觉你现在说种子说得很绝对，还有一个没参与过选择的病例来证明这个，也有点绝对。」
 - **While the method still changes, our own ideas come first and repeats last**
   - 2026-12, in another project: 「重复实验不要排那么高的优先级，排低一点。最主要是把我们自己的创新点那几个实验做好，而不是这么快去做重复实验。因为我们的创新点或者整个论文方法可能都还会变动，现在做重复实验是没有用的。」
-- **Name what the result will change; the measure before the method; exploring apart from confirming**
-  - No words of the user's: proposed by the main agent and a debate subagent from what two projects had written for themselves, decided in the unattended run of 2026-12-22.
 - **A card goes from one run to the next, and the cards are watched too** (training-servers, *Watching*)
   - 2026-12-08, in another project, of a card that stood idle: 「这种为什么你没有监控到？你看要不要优化一下」「而且万一他卡在那一晚上，你就一晚上不动吗？」
 
-### From one run to the next (since D20261222-23 inside *What runs next*)
+### From one run to the next (inside *What runs*)
 
 - **A run that ends is half the work**
   - 「你不能运行完就结束了，要评估，要分析，总结反思再改进，有问题再查文献搜索，改进点迭代」
 - **When part works and part fails**
   - 「失败的可以暂缓，先把成功的案例血管3d重建出来」
+
+### From the projects' sessions, read 2026-12-24 (D20261224-4)
+
+- The user picks, the agent runs ahead: 2026-12-08 「这不应该你自己就能确定直接能跑的吗？空下来就跑呀，为什么还要等我确认？」 (two runs were ready and waited for a yes); 2026-11-25 「你需要真正等实验跑出来或者跑一段时间看一下效果才去看……你不应该为了你的担忧而不去做什么事情」; 2026-12-15 「卡空着就是浪费啊」.
+- Order by worth: 2026-12-14, in two projects, 「肯定是重要的实验、创新点的实验，或者说特别有意义的实验排在前面」.
+- The queue in one place, and new ideas: 2026-12-18 「哪些实验没做、哪些实验要做，整个排队都很清楚。另外，我的那种想法之类的，进来以后，你立马就能整理安排」, then 「也不是盲目地就直接去安排。你肯定是一开始先去调研好、整理好」.
+- Stop and think after a batch: 2026-12-21, in two projects, 「现在是不是要停下来，彻底整理反思一下了，而不是一味的往前推进……我总感觉我们在做无用功」, and 「有一些xhigh必须跑的实验可以跑完它，不然停下来反思没有实验支撑的」.
+- What tests the method: 2026-12-12 「不要刻意被开发集所影响了，只要没有进入到我们的训练/prompt中，都不用刻意去区分开发集。只有进入到训练集或者prompt中的才会被排除测试」. Until 2026-12-24 cases that had picked the version were excluded too.
+- Contributions: 2026-12-16 「一方面，全面学习借鉴新的主流范式；另一方面，结合本身任务的痛点和难点」; 2026-12-15 「不要被我们之前的一些决定约束住，可以推翻之前的决策」.
+- The README: 「只凭文件看懂」 read as too extreme, 2026-12-24 「有时候你不要太过于极端，迟早是要有均衡一点的」; 2026-11-25 「任务的话，我也不会去看你跑实验里面的那些文字之类的」.
 
 ## training-servers
 
@@ -296,8 +312,10 @@ The block quotes the user only where the words are content of a rule (example me
 - **GPUs**
   - 「就直接用两张卡吧，竞争」
   - Later: 「卡1空出来了，只用卡1，腾出卡0，不要竞争了」
+  - 2026-12-24, of someone's job landing on the card we use, the user chose moving to a free card or else staying, over always giving way (D20261224-3).
 - **Launching**
   - Incident: a session restart once deleted the driver of a running campaign.
+  - 2026-12-08, in another project, of two runs that used 19% and 27% of their cards: 「显卡显存，利用率等要提上去，包括训练的效率等等，你自己要优化的」
 - **Watching**
   - 「监控不要放在前台，放在后台好了，前台我们有主线的研究开发任务。」
   - 「你后台每个小时检查一次好了。如果有问题的话，向我汇报。」
@@ -316,6 +334,11 @@ The block quotes the user only where the words are content of a rule (example me
   - 2026-11-30, on the draft: 「但是你要注意点，有时候是训练自己出问题停掉了，这时候你要调查，别一刀切，不然就白浪费训练资源了。你需要分清楚、调查清楚。一般的话，如果被杀两次了，那确实是明显的意图，有些是误杀。要不定个两次是否合适？」
 - **Where several agents of the project start jobs, the main agent assigns the cards** (GPUs; D20261130-13)
   - Incident: in one project, 2026-11-25, several agents of the same project took the same card twice in one night.
+
+### From the projects' sessions, read 2026-12-24 (D20261224-4)
+
+- A borrowed server: 2026-12-08 「一旦有用卡的意图了，你就尽量小心一点，该及时弹出就及时弹出，因为是借来的」; 「也不是说按照卡去盯人，而是只盯人，看到他有登录或shell动向了，就警觉，然后随时让出」; the same day 「也不用立刻还，先分析，通知我」.
+- All cards the round may use are watched: 2026-12-14 「我们这次无人值守划到了哪几张卡，监控那几张卡的利用率低于多少，或者显存低于多少，就会有一个事件提醒」. One queue for all: 2026-12-15 「完全可以利用起来。没有用起来就是浪费计算资源」 (an old script had tied its runs to one card, and the second stood empty).
 
 ## reports
 
@@ -488,6 +511,11 @@ The block quotes the user only where the words are content of a rule (example me
 - **Each report gets a row in `reports/README.md`**
   - 「你在index的时候也要放一两张典型的图，然后有个链接跳转过去。不然我怎么知道你具体哪个文件夹干了什么？」
 
+### From the projects' sessions, read 2026-12-24 (D20261224-4)
+
+- A page of text: 2026-12-15 「这个一点都不直观，我看到的是成片的文字，都没有主图或者什么」 (each conclusion had carried its limits in the text).
+- Answering on the page: 2026-12-15 「导出以后，就变成一个文本或者其他你能读的形式，我可以复制给你」; 「如果我不太确定，就留下我自己的看法，回头我们再讨论」.
+
 ## literature
 
 ### What the literature is for
@@ -580,6 +608,10 @@ The block quotes the user only where the words are content of a rule (example me
 - **its structure follows the question it answers, not an earlier report**
   - 「不要保持一致，根据你自己的情况和实际任务的导向来」
 
+### From the projects' sessions, read 2026-12-24 (D20261224-4)
+
+- Sift first, and how recent: 2026-12-11 「不是所有的论文都要看的，你要看一下摘要啊」; 「你为什么要去看那种很老的2023年的？那时候没有提出Agent/RSI吧？」.
+
 ## papers
 
 ### One whole, in a manuscript
@@ -627,6 +659,10 @@ The block quotes the user only where the words are content of a rule (example me
   - Incident: an agent heard 「我记得大致过了一遍。」, recorded the batch as reviewed and proposed removing the red; the answer was 「不要，我只是说大致看了一遍，没有具体看，所以还是先提交。」
 - **A copy for someone else**
   - 「然后把标红的标注先取消掉，编译一版，我需要发给别人相对完整的。」
+
+### From the projects' sessions, read 2026-12-24 (D20261224-4)
+
+- The measure: 2026-12-14 「参考同系列同级别论文来」, 「有差距你就补齐，同级别创新、叙述、工作量」; 2026-12-02 「先把相关的创新点，我们的优势，解决临床什么痛点，临床问题想清楚」. Results before claims: 2026-12-20 「现在论文主张什么这么要紧吗？我觉得是不是得先把实验或者创新点候选全部做好」.
 
 ## layout
 
@@ -679,6 +715,10 @@ The block quotes the user only where the words are content of a rule (example me
   - 2026-10-26, of scratch files: 「临时文件夹也不要用windows上的」
   - 2026-11-03, of material put in the desktop's download folder for review: 「审阅材料放download这个不是我的偏好。如果我特地指出放 Windows+downloads，那就可以做，但是默认你不要这么做」
   - 2026-11-04, of a file put on the synced drive: 「就我强调你放 Synology，你才放。一般的话，你就放在 archive 中或者报告中啊」
+
+### From the projects' sessions, read 2026-12-24 (D20261224-4)
+
+- Renames and moves: 2026-12-05 「也不是说所有的改名、挪动之类的一定要给我看，你又过头了。新增一种类型，是一个比较抽象、高层的东西，你确实需要让我知道一下；但是如果是普通的改名或者移动之类的，你就不应该所有的东西都让我看」.
 
 ## records
 
@@ -780,6 +820,10 @@ The block quotes the user only where the words are content of a rule (example me
 - **`docs/sessions.md`** (D20261222-22; the whole exchange is in `docs/issues/20261208-how-we-work-session-state.md`)
   - 2026-12-08, in another project: 「这个文件存在的意义，就是为了保存一些我可能做了一半关掉、转手做其他的，或者先关掉的状态，记录已经做了什么、没做什么之类的」; 「一个项目的 session 状态，我觉得也应该是 HW 通用的东西」; of finished entries: 「任务完成以后，不要一直留在这个 session 的表格中」
 
+### From the projects' sessions, read 2026-12-24 (D20261224-4)
+
+- A frozen spec: 2026-12-05 「SPEC 冻结了也不是死板的、绝对不能动的，要根据实际情况来」.
+
 ## with-the-user (a reference until 2026-12-22; D20261222-20)
 
 - **Why it went** — 「那你有没有感觉，With user 有必要做一份 reference 吗？」; 「平常遵守的可能就只有 Agent.md，就是 common ，所以我感觉是没必要放这个东西」; and on what may take its place: 「这里面真正有用、真正符合我们的标尺（或者说 prompt audit）的内容，才会放进 common 框，不要所有的东西一下子塞进 common 框」. Three clauses went into the block: what the agent decided is told, whom the closing message is written for, how far a correction goes. The user's words behind the rest stay here.
@@ -827,6 +871,11 @@ The block quotes the user only where the words are content of a rule (example me
   - 「这些占用你大量上下文的就派给个subagent」
   - Of a check the main agent would only wait for: 「其实你可以不用给agent，你自己过一遍都行」
 
+### From the projects' sessions, read 2026-12-24 (D20261224-4)
+
+- No subagent waits, and what one leaves behind: some ten times between 2026-12-02 and 2026-12-21, last 「我记得我在 HWW 中很明确地规定了，等待是用脚本监控事件触发，然后挂在 main agent 下面的，而不是挂在 sub agent 下」. Two causes seen in the sessions: a waiting loop that matched its own command line and never ended (the main agent answered twice from the agent list that nothing was waiting), and briefs that did not carry the rule.
+- What does not go to the user: 2026-12-17 「一些决策我不想细致看，你和advisor一起多讨论决定」; 2026-12-18 「这点你不是能和advisor讨论出来的吗？为什么还要我决定？而且我们方向都定了呀」; 2026-12-21 「这个问题你为什么不和advisor讨论呢？」. The advisor is now the debate subagent. 2026-12-24, of the choices along the way in experiments, which the draft had left to the main agent alone: 「平常取舍的话，就是和debate sub agent去讨论。你要让他从不同角度/思路去考虑」.
+
 ## unattended
 
 ### What a run is for
@@ -863,6 +912,11 @@ The block quotes the user only where the words are content of a rule (example me
 
 - **What you say back has the four parts**
   - Incident: the one time the say-back was done well, the user widened the scope within two minutes.
+
+### From the projects' sessions, read 2026-12-24 (D20261224-4)
+
+- Is the run on: 2026-12-08 「现在无人值守的状态应该是开启的吧？」; 2026-12-11 「是不是最近有无人值守计划还在进行？」; 2026-12-24, when a run still marked as on made the agent hurry past the user, who was going through the work with it: 「我还以为无人值守已经结束了，所以你会自己那么着急去推进」, 「我现在是有人在的地方，我要验收一下你做的东西的」.
+- A usage limit near: 2026-12-18, in two projects, 「现在正在跑的，你就让他跑完吧。跑完就不要再派新的了。要确保GPU空下来后后续训练能正常切换上去」; 2026-12-11 「这是逐步收尾的一个提示，而不是说立刻就停掉」.
 
 ## maintaining
 

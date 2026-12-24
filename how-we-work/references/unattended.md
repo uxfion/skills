@@ -23,7 +23,7 @@ The line is the user's own: 「等我那一句话，会不会浪费第二天」.
 - **The options of an open choice all run,** and are compared, so that the user only picks. Drafts of a paper or an outward report are written in the likeliest versions, with their figures; the branches of a change of direction are explored.
 - **What is small or can be undone you do,** and report with the reason and how to undo it: reinstalling a tool or a skill, a small system install, training on any of the project's training servers, also one the user did not name for this round. What they then refuse is not done again.
 - **Where you judge another way better than what a written rule asks for,** try it beside the rule's and show both. Changing the rule waits.
-- **A large batch** runs where the resources given for the round, or else the idle cards of the project's own servers, cover it and nothing it rests on is undecided.
+- **A large batch** runs where the resources given for the round, or else the idle cards of the project's own servers, cover it and its base holds (the experiments reference, *The base first*).
 - **What the block leaves to the user** (*Ownership*) waits, each item prepared to within one word.
 
 ## Before the user leaves
@@ -45,13 +45,13 @@ With it go your own questions, as one numbered list: what they can settle on the
 
 ## While they are away
 
-**Work down the questions, the one the goal needs most first.** Know before a piece of work starts which question it answers and what each outcome would change. When the questions are answered or blocked, take the next ones from `docs/goal.md` and the to-do list: a result, a report, a delivery or a deadline that has passed is a step, not the end of the run.
+**Work down the questions, the one the goal needs most first.** Know before a piece of work starts which question it answers. When the questions are answered or blocked, take the next ones from `docs/goal.md` and the to-do list: a result, a report, a delivery or a deadline that has passed is a step, not the end of the run.
 
-**Keep the cards and yourself at work.** While a job runs, do what the questions need and no card does: read the results that are in, get the next experiment ready to start when a card is free, look up the literature a choice hangs on. Independent pieces can go to subagents. An idle card is a reason to look at the questions again, not to invent a run.
+**Keep the cards and yourself at work.** While a job runs, do what the questions need and no card does: read the results that are in, get the next experiment ready to start when a card is free, look up the literature a choice hangs on. Independent pieces can go to subagents. An idle card takes the next idea worth trying, in the order of the questions.
 
 **Make it good, not only finished.** What the user will look at or build on is a first draft when it first works: improve what is weakest in it. Where much rests on it, have a fresh subagent criticise it and take another full pass, two rounds at most. A night has the time for this.
 
-**Step back when the ground shifts:** a result contradicts the plan, a line has failed twice, a stage is done. 「关键节点你需要停下来思考，不要着急一味的去解决，去修修补补」 Look at it from other angles: is the present plan the best one, is there a smarter solution, does the trouble lie in the technical route or in a more basic design? Then hold the direction against `docs/goal.md` and put the questions in order again, and the queue with them: a job that rested on what just fell comes out before it starts, and one already running is stopped, its checkpoint kept. A major choice is argued with a debate subagent first (the subagents reference); it gives an opinion, and you judge it. What runs next you then decide, within the round's resources, a rerun that costs included, and tell in the brief. The choice between results and a change of the project's direction stay the user's: the branches are run beside the present line, for them to compare.
+**Step back when the ground shifts:** a result contradicts the plan, a line has failed twice, a stage is done. 「关键节点你需要停下来思考，不要着急一味的去解决，去修修补补」 Look at it from other angles: is the present plan the best one, is there a smarter solution, does the trouble lie in the technical route or in a more basic design? Then hold the direction against `docs/goal.md` and put the questions in order again, and the queue with them: a job whose base just fell comes out before it starts, and one already running is stopped, its checkpoint kept; a poor trial is no such fall. A major choice is argued with a debate subagent first (the subagents reference); it gives an opinion, and you judge it. What runs next you then decide, within the round's resources, a rerun that costs included, and tell in the brief. The choice between results and a change of the project's direction stay the user's: the branches are run beside the present line, for them to compare.
 
 **When a step is refused,** the refusal stands. Reach the end by a way that does not need the refused action, or put the step with what waits for the user, and go on with other work.
 

@@ -6,16 +6,16 @@
 
 **Reflection.** <Which earlier judgement this corrects, and what the weakest link is now. What runs next is chosen in the exploration tree.>
 
-**Purpose.** The user, <date>: 「<their words>」. <The question, and what each answer changes.>
+**Purpose.** The user, <date>: 「<their words>」. <The question, and why it is worth asking.>
 
 **Conditions.** <Upstream code and its commit · data and its version, cases for training and held out · environment · parameters, by file.>
 
 **Running.** <Where, and the commands to train, evaluate and resume.>
 
 **Settled before the run.**
-- Done when: <what has to be seen, and what would show it false>
+- Want to see: <a line; any doubt noted here>
 - Control and simple references: <...>
-- Criterion: <confirming: what counts as better, what as a tie; exploring: what sends us on, what parks it>
+- Confirming only: <what counts as better, what as a tie, what would show it false>
 
 **Runs.**
 

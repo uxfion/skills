@@ -1,4 +1,4 @@
-状态：进行中（2026-12-22 20:22）
+状态：已结束（2026-12-24 19:33；用户：「我现在是有人在的地方，我要验收一下你做的东西的」）
 
 # 无人值守：how-we-work 的参考按标尺重做，只差一句话就能发布
 
@@ -7,6 +7,7 @@
 - **14 项都做完、提交在本地**：`records`、`layout`、`project-rules`（撤掉）、`experiments`、`training-servers`、`reports`、`papers`、`literature`、`adopting`、`maintaining`、`SKILL.md` 和脚本文字、三件真事的走查、其他五个 skill 的规则文字、开着的六张 how-we-work issue。决定 D20261222-22 到 -27。
 - **整套又合起来验收过一次**（D20261222-28），记忆里的状态文件也理过了。第 5 步也开了头：五处边界清楚的毛病修好了（D20261222-29）。剩下的都等用户。
 - **这次运行按仓库里的新版做**：`how-we-work/references/unattended.md`，不是装好的旧版；压缩后重读的也是它。改文字之前重读标尺（`docs/design-principles.md` §1）。
+- **装着的那份变了**（12-23 查到）：`how-we-work` 和 `uv-python` 在 12-23 14:49 随一次 `skills` 更新装成了已推送的 `024fdfd`（通用块 rev 2026-12-22.8 加当时的旧参考，两边对得上）；不是 main agent 装的。其他五个项目还是 rev 2026-12-08.2，下次开会话同步时会换成 .8。没有回退；和推送、重装一起请用户定。
 - **守住的**：不推送、不重装（用户：「先不重装」）；不改设计原则和全局指令；通用块只改指向参考的那几行，内容要改的写进下面「等用户的」；不动其他项目的文件；仓库是公开的，提交前扫一遍个人信息；用户定过的不丢，意思有变的记进「替用户定的」。
 - **断了怎么接**：读这一节，`git log` 看做到哪；debate subagent 不用接，重开一个。
 
@@ -15,6 +16,7 @@
 - 推送（公开仓库，要当轮的话）和重装。
 - 通用块一句（「原话记得太多」，你标过「超重要」）：现在是「The user's words are recorded whole beside the decision they led to, voice-input errors corrected, nothing added.」，提议改成「The user's words that settled, required or corrected something are recorded whole beside what they led to, voice-input errors corrected, nothing added; a passing question or a plain yes is not.」中文：促成决定、提出要求或纠正做法的话，整句记在它引出的东西旁边；随口的提问和单纯的「可以」不记。
 - 通用块第二句：会话开头现在读待办，提议加上目标：「reads `docs/goal.md` and the to-do list (`docs/todo.md`)」。理由：平时的会话被待办牵着走，「推着项目往目标走」只写在无人值守一节里。加两个词。
+- `papers-cool-search` 的两张 issue：它是别人的仓库（`samonysh/papers-cool-search`），改装着的那份会被更新冲掉，要么在这里留一份自己的，要么不改。
 - 其他 skill 的 issue 里牵涉设计的三件，一次一件：批量下载一篇论文一个标签页、下完就关；paddleocr 默认不占本机显卡，整段解析放到有卡的机器上；vllm-serve 在旧驱动上起新模型、常驻服务不自停。
 
 ### 替用户定的
@@ -70,6 +72,8 @@
 - 20:52 第 12 项做完（D20261222-27）。最重的发现：运行结束或会话被掐断时，没有东西把下一个会话带到没做完的事上，已补。
 - 20:56 整套合起来验收，做完并提交（D20261222-28）。规范检查从 24 秒降到 10 秒。
 - 21:01 第 5 步头一批做完并提交（D20261222-29）。
+- 12-23 15:18 换了会话接手（用户：「接上一次session中断的地方」）。上次停在问用户通用块「原话」那一句，还没有回答。三组测试在 `97dab18` 上都通过。原先写「剩下的都等用户」不准：`20261211-paper-fetch-p2z-batch-import-notes` 和 `20261218-paper-fetch-shared-session-and-import-notes` 里还有不用用户定的，接着做。
+- 12-24 用户要逐份过昨晚改的参考（「一份份跟我过一下吧」），不要直接往下做。第一份 `experiments` 按用户的话又改了一遍（D20261224-2），用户看过简报，定了。`training-servers` 也过完了（D20261224-3）。下一份 `records`，再往后是 `layout`、`project-rules`、`reports`、`papers`、`literature`、`maintaining`、`adopting`。每份先对旧版、标尺和 prompt audit 自己过一遍，再给用户讲：删了什么、加了什么、哪些没有用户的话。
 
 ### 试用新版 `unattended`
 

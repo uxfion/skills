@@ -10,23 +10,24 @@ Which servers are the project's, their storage roots and hardware are in its `do
 
 ## Where to run
 
-By the time to the result, set-up and transfer included: a job goes to a server when that brings the result sooner, and only what the server speeds up is moved. Where the throughput is unknown, time a few steps first. The small run before the full one is on the server too where the local machine cannot run it.
+By the time to the result, set-up and transfer included: a job goes to a server when that brings the result sooner, and only what the server speeds up is moved. A job of some three hours is where moving begins to pay. Where the throughput is unknown, time a few steps first. The small run before the full one is on the server too where the local machine cannot run it.
 
 ## Reaching the host
 
 - **By the SSH alias and nothing else.** Logins change, aliases stay; a command that needs the name reads it at that moment (`ssh <alias> id -un`), and no document or script holds it.
-- **A failed check is not yet a fact about the host.** Try three times before "it is down" is reported.
+- **A failed check is not yet a fact about the host or the service.** Try three times before "it is down" is reported.
 
 ## Where things go on it
 
-- **`<storage-root>/<project>/`,** one directory per experiment line beside what its runs share, and nothing in the login's home or in system paths. A host with no storage root on record: ask before creating anything. A root in RAM (`/dev/shm/.tmp`) is described in the vllm-serve skill's reference on shared machines.
-- **The caches that are there, and the tools' defaults.** Where the root has an `env.sh`, source it in each command (`ssh <alias> '. <storage-root>/env.sh && …'`, since a non-interactive ssh loads no profile): it points uv, Hugging Face and the compile caches at one place that all the user's projects share. No project makes a cache of its own, on the local machine either.
+- **`<storage-root>/<project>/`,** one directory per experiment line beside what its runs share, and nothing in the login's home or in system paths. A host with no storage root on record: ask before creating anything. Where the root is in RAM (`/dev/shm/.tmp`), read *A root in RAM* in the vllm-serve skill's `references/shared-machines.md` before a dataset or a run with large outputs goes there: it says how much memory stays free.
+- **The caches that are there, and the tools' defaults.** Where the root has an `env.sh`, source it in each command (`ssh <alias> '. <storage-root>/env.sh && …'`, since a non-interactive ssh loads no profile): it points uv, Hugging Face and the compile caches at one place that all the user's projects share. No project makes a cache of its own, on the local machine either, and a tool's variable is set only for a real special case.
 - **Nothing on it carries the user's identity:** paths, file contents and the git author, so no `.git/` goes there, an upstream copy's included, and nothing the run does not need. After each transfer, search the names and the contents of what was sent for the user's name, logins and email address, and read the output to its last line.
 - **Tools go in user space** under the storage root, by their own installer (uv: `curl -LsSf https://astral.sh/uv/install.sh | sh`), and environments are built in place; that needs no yes. Nothing that needs sudo is installed. A step that does need root is the user's: write the exact commands, they run them, you verify the result.
 
 ## GPUs
 
-- **Read `nvidia-smi` with the process owners before every start.** Take idle cards, sampled a few times a minute apart, since a card between two runs of its owner's job looks idle. Other people's jobs come first, and the user's jobs from other projects; leave every process you did not start. Sharing a busy card is the user's call for that run; where someone's job lands on the card you are using, move yours at its next checkpoint.
+- **Read `nvidia-smi` with the process owners before every start.** Take idle cards, sampled a few times a minute apart, since a card between two runs of its owner's job looks idle. In choosing a card, other people's jobs come first, and so do the user's from other projects; leave every process you did not start. Starting on a busy card is the user's call for that run.
+- **Where someone's job lands on the card you are using,** move yours to a free card at its next checkpoint. Where none is free, stay and run on.
 - **A job that stopped is restarted once its stop is understood.** A fault of its own is repaired. A kill by someone else may be a mistake the first time, and the job is resumed once; killed a second time, they need the card: give it up and go on elsewhere. Every kill goes into the run record: when, which card, what was lost.
 - Where several agents of the project start jobs, the main agent assigns the cards.
 
@@ -37,7 +38,7 @@ Training on a free card of the project's servers is yours to start: say what run
 - **It outlives the session:** detached, its log in a file, its driver and queue in the project or under the storage root, the commands in the experiment's README. The driver does what follows without judgement (fetch, sample, score) and leaves a marker for each step that ended or failed.
 - **A queue gets past a failed step.** The step leaves its marker and the end of its log, what depends on it is held back, and the rest goes on. A step that was skipped is not marked as done. A stop rule covers what would fail for all alike (for example: two of the first ten units).
 - **A batch that will run with nobody watching** first confirms that what it depends on answers.
-- **The launch ends when the first steps look right:** the first batch written, the loss finite, memory and speed as expected. A card used at a fifth of its power is a fault to repair then, not to find out in the morning.
+- **The launch ends when the first steps look right:** the first batch written, the loss finite, the card well used. Where a slow loader or a small batch leaves it half idle, raising its use is yours to do then, and not to be found out in the morning.
 
 ## Watching
 
@@ -51,7 +52,7 @@ While the job runs, a message to the user carries a line of its state: what runs
 
 **What would cost a rerun to lose comes back while the job runs:** checkpoints, weights and logs, by the driver, with incremental `rsync`, at each checkpoint or every half hour or so. When the job ends, in this order:
 
-1. **Fetch** everything into the experiment's directory: code changes, configs, logs, outputs, weights.
+1. **Fetch** everything into the experiment's directory, and nowhere else: code changes, configs, logs, outputs, weights.
 2. **Check** it here: the weights' checksums against the remote, and a local run that shows the result works. A matching size or an exit code of 0 is not the check.
 3. **Clean** the server only after that: what this run put there and nothing else. What other runs of the project still use stays until the last of them is checked. A project in development may say in its own file that it keeps data, weights and environments there; fetching and checking happen all the same.
 
