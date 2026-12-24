@@ -25,7 +25,6 @@ A key decision, put to the user first, includes here a change to what the rules 
 
 - Read `docs/design-principles.md` whole before designing or changing a skill or a rule; its opening says which part other work needs. The official docs it names, and the prompt audit, are kept on this machine in `/root/dl/claude-guides`, each at the path of its web address; `./update.sh` there fetches them anew and commits what changed.
 - The how-we-work block in `AGENTS.md` and the references it points to are the installed skill's, synced here as in any project, with the installed `hww.py`. The `how-we-work/` directory of this tree is the version under development, read as the thing being changed; elsewhere it governs nothing until it is pushed and reinstalled. After a release, run the sync here as well.
-- **On trial here since 2026-12-22, until the next release:** `AGENTS.md` carries this tree's block, synced with `how-we-work/scripts/hww.py sync`, and the references are read from `how-we-work/references/` in this tree. The installed skill is older, so its sync stops with `older_common` and asks for a reinstall: leave it. GitHub has the new version since 2026-12-22, so a reinstall would bring the block on trial to every project; it waits for the user's word.
 
 ## Writing a skill
 

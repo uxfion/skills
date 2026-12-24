@@ -163,6 +163,10 @@ The block quotes the user only where the words are content of a rule (example me
 - **An issue is logged when the problem comes up, from what is already in hand** (D20261222-4)
   - 2026-12-22, after the main agent had scanned six projects for the background of an issue it was only to note: 「这种东西，你只要记下我说的方向就行了」; 「有时候你可能只给一个方向记在 issue 中就行了，不需要去大费周章把所有的上下文都帮他找出来，那整个污染了我们自己的任务」
 
+- **A correction that a rule here already covers needs no note** (D20261224-15; the main agent's, from reading all the projects' memories)
+  - In two projects 27 memory files each restated the common rules or contradicted their newer text, since each correction had been written down beside the rule it repeated.
+- **`docs/servers.md` is rewritten, not appended to** (D20261224-15; the main agent's): in three projects it had become a dated log, 65K characters in the longest.
+
 ### From the projects' sessions, read 2026-12-24 (D20261224-4)
 
 - Every message says what it is about in words the user knows; a question opens with its scene: some twenty times they did not follow. 2026-12-16, diffusion, of a status line with the work's own labels: 「感觉像你造了某种词一样，你需要优化一下表达」; 2026-11-20, network, of a choice put without its scene: 「我没看懂，你这个问题在问什么东西？」.
@@ -897,6 +901,7 @@ The block quotes the user only where the words are content of a rule (example me
 ### From the projects' sessions, read 2026-12-24 (D20261224-4)
 
 - No subagent waits, and what one leaves behind: some ten times between 2026-12-02 and 2026-12-21, last 「我记得我在 HWW 中很明确地规定了，等待是用脚本监控事件触发，然后挂在 main agent 下面的，而不是挂在 sub agent 下」. Two causes seen in the sessions: a waiting loop that matched its own command line and never ended (the main agent answered twice from the agent list that nothing was waiting), and briefs that did not carry the rule.
+- What counts as a long job (D20261224-15): in diffusion, subagents went on waiting for checks and downloads, which the rule's "long job" did not plainly cover.
 - What does not go to the user: 2026-12-17 「一些决策我不想细致看，你和advisor一起多讨论决定」; 2026-12-18 「这点你不是能和advisor讨论出来的吗？为什么还要我决定？而且我们方向都定了呀」; 2026-12-21 「这个问题你为什么不和advisor讨论呢？」. The advisor is now the debate subagent. 2026-12-24, of the choices along the way in experiments, which the draft had left to the main agent alone: 「平常取舍的话，就是和debate sub agent去讨论。你要让他从不同角度/思路去考虑」. When that had been written as a list of angles, with a way of another kind required: 「也不要约束得太死，因为每个问题还不一样。反正你让他从不同角度考虑一下这个问题，有什么更优解或者更根本的解法之类的。我说的只是一个方向，不是绝对啊」.
 
 ## unattended
@@ -930,6 +935,12 @@ The block quotes the user only where the words are content of a rule (example me
 - **No timed wake-up for now:** 「定时唤醒，我觉得还是保留一点吧，先不要用」
 - **`/goal` and `/loop`:** 「go 和 loop 现在也慢慢地融合进模型或者 harness 都内置了，不需要显式去设置」
 - **The block's sentence** went through four versions: 「你现在描述的是一个很笼统的概念…这东西应该有一个名词去讲它，而不是描述什么什么」; 「你看一下到底是什么问题，从全局的角度看」; 「你看一下这句话是不是在绕？」; 「可以，换上这句」
+
+### The lighter form (D20261224-15)
+
+- **「你自己推进」「我会不在一段时间」**
+  - 2026-12-24, in the skills repository: 「我会不在一段时间，你自己推进，回头向我汇报。其实，这种时候也是类似无人值守的情况，但没有那么严格，就是我让你自己主动地向前推进。其实也适用于我们这种无人值守的，你看怎么设计一下比较合适？」
+  - Said before in the projects, with no name for it: 「我会不在一段时间，你自己能先做的先做起来」 (11-05); 「我1h后回来」 (11-10); 「你自己推进项目，并优化」 (12-02); 「因为马上我就不在了，你整体自己盯好」 (12-08).
 
 ### Before the user leaves
 

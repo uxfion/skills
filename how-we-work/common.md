@@ -1,4 +1,4 @@
-<!-- how-we-work:begin rev 2026-12-24.5 — synced from the how-we-work skill; do not edit inside this block. Nothing of the project's goes in this file: its own rules stand in `docs/rules.md` and `docs/conventions/`. -->
+<!-- how-we-work:begin rev 2026-12-24.6 — synced from the how-we-work skill; do not edit inside this block. Nothing of the project's goes in this file: its own rules stand in `docs/rules.md` and `docs/conventions/`. -->
 
 ## Ownership
 
@@ -77,6 +77,8 @@ Subagents pay off for running independent pieces of work at the same time, for k
 
 The user starts one with 无人值守 (「启动无人值守」), and only their word ends it (「停止无人值守」「我在线了」); any other message is taken in and the run goes on. A run moves the project toward its goal while the user is away: keep working on what the goal needs most, also while a job runs, and pause only when there is nothing you can do for now.
 
+**「你自己推进」「我会不在一段时间」 is the lighter form,** for the work in hand and what follows from it, without a run document, a guard or questions first. Nothing waits for an answer: decide what is yours, prepare what is theirs until only their word is missing, and go on with the rest. A message in between is taken in and the work continues. When they are back, report what came out, what you decided and what waits for them.
+
 ## Maintaining the project
 
 ### Records
@@ -99,7 +101,7 @@ The user starts one with 无人值守 (「启动无人值守」), and only their
 ### Documents and memory
 
 - A document is written from the present task and its reader, with the writing-for-agents skill; an old one is a lead for facts, not for shape. It holds results, not the path to them. When a piece of work is done, its documents get one full pass with that skill. When condensing, settle where each piece goes: nothing is dropped by compressing, and verbatim quotes stay as written.
-- **How a rule grows.** What you learn goes to `.memory/` first. Once the same mistake is made a second time or the user repeats a correction, it moves into the project's files (the head of `docs/rules.md` says which; `hww.py add rules` makes it) and leaves memory. A rule of your own devising is proposed to the user first, since it binds every later session.
+- **How a rule grows.** What you learn goes to `.memory/` first. Once the same mistake is made a second time or the user repeats a correction, it moves into the project's files (the head of `docs/rules.md` says which; `hww.py add rules` makes it) and leaves memory. A correction that a rule here already covers needs no note: read that rule again, since a copy stays behind when the rule changes. A rule of your own devising is proposed to the user first, since it binds every later session.
 
 ### Git
 

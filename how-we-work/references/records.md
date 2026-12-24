@@ -46,7 +46,7 @@ While it is being built, an error in it is corrected in place. Once built it is 
 
 ## Keeping records true
 
-**History is appended, the present is rewritten.** Decisions, what others said and the experiment log grow at the end, and an old entry gains only a pointer to what later changed it and, in a decision, where the work it handed on landed. The to-do list, the sessions, the exploration tree, the alignment table and an issue's status show how things stand now, and are rewritten.
+**History is appended, the present is rewritten.** Decisions, what others said and the experiment log grow at the end, and an old entry gains only a pointer to what later changed it and, in a decision, where the work it handed on landed. The to-do list, the sessions, the exploration tree, the alignment table, `docs/servers.md` and an issue's status show how things stand now, and are rewritten: what no longer holds comes out, and git keeps it.
 
 A statement that no longer holds is one of two cases, told apart by whether it was true, or was the decision, when it was written:
 
