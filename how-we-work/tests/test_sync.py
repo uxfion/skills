@@ -375,7 +375,7 @@ class Rules(Base):
     def test_add_writes_the_list_and_sync_brings_a_stale_one_up_to_date(self):
         self.put(b"# Project\n\n" + BLOCK + b"\n")
         made = self.project / "docs" / "rules.md"
-        kinds = sorted(f.stem for f in REFERENCES.glob("*.md") if f.stem not in ("adopting", "maintaining", "training-servers"))
+        kinds = sorted(f.stem for f in REFERENCES.glob("*.md") if f.stem not in ("maintaining", "training-servers"))
         self.assertNotIn("other", kinds)
         self.assertEqual(self.run_entry("add", "rules", cwd=self.project),
                          (0, [{"code": "ok", "file": "docs/rules.md", "created": True}], ""))
@@ -465,7 +465,7 @@ class Heads(unittest.TestCase):
     def test_each_kind_has_a_head_and_the_block_carries_its_trigger(self):
         common = (ENTRY.parent.parent / "common.md").read_text(encoding="utf-8")
         for path in sorted(REFERENCES.glob("*.md")):
-            if path.stem in ("adopting", "maintaining"):  # read in the skills repository, or at an adoption
+            if path.stem == "maintaining":  # read in the skills repository, or when a project is brought in
                 continue
             with self.subTest(reference=path.name):
                 lines = path.read_text(encoding="utf-8").splitlines()
@@ -484,7 +484,7 @@ class Rev(unittest.TestCase):
     """The begin marker of common.md carries the day the block last changed, and the sync trusts it to tell an older
     install from a newer block. This pair is the block's text as it stood at that rev: a change to the text that
     leaves the rev alone fails here."""
-    REV, SHA256 = "2026-12-22.20", "ec18ec5c2bb64da6d3ab0862dba5f8d4c635ef65b9c36a105c7ae293a596839b"
+    REV, SHA256 = "2026-12-24.4", "fe403327710695dc3844f206f3232927bf058bddb9ba1c773c0a562f3b4d2bef"
 
     def test_the_rev_moves_whenever_the_block_changes(self):
         data = (ENTRY.parent.parent / "common.md").read_bytes()

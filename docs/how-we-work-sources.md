@@ -162,6 +162,14 @@ The block quotes the user only where the words are content of a rule (example me
 - **An issue is logged when the problem comes up, from what is already in hand** (D20261222-4)
   - 2026-12-22, after the main agent had scanned six projects for the background of an issue it was only to note: 「这种东西，你只要记下我说的方向就行了」; 「有时候你可能只给一个方向记在 issue 中就行了，不需要去大费周章把所有的上下文都帮他找出来，那整个污染了我们自己的任务」
 
+### From the projects' sessions, read 2026-12-24 (D20261224-4)
+
+- Every message says what it is about in words the user knows; a question opens with its scene: some twenty times they did not follow. 2026-12-16, diffusion, of a status line with the work's own labels: 「感觉像你造了某种词一样，你需要优化一下表达」; 2026-11-20, network, of a choice put without its scene: 「我没看懂，你这个问题在问什么东西？」.
+- Their words give a direction: 2026-12-05, network, 「你别我说什么，你就全部导向一个极端……我说的话仅仅是一个 direction（方向），而不是具体的做法」; 2026-12-24, twice here. A practice they reject is taken out whole: the development set (under maintaining).
+- What the goal or a settled direction covers is not asked: 2026-12-18, diffusion, 「这点你不是能和advisor讨论出来的吗？为什么还要我决定？而且我们方向都定了呀」.
+- A run on a free card is not asked for: 「空下来就跑呀，为什么还要等我确认？」.
+- Only the words that settled, required or corrected something are recorded: 2026-12-21, diffusion, 「有些不重要的原话没必要记录」.
+
 ## experiments
 
 ### One line of work, one directory
@@ -967,11 +975,14 @@ The block quotes the user only where the words are content of a rule (example me
 
 ### From going through the rewritten files with the user, 2026-12-24 (D20261224-4)
 
+- Adopting, an overtaken rule is dropped whole: in hc_deduction the user's word on test cases had been added beside the old rule, whose tags three experiments went on using. What the user sees of an adoption is a brief: 2026-12-05, network, 「因为我不会看很多，我只是把握大方向或者一些重要的决策」.
+
 - Start from what happened: 「因为我真实的使用场景才是有用的，对你整个提升有用的，而不是说仅仅根据标尺来，要根据实际情况来」.
 - A direction, not a list: 「也不要约束得太死，因为每个问题还不一样……我说的只是一个方向，不是绝对啊」.
 - One project's matter stays there: 「你要知道 HWW 是整一套系统，它适配于各个项目，而不是某一个项目。你不要把某一个项目独有的东西给加进来」.
 - A rejected practice goes everywhere: 「为什么每次都会冒出来，每次都这么做？我觉得我已经讲过很多遍了，开发集没必要」. It stood in the first version of the rules, in a template's example, in the design principles and in two projects' own files.
 - What they are shown: 「改动点个头，你给我看一下改动是什么样。你什么都不给我看，标的信息都不给我，我怎么点头啊？」; 「你主要没讲清背景，我根本就不知道你在讲什么」.
+- What is left out: 「有些 reference 是没必要的，不要过多地写了」; 「其他的也一样。我不知道我们之前过的那些是否会存在一样的毛病」. The adopting reference went into maintaining, and lines said twice or without a source went from eight others.
 - The main line: 「我们主干的东西不要落下，不要被零零散散的东西给打碎了进度」; 「有一些翻新过程中本身就涉及到的 issue，你可以顺带解决」.
 
 ## project-rules (a reference until 2026-12-22; its rules now stand in the head the script writes into `docs/rules.md`, D20261222-22)

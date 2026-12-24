@@ -39,7 +39,7 @@ COMMON_ENV = "HOW_WE_WORK_COMMON"
 # about the skill itself, and what a project adds to training-servers stands in its
 # experiments file and its docs/servers.md.
 REFERENCES = Path(__file__).resolve().parent.parent / "references"
-NOT_KINDS = {"adopting", "maintaining", "training-servers"}
+NOT_KINDS = {"maintaining", "training-servers"}
 CONVENTIONS = Path("docs") / "conventions"
 # The line under a convention file's title. It is the script's piece of the file: add writes it, sync writes it where
 # it is missing and brings a former wording of it up to date.
@@ -82,7 +82,7 @@ outside its own block stays in the skill. A block already equal to common.md's i
 The begin marker carries the day the block last changed (`rev 2026-11-10`, `rev 2026-11-10.2`). Where FILE's block
 is of a later day than common.md's, this install of the skill is behind: sync writes nothing and exits 2.
 
-sync never chooses where the block goes. For a project's first sync (the skill's references/adopting.md has what
+sync never chooses where the block goes. For a project's first sync (the skill's references/maintaining.md has what
 comes before it), decide the place, put an empty pair there, and run sync:
   <!-- how-we-work:begin -->
   <!-- how-we-work:end -->
@@ -205,7 +205,7 @@ def find_block(data):
 
 HINTS = {
     "no_block": "This file has no how-we-work block. Unless the user asked for this project to adopt the rules, "
-                "leave the file as it is. If they did, read the skill's references/adopting.md first: where the "
+                "leave the file as it is. If they did, read the skill's references/maintaining.md first: where the "
                 "project has rules of its own, the user sees their accounting before the block goes in. Then put an empty pair where "
                 "the block belongs, `<!-- how-we-work:begin -->` and `<!-- how-we-work:end -->` each on its own "
                 "line, and run sync again.",

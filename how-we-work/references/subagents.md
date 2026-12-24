@@ -1,7 +1,7 @@
 ---
 name: subagents
 description: "Sending a subagent (worker): how many at once, on which model, what the brief has to name, where a long job is handed back; and the debate subagent, which argues a choice or a key decision, or checks an important piece of work. The project's file holds the project's own limits: a lower cap, a runner its work must go through."
-trigger: "Sending a subagent (worker); settling a choice along the way, or proposing a key decision, which a debate subagent argues first"
+trigger: "Sending a subagent (worker); calling a debate subagent, over a real trade-off, before a key decision goes to the user, or on an important piece of finished work"
 ---
 
 # Subagents

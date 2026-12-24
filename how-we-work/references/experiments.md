@@ -31,7 +31,7 @@ Contents: what runs · one line, one directory · before a costly run · looking
 
 | In it | What | In git |
 |---|---|---|
-| `README.md` | the experiment at a glance, for an agent that was not there: English, the user's words in Chinese. Copied from `~/.agents/skills/how-we-work/assets/experiment.md` when the line starts, and kept to how things now stand | yes |
+| `README.md` | the experiment at a glance: English, the user's words in Chinese; copied from `~/.agents/skills/how-we-work/assets/experiment.md` when the line starts, and kept to how things now stand | yes |
 | `NOTES.md` | the dated notes of the work, where there are any | yes |
 | code, configs, `pyproject.toml`, `uv.lock` | the experiment's own | yes |
 | `<repo>/` | its own copy of upstream code (below) | no |
@@ -39,18 +39,13 @@ Contents: what runs · one line, one directory · before a costly run · looking
 | `outputs/` | what the runs produce, a folder per run, trained weights included | no |
 | `preview/` | what the user looks at while the work is moving, so that they can correct a wrong turn early: numbered steps, input beside result, a line on what each shows | no |
 
-**A run's record,** `runs/<YYYYMMDD-HHMM>.json` or what the project's scripts write, lets anyone say later exactly what ran:
-
-- the command, its start and end, and whatever can change under a comparison: the commits of upstream and of our own code, the config and the data by checksum, the host and GPU; for model calls the model snapshot, the effort and the harness version, since a harness can update itself in the middle of a campaign;
-- what the run did not do, so that no report presents it as done;
-- where a run is many independent units (a case, a model call), a small record for each;
-- its status: `running`, `done`, `failed` or `interrupted`. Failed and interrupted runs are kept. A run resumed from its checkpoint is the same run and lists each interruption; a host that went down is `interrupted`, never a failure of the method.
+**A run's record,** `runs/<YYYYMMDD-HHMM>.json` or what the project's scripts write, lets anyone say later exactly what ran: the command, its start and end, and whatever can change under a comparison (the commits of upstream and of our own code, the config and the data by checksum, the host and GPU; for model calls the model snapshot, the effort and the harness version, since a harness can update itself in the middle of a campaign). It says what the run did not do, and how it ended: failed and interrupted runs are kept, a resumed run is the same run, and a host that went down is no failure of the method.
 
 A finished run is never overwritten: a repeat is a new run beside it, and changed data is a new version of the data.
 
 **Training is resumable:** the same command, run again after any stop, goes on from the last checkpoint, and a batch skips what is done. Before the first full run, stop once at a checkpoint and see that it resumes.
 
-**The day a line finishes,** its conclusion and reflection are in the README, `docs/experiment-log.md` has an entry, and its node in `docs/exploration-tree.md` shows where it stands and what is next.
+**The day a line finishes,** its README holds the conclusion and the reflection, and `docs/experiment-log.md` has an entry.
 
 ## Before a costly run
 
@@ -63,11 +58,10 @@ One that would be expensive to repeat: hours of a card, money or quota, an exper
 
 ## Looking
 
-**The outputs are looked at to understand them,** before the numbers and before the next change. Tuning parameters does not repair a wrong understanding: the same mistake comes back on the next case. When you cannot say why the last result came out as it did (what was drawn wrong, what had been defined, which rule of the domain was missed), find that out before changing the same thing again; the other routes run on meanwhile.
+**The outputs are looked at to understand them,** those of the steps on the way too, before the numbers and before the next change. Tuning parameters does not repair a wrong understanding: the same mistake comes back on the next case. When you cannot say why the last result came out as it did (what was drawn wrong, what had been defined, which rule of the domain was missed), find that out before changing the same thing again; the other routes run on meanwhile.
 
-- **Before a step runs over everything,** look at what it does on the way: crops, seeds, masks, contact sheets.
 - **The diagnosis is yours,** from the images, and not a list of failure types for the user to point at. Where their eye and the numbers disagree, check the evaluation first (inputs, reference, alignment), and say what you see, also when it does not support them.
-- **Failures are grouped before they are fixed.** A kind that recurs is repaired in the general flow; the few left over, which share no cause, are located by eye and get parameters of their own in the config.
+- **Failures are grouped before they are fixed.** A kind that recurs is repaired in the general flow; the few left over, which share no cause, are settled one by one.
 
 ## With an expert's reference
 
@@ -94,7 +88,7 @@ While exploring, a result is told as a direction, with the runs and cases behind
 
 ## When something turns out wrong
 
-- **An incident is repaired in place:** the affected cases are marked and the README says, dated, what happened. Results from before a repair that changes what the units see are not put into one comparison with those from after it. A change that is not a repair (a setting, a limit) waits for the next run.
+- **An incident is repaired in place,** and the README says, dated, what happened and which cases it touched. Results from before and after a repair that changes what the units see are not put into one comparison.
 - **A defect found later is measured first.** List each conclusion it touches, which stand and which change, and do what needs no rerun; often no experiment is lost. A rerun on a free card of the project's servers is yours to start; one that costs money, much quota, a card lent for something else or the expert's time is the user's decision (in an unattended run, yours within the round's resources). What never held is corrected wherever it was written (the records reference, *Keeping records true*).
 - **A flaw in a shared step reopens every verdict that passed through it,** the negative ones first: what a faulty rendering hid is rendered and looked at again.
 

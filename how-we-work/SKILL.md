@@ -29,7 +29,7 @@ The sync also records the project's path in `~/.config/how-we-work/config.json`,
 Each line it prints says what it means and what to do. Two outcomes need more than their hint:
 
 - **Exit 2, `older_common`**: this machine's install of the skill is behind the project's block. Reinstalling is yours to do (`npx skills update how-we-work -g`); say in a line that you did. Until then work from the block as it stands.
-- **Exit 2, `unclosed_block` or `several_blocks`**: the markers are damaged: [references/adopting.md](references/adopting.md), *Damaged markers*.
+- **Exit 2, `unclosed_block` or `several_blocks`**: the markers are damaged. Restore one pair around what is left of the block, reword a marker that the project's own text quotes, and run the sync again.
 
 ## An issue in the skills repository
 
@@ -39,7 +39,7 @@ The repository's path on this machine is `skills_repo` in `~/.config/how-we-work
 
 ## When a project is to adopt these rules
 
-Only on the user's word naming the project. Read [references/adopting.md](references/adopting.md): by the project's state (new, under way, under way and unable to stop for it) it says what adoption is, what the user sees before anything changes, and what a session of the skills repository delivers when the user has it prepare the adoption first.
+Only on the user's word naming the project. Read [references/maintaining.md](references/maintaining.md), *Bringing a project in*.
 
 ## Changing the common rules, and reconciling the projects
 

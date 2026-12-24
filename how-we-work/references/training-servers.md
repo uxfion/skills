@@ -1,12 +1,12 @@
 ---
 name: training-servers
-description: "Running on a training server: choosing where to run, reaching the host, where things go on it, GPUs, launching, watching, and fetching back, checking and cleaning; the form of the project's `docs/servers.md`. It has no project file of its own: what a project adds stands in its `docs/conventions/experiments.md`, and the facts of its servers in its `docs/servers.md`."
+description: "Running on a training server: choosing where to run, reaching the host, where things go on it, GPUs, launching, watching, and fetching back, checking and cleaning. It has no project file of its own: what a project adds stands in its `docs/conventions/experiments.md`, and the facts of its servers in its `docs/servers.md`."
 trigger: "Connecting to a training server, sending anything to one, running on one, fetching from one or cleaning one"
 ---
 
 # On a training server
 
-Which servers are the project's, their storage roots and hardware are in its `docs/servers.md` (form at the end). The servers are shared, and their disks are cleared from time to time: a server is a place to compute, and the project on the local machine is the one home.
+Which servers are the project's, their storage roots and hardware are in its `docs/servers.md` (a new one is copied from `~/.agents/skills/how-we-work/assets/servers.md`). The servers are shared, and their disks are cleared from time to time: a server is a place to compute, and the project on the local machine is the one home.
 
 ## Where to run
 
@@ -30,7 +30,7 @@ By the time to the result, set-up and transfer included: a job goes to a server 
 - **Where someone's job lands on the card you are using,** move yours to a free card at its next checkpoint. Where none is free, stay and run on.
 - **On a borrowed server its owner comes first,** and the line above does not hold. Watch for the person, not only the card: a login or a shell of theirs is the sign. Look at what they are doing; where they are about to use the card, free it at once with the checkpoint kept, and tell the user. Come back when nobody needs it. `docs/servers.md` says which servers are borrowed, which cards and hours are ours, and when they go back.
 - **A job that stopped is restarted once its stop is understood.** A fault of its own is repaired. A kill by someone else may be a mistake the first time, and the job is resumed once; killed a second time, they need the card: give it up and go on elsewhere. Every kill goes into the run record: when, which card, what was lost.
-- Where several agents of the project start jobs, the main agent assigns the cards. One queue feeds them all: a run, or a model service, goes to whichever card has room, and is not tied to the card it was first written for.
+- Where several agents of the project start jobs, the main agent assigns the cards. One queue feeds them all: a run, or a model service, goes to whichever card is free, and is not tied to the card it was first written for.
 
 ## Launching
 
@@ -38,14 +38,13 @@ Training on a free card of the project's servers is yours to start: say what run
 
 - **It outlives the session:** detached, its log in a file, its driver and queue in the project or under the storage root, the commands in the experiment's README. The driver does what follows without judgement (fetch, sample, score) and leaves a marker for each step that ended or failed.
 - **A queue gets past a failed step.** The step leaves its marker and the end of its log, what depends on it is held back, and the rest goes on. A step that was skipped is not marked as done. A stop rule covers what would fail for all alike (for example: two of the first ten units).
-- **A batch that will run with nobody watching** first confirms that what it depends on answers.
 - **The launch ends when the first steps look right:** the first batch written, the loss finite, the card well used. Where a slow loader or a small batch leaves it half idle, raising its use is yours to do then, and not to be found out in the morning.
 
 ## Watching
 
-By `~/.agents/skills/how-we-work/scripts/watch.py` (`-h` has the spec and the flow), while the foreground stays on the main line. An event is what changes what you or the user would do: the job ended or died, the loss is NaN, nothing has advanced for a stretch, the disk is filling, the card was taken, and each output the plan names for a look, since only a look catches a run that drifts while it still advances.
+By `~/.agents/skills/how-we-work/scripts/watch.py` (`-h` has the spec, the events and the flow), while the foreground stays on the main line. An output the plan names for a look is an event too, since only a look catches a run that drifts while it still advances.
 
-**The cards are watched too, not only the jobs:** one `check` over every card the project may use now, those without a job included, reports a card that stands idle, or that holds memory and computes nothing (`watch.py -h` has the line). Every marker can read "finished" while a card is empty all night. The answer to such a report is the next run of the queue on that card (the experiments reference, *What runs*).
+**The cards are watched too,** every one the project may use now, those without a job included (`watch.py -h` has the line): every marker can read "finished" while a card is empty all night. An idle one gets the next run of the queue.
 
 While the job runs, a message to the user carries a line of its state: what runs, how far it is, when it should finish.
 
@@ -58,21 +57,3 @@ While the job runs, a message to the user carries a line of its state: what runs
 3. **Clean** the server only after that: what this run put there and nothing else. What other runs of the project still use stays until the last of them is checked. A project in development may say in its own file that it keeps data, weights and environments there; fetching and checking happen all the same.
 
 Done when the local check has passed, `docs/servers.md` shows what is still on the host, and the run's record has its final status.
-
-## `docs/servers.md`
-
-```markdown
-## Hosts
-
-| Alias | Storage root | Hardware | Network and tools | Notes |
-|---|---|---|---|---|
-| `<alias>` | `<storage-root>` (user, <date>: 「<原话>」) | <GPUs, memory, cores> | <what is reachable and how fast, which tools> (<date>) | <ours or borrowed, and until when; who else uses it, which GPUs are usually busy, free disk> (<date>) |
-
-## What lives on the hosts
-
-| Host | Directory | What it is |
-|---|---|---|
-| `<alias>` | `<storage-root>/<project>/<experiment>/` | run <id>: code, env, outputs (until fetched and checked) |
-```
-
-A row joins the second table when something is first created on a host, and leaves when it was fetched, checked and deleted. What is said of a host's state carries its date.

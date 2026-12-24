@@ -20,19 +20,16 @@ Contents: the reader's questions · what stands where · what the page claims ·
 
 ## What stands where
 
-The parts in their order. Where you leave one out, have a reason you could give.
+Every page has a title that states its task or question, with a line above it (眉题: topic · date · what the page is), and a long one a bar at the top to jump by; the example page (*Making the page*) shows both. Then, in this order, with a reason you could give where you leave one out:
 
-| Part | Where | What it holds |
-|---|---|---|
-| Navigation | a long page | a bar fixed at the top, one short name per section |
-| Eyebrow (眉题), title | every page | topic · date · what the page is (组会汇报, 技术报告); the task or the question in one sentence |
-| Scope | every page | the data; the model; how the comparison was run; whose readings the judgements are |
-| First screen | every page | the result at once: one worked case with input, output and reference side by side, or the conclusion of the whole as one figure; three or four key numbers, each with what it measures. A result the user chose to show stands here |
-| Answer table | a page answering questions put to it | a row per question: where it came from (the meeting, its date), the answer in one sentence, its section, its state (done, partly done, on hold) as a coloured chip |
-| A section per question or topic | every page | below |
-| Next step | every page | what comes next, with a figure of the route |
-| Appendix | more than the argument needs | the other tables and cases; where the reader can use them, the scripts behind each figure and table, the experiment folders, the git revision (for a reader outside they stay in the folder's README) |
-| References | where literature is cited | |
+| Part | What it holds |
+|---|---|
+| Scope | the data; the model; how the comparison was run; whose readings the judgements are |
+| First screen | the result at once: one worked case with input, output and reference side by side, or the conclusion of the whole as one figure; three or four key numbers, each with what it measures. A result the user chose to show stands here |
+| Answer table, on a page answering questions put to it | a row per question: where it came from (the meeting, its date), the answer in one sentence, its section, its state (done, partly done, on hold) as a coloured chip |
+| A section per question or topic | below |
+| Next step | what comes next, with a figure of the route |
+| Appendix | the tables and cases that are more than the argument needs |
 
 **Each section is carried by one main figure,** and can be understood from it without the text.
 
@@ -81,12 +78,12 @@ The presenter is the user, and the page does not set the user and the agent apar
 
 ## Making the page
 
-**The text and the page are written by hand,** since they are the writer's own analysis; a script never outputs an HTML page. Scripts do what may have to be redone: figures, tables, numbers. They sit beside the page, run under uv and write their numbers to a file next to them, so that every number can be followed to a script and its output. A Word or PowerPoint file is built by a script from text written by hand.
+**The text and the page are written by hand,** since they are the writer's own analysis; a script never outputs an HTML page. Scripts do what may have to be redone: figures, tables, numbers. They sit beside the page and write their numbers to a file next to them, so that every number can be followed to its source. A Word or PowerPoint file is built by a script from text written by hand.
 
 **An HTML page** uses Tailwind from its CDN, and Mermaid from its CDN for the diagrams it draws reliably (structure, flow, sequence). `~/.agents/skills/how-we-work/assets/report-example.html` shows one way a group-meeting page has gone, with a style block that works: an example, not a mould.
 
 - The background is white, always. No font family is set, only sizes and line heights: a named font missing on the reader's machine falls back to one that is hard to read.
-- The look is that of a printable academic page, not of a slide deck or a product page: one restrained accent colour (deep teal or steel blue) for headings, rules and boxes, thin light-grey lines, space; the content some 1150 to 1440 px wide, body text 16 to 17 px, a main figure at full width. Callout boxes keep one meaning per colour: blue the answer, green how to read a figure, teal what is to be settled, amber a caution, red a warning. A grid image opens its full-size file on click, and a key region has enlarged crops beside it.
+- The look is that of a printable academic page, not of a slide deck or a product page: one restrained accent colour (deep teal or steel blue) for headings, rules and boxes, thin light-grey lines, space; the content some 1150 to 1440 px wide, body text 16 to 17 px, a main figure at full width. Callout boxes keep one meaning per colour, as in the example page; amber is a caution, red a warning. A grid image opens its full-size file on click, and a key region has enlarged crops beside it.
 - Two faults seen to break a page; judge them against what the tools do now. A class named like a Tailwind utility (`.grid{@apply grid …}`; `.flex`, `.table`, `.hidden`, `.block`, `.container` too) makes the CDN compiler drop the whole style block. Mermaid needs quotes round node text with punctuation (`A["…"]`), writes a dotted edge's label `-.->|"…"|`, and fails on a semicolon in a sequence message.
 
 **Other media.**
@@ -106,7 +103,7 @@ A report lives at `reports/<YYYYMMDD>/<task>/`, opens from there with nothing fr
 
 ## Handing over, and after
 
-**Before handing over** comes the second round the block asks for: read the source through once, for tone as well as content, and check the page with the lightest thing that can show the fault: a search or a parse finds a missing file, an anchor with no target, a class that applies its own name, a row short of cells. Render once, at the very end and where a browser is already on the machine, only what the eye alone can judge: a new layout, a diagram, a scripted control. Say whether it was rendered. Nothing is installed for this. Whether the page looks good is the user's judgement.
+**Before handing over** comes the second round the block asks for: read the source through once, for tone as well as content, and check by a search or a parse what that can show. Render once, at the very end and where a browser is already on the machine, for what only the eye can judge, and say whether it was rendered. Nothing is installed for this. Whether the page looks good is the user's judgement.
 
 **A page the user has seen is a snapshot.** What is wrong or new decides:
 

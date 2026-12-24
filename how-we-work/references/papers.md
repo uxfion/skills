@@ -47,7 +47,4 @@ The evaluation is objective, and within that the paper presents the method at it
 
 - **The red comes off only when the user says they have read those changes properly.** 「大致看了一遍」 is not that. A commit does not wait for the review: unread changes are committed red.
 - **A deletion leaves nothing red on the page,** so name each one and its place in your report.
-- **A figure the user drew or accepted, when redrawn,** stands beside the one they have seen.
 - **A copy for someone else** is built with the colour switched off and the marks still in the source; afterwards the working state, red on, is restored.
-- **A sentence that goes to the user as a question** is shown as a change: where it is, the original and the proposal, the Chinese of each, the changed words marked, the reason, then the options.
-- **In an unattended run,** the versions prepared for a choice of the user's stand side by side, each named, none chosen.

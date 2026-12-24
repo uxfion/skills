@@ -12,17 +12,9 @@ The user builds on what others have done and wants to know it before building. T
 
 **The library first.** Papers, their parsed full texts and the notes on them live in the user's Zotero library, not in the project. A question about what a paper says, or what the papers we have say, starts there, through paper-read. Before importing, downloading or cloning anything, look at what the user already has: the library, `repos/`, the model caches. Papers and notes still kept in a project's own folders are leads.
 
-The user's paper skills do the work on papers, and each one's `SKILL.md` governs how: papers-cool-search finds current papers on a topic, paper-fetch pins one down and gets its PDF, paper-to-zotero puts it into the library and exports BibTeX, paper-read looks things up and writes the paper note, paddleocr parses. Where this document and a skill disagree on their own ground (logins, versions, how a note is written), follow the skill and log the difference in the skills repository.
+The user's paper skills do the work on papers, and each one's `SKILL.md` governs how. Where this document and a skill disagree on the skill's own ground (logins, versions, how a note is written), follow the skill and log the difference in the skills repository.
 
-| In the project | Where |
-|---|---|
-| a survey: what exists on a question, compared, for the user to decide from | `research/<YYYYMMDD>-<topic>.md` |
-| what the project now holds true, from literature and experiments | `research/key_findings.md` |
-| which decisions rest on which paper | `research/paper-index.md`, which paper-read keeps |
-| someone else's code | `repos/` (the experiments reference) |
-| a public dataset met on the way | the project's dataset register |
-
-`survey.md` and `key_findings.md` in `~/.agents/skills/how-we-work/assets/` are the forms to copy.
+In the project stand the surveys (`research/<YYYYMMDD>-<topic>.md`), what it now holds true (`research/key_findings.md`), both copied from `~/.agents/skills/how-we-work/assets/`, and which decision rests on which paper (`research/paper-index.md`, which paper-read keeps).
 
 ## How wide to look
 
@@ -48,28 +40,27 @@ The user's paper skills do the work on papers, and each one's `SKILL.md` governs
 - A login or a verification page only the user can pass is brought to them. Any other block in their browser (a bot check, a 403, a 429) ends the work on that site for the run: what a site refuses there is not tried again, which is stricter than the common block's three tries.
 - What no route reaches is listed with the routes tried and settled with the user afterwards.
 
-**A survey sent to a subagent** is as wide as its brief: give it this reference, the question in the user's words, the directions and neighbouring fields to cover, the years, what the library already holds, what the answer will decide, and its folder under `research/scratch/`, where it writes each direction's queries and finds as it goes. It hands back the papers worth keeping as identifiers; importing is the main agent's, so that the library has one writer.
+**A survey sent to a subagent** is as wide as its brief: give it this reference, the question in the user's words, the directions and neighbouring fields to cover, what the library already holds and what the answer will decide. It hands back the papers worth keeping as identifiers; importing is the main agent's, so that the library has one writer.
 
-**A survey resumes from disk,** and a section in `docs/sessions.md` leads to it from the day it starts. Its intermediate results and a `progress.md` (done, in flight, next) are kept as the work goes in `research/scratch/<YYYYMMDD>-<topic>/`. The survey file of one stopped midway says at its top what is missing.
+**A survey resumes from disk:** each direction's queries and finds, and what is done and what is next, are written to `research/scratch/<YYYYMMDD>-<topic>/` as the work goes, by a subagent too, and a section in `docs/sessions.md` leads there from the first day.
 
 ## What goes into the library
 
 - **A paper closely related to the project's work goes in without asking,** one met outside a survey too. The user wants it there, and that is the request paper-to-zotero's *Authorization* asks for; it goes in through that skill, and your report lists what went in. Work of wide influence in the field goes in as well. The miscellaneous, the weak and the out of date stay out.
 - **It needs no code to go in:** that is the bar for a baseline.
 - **The collection** is named in the project's `docs/conventions/literature.md`. Where it is not, see whether the project's papers already sit in one, ask at the first import if that does not settle it, and write it there (`hww.py add literature` makes the file).
-- **A dataset** is registered with its link, size, licence and what it could serve. A small one is downloaded to the project's place for outside data, with a note beside it (link, version, licence, date, checksum); a large one is discussed first. Where it needs a registration or a signature, record the route: the account and the signature are the user's. One whose licence forbids redistribution is used locally only.
+- **A dataset** is entered in `docs/datasets.md` with its link, size and licence. A large download is discussed first; an account, an agreement or a signature is the user's.
 
 ## Reading
 
 - **Sift before reading.** Title and abstract rule most papers out at a glance; reading through is for the few that matter most.
-- **Full text is the evidence.** What rests on an abstract is a direction to look in, and is labelled so. A paper that a recommendation or a decision rests on has been read in full. Whether a paper is read through or looked up, and how a fact in its note is checked, is paper-read's; a survey report or a finding never stands in for the note or the paper, and where they disagree, the note, checked against the PDF, is right.
-- **A paper the project will build on, whose code is public, is read against its code,** cloned into `repos/` first. The aim is to know how they built it: where each piece of the method lives, by path and line; the settings the paper leaves unsaid; every place where paper and code differ; what the release lacks; what we can borrow, as it is, re-implemented or as a setting. What the code shows about the paper goes into its note; a reader subagent, where one is sent, is told why the paper matters to the project, and the clone's path and commit.
+- **Full text is the evidence.** What rests on an abstract is a direction to look in, and is labelled so. A paper that a recommendation or a decision rests on has been read in full. A survey report or a finding never stands in for the paper: where they disagree, the note, checked against the PDF, is right.
+- **A paper the project will build on, whose code is public, is read against its code,** cloned into `repos/` first, since a baseline is later changed until it becomes our method. Beside what paper-read asks of such a reading: what the release lacks, and what we can borrow. What the code shows goes into the paper's note; a reader subagent is told why the paper matters to the project, and the clone's path and commit.
 
 ## How much a paper weighs
 
 - **Strong venues carry a decision; a weak paper never carries one alone.** High quality is the top journals and conferences, the first quartile and part of the second, and strong arXiv papers. The rest can supply an idea to test, and its claims need checking.
 - **A decision that leans on the literature names its support:** high-quality papers, or the project's own data. Where a paper disagrees with what the project measured, say so and raise it; the paper's word alone does not overturn the measurement.
-- **A survey may lean to a method;** that it is better than another, or ruled out, is said after it was tried on our data (the experiments reference, *What a result may claim*).
 
 ## Recording and citing
 
@@ -86,4 +77,4 @@ In any project document:
 
 ## A survey report
 
-Its form is this section and the template; the reports reference is for pages shown to others. It is asked for so that the user can decide something: the findings and a proposal reach them in the chat, the report is the file behind that, and the decision stays theirs. It is in Chinese, its structure follows the question and not an earlier report, and its first section is the answer on one page. A report that compares options says which one its writer leans to and why (being familiar with one is no reason), which constraints are hard and which only effort, and what would reopen the choice. Once the user has decided, its head names the decision.
+It is asked for so that the user can decide something: the findings and a proposal reach them in the chat, the report is the file behind that, and the decision stays theirs. Its form is the template's, in Chinese; its structure follows the question and not an earlier report. A leaning is given with its reason (being familiar with one is no reason), and with which constraints are hard and which only effort. Once the user has decided, its head names the decision.
