@@ -1,0 +1,38 @@
+// 各台机器、各个账号共用的设置，说明见 claude-settings.md
+{
+  "skillOverrides": {
+
+    // Office：用 anthropics/skills
+    "docx": "name-only",
+    "pptx": "name-only",
+    "xlsx": "name-only",
+    "anthropic-skills:docx": "off",
+    "anthropic-skills:pptx": "off",
+    "anthropic-skills:xlsx": "off",
+
+    // PDF：用 uxfion/skills 的 paddleocr
+    "anthropic-skills:pdf": "off",
+
+    // 在线文档：不用
+    "anthropic-skills:docs": "off",
+    "anthropic-skills:google-workspace": "off",
+
+    // 测 skill 的效果：用同步版
+    "anthropic-skills:skill-creator": "name-only",
+
+    // 调研：用 Claude Code 自带的 /deep-research
+    "anthropic-skills:deep-research": "off",
+
+    // 浏览器和电脑：用 jackwener/opencli
+    "anthropic-skills:chrome-browser": "off",
+    "anthropic-skills:built-in-browser": "off",
+    "anthropic-skills:computer-use": "off",
+
+    // 手机和个人：不用
+    "anthropic-skills:iphone-widget-builder": "off",
+    "anthropic-skills:android-widget-builder": "off",
+    "anthropic-skills:morning": "off",
+    "anthropic-skills:import-memory": "off"
+
+  }
+}

@@ -43,4 +43,7 @@ See the `uv-python` skill for details.
 
 ## CLI tools
 
-`hf` and `gh` are installed and authenticated. Use them within the scope of the current task’s authorization.
+- Search text with `rg`, not `grep`.
+- Find files with `fd`, not `find`.
+- Use `gh` for GitHub.
+- Use `hf` for Hugging Face.
