@@ -39,6 +39,7 @@ exec sh -c "$*"
 class Case(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp)
         bin_ = self.tmp / "bin"
         bin_.mkdir()
         (bin_ / "ssh").write_text(FAKE_SSH)
@@ -47,6 +48,7 @@ class Case(unittest.TestCase):
         self.slow, self.cut = self.tmp / "slow-tail", self.tmp / "cut"
         self.env = {**os.environ, "PATH": f"{bin_}:{os.environ['PATH']}", "FAKE_SSH_DOWN": str(self.down),
                     "FAKE_SSH_SLOW_TAIL": str(self.slow), "FAKE_SSH_CUT": str(self.cut)}
+        self.env.pop("CODEX_THREAD_ID", None)  # Keep test events out of the caller's live session.
         self.procs = []
 
     def tearDown(self):
@@ -390,7 +392,7 @@ class Guard(Case):
         self.session = self.tmp / ".claude" / "projects" / "-any-name" / "s1.jsonl"
         self.session.parent.mkdir(parents=True)
         self.session.write_text("{}\n")
-        for name in ("CODEX_THREAD_ID", "CODEX_HOME", "CLAUDE_CONFIG_DIR", "NOTIFY_SOCKET"):
+        for name in ("CODEX_HOME", "CLAUDE_CONFIG_DIR", "NOTIFY_SOCKET"):
             self.env.pop(name, None)
         self.env = {**self.env, "HOME": str(self.tmp), "CLAUDE_CODE_SESSION_ID": "s1", "no_proxy": "*"}
 
